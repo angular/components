@@ -49,8 +49,8 @@ export class AccordionPanel {
     readonly element: HTMLElement;
     expand(): void;
     readonly id: _angular_core.InputSignal<string>;
-    _pattern?: AccordionTriggerPattern;
     toggle(): void;
+    readonly _triggerPattern: _angular_core.WritableSignal<AccordionTriggerPattern | undefined>;
     readonly visible: _angular_core.Signal<boolean>;
     // (undocumented)
     static ɵdir: _angular_core.ɵɵDirectiveDeclaration<AccordionPanel, "[ngAccordionPanel]", ["ngAccordionPanel"], { "id": { "alias": "id"; "required": false; "isSignal": true; }; }, {}, ["_accordionContent"], never, true, [{ directive: typeof DeferredContentAware; inputs: { "preserveContent": "preserveContent"; }; outputs: {}; }]>;
