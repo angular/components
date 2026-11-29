@@ -121,9 +121,9 @@ information on this see the guide on
 
 The color of the form-field can be changed by specifying a `$color-variant` when applying the
 `mat.form-field-theme` or `mat.form-field-color` mixins (see the
-[theming guide](/guide/theming#using-component-color-variants) to learn more.) By default, the
-form-field uses the theme's primary palette. This can be changed to `'secondary'`, `'tertiary'`, or
-`'error'`.
+[v18 theming guide](https://v18.material.angular.dev/guide/theming#using-component-color-variants)
+to learn more.) By default, the form-field uses the theme's primary palette. This can be changed to
+`'secondary'`, `'tertiary'`, or `'error'`.
 
 ### Accessibility
 

@@ -1073,7 +1073,7 @@ removed.
 The simplest way to accomplish this is by checking the theme version and emitting different styles
 for M2 vs M3. You can check the theme version using the `get-theme-version` function from
 `@angular/material`. The function will return `0` for an M2 theme or `1` for an M3 theme (see
-[theme your own components using a Material 3 theme](https://material.angular.dev/guide/theming#theme-your-own-components-using-a-material-3-theme)
+[theme your own components using a Material 3 theme](https://v18.material.angular.dev/guide/theming#theme-your-own-components-using-a-material-3-theme)
 for how to read values from an M3 theme).
 
 ```scss
