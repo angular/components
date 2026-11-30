@@ -109,12 +109,12 @@ the label and indicator colors can be customized through tokens such as `active-
 [styling page](https://material.angular.dev/components/tabs/styling) for the full list of tokens.
 
 ### Accessibility
-`MatTabGroup` and `MatTabNavBar` both implement the
+`MatTabGroup` and `MatTabNav` both implement the
 [ARIA Tabs design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/). Both components
 compose `tablist`, `tab`, and `tabpanel` elements with handling for keyboard inputs and focus
 management.
 
-When using `MatTabNavBar`, you should place the `<mat-tab-nav-panel>` component relatively close to
+When using `MatTabNav`, you should place the `<mat-tab-nav-panel>` component relatively close to
 if not immediately adjacent to the `<nav mat-tab-nav-bar>` component so that it's easy for screen
 reader users to identify the association.
 
@@ -123,11 +123,11 @@ reader users to identify the association.
 Always provide an accessible label via `aria-label` or `aria-describedby` for tabs without
 descriptive text content.
 
-When using `MatTabNavGroup`, always specify a label for the `<nav>` element.
+When using `MatTabNav`, always specify a label for the `<nav>` element.
 
 #### Keyboard interaction
 
-`MatTabGroup` and `MatTabNavBar` both implement the following keyboard interactions:
+`MatTabGroup` and `MatTabNav` both implement the following keyboard interactions:
 
 | Shortcut             | Action                     |
 |----------------------|----------------------------|
