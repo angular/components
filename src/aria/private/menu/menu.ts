@@ -695,7 +695,16 @@ export class MenuTriggerPattern<V> {
       .on('Enter', () => this.open({first: true}))
       .on('ArrowDown', () => this.open({first: true}))
       .on('ArrowUp', () => this.open({last: true}))
-      .on('Escape', () => this.close({refocus: true}));
+      .on(
+        'Escape',
+        event => {
+          if (this.expanded()) {
+            event.preventDefault();
+            this.close({refocus: true});
+          }
+        },
+        {preventDefault: false},
+      );
   });
 
   constructor(readonly inputs: MenuTriggerInputs<V>) {
