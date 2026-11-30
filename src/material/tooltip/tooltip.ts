@@ -141,7 +141,7 @@ export interface MatTooltipDefaultOptions {
   /**
    * By default the tooltip attempts to detect whether the user's device is able to hover by
    * consulting the `Platform` provider that was created a long time ago and is based on
-   * some data points that may not be entirely accurate anymore (e.g. user agent string and
+   * data points that may not be entirely accurate anymore (e.g. user agent string and
    * Android/iOS-specific APIs), however changing them will break existing users. You can use this
    * config property to opt into a more modern detection mechanism.
    *
@@ -150,12 +150,16 @@ export interface MatTooltipDefaultOptions {
    * - `false` - Default value. Detection is based on the `Platform` provider.
    * - `true` - The tooltip will use the `any-hover` media query for more accurate detection.
    * Note that this may break existing unit tests running in a headless browser.
-   * - `() => boolean` - If the automatic detection doesn't work properly in your case (e.g. the
-   * `any-hover` media query isn't supported) and you're able to detect more accurately, you can
-   * pass in a function that will be used for detection instead. It should return `true` if the
-   * device **has the ability to hover**, or `false` if it cannot.
+   * - `'hybrid'` - Enables hybrid mode for devices that support both mouse and touch input. Both
+   * mouse and touch events are bound, and synthetic mouse events originating from touch
+   * interactions are ignored via `sourceCapabilities.firesTouchEvents`.
+   * - `() => boolean | 'hybrid'` - If the automatic detection doesn't work properly in your case
+   * (e.g. the `any-hover` media query isn't supported) and you're able to detect more accurately,
+   * you can pass in a function that will be used for detection instead. It should return `true` if
+   * the device **has the ability to hover**, `false` if it cannot, or `'hybrid'` if it supports
+   * both mouse and touch input.
    */
-  detectHoverCapability?: boolean | (() => boolean);
+  detectHoverCapability?: boolean | 'hybrid' | (() => boolean | 'hybrid');
 }
 
 /**
@@ -370,6 +374,9 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
 
   /** Timer started at the last `touchstart` event. */
   private _touchstartTimeout: null | ReturnType<typeof setTimeout> = null;
+
+  /** Whether the currently-open tooltip was opened via a touch event. */
+  private _isOpenedByTouch = false;
 
   /** Emits when the component is destroyed. */
   private readonly _destroyed = new Subject<void>();
@@ -590,6 +597,7 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
     }
 
     this._tooltipInstance = null;
+    this._isOpenedByTouch = false;
   }
 
   /** Updates the position of the current tooltip. */
@@ -782,25 +790,34 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
       return;
     }
 
+    const mode = this._getPointerMode();
+
     // The mouse events shouldn't be bound on mobile devices, because they can prevent the
     // first tap from firing its click event or can cause the tooltip to open for clicks.
-    if (!this._isTouchPlatform()) {
+    if (mode === 'mouse' || mode === 'hybrid') {
       this._addListener('mouseenter', (event: MouseEvent) => {
-        this._setupPointerExitEventsIfNeeded();
-        let point = undefined;
-        if (event.x !== undefined && event.y !== undefined) {
-          point = event;
+        if (mode === 'hybrid' && isSyntheticMouseEvent(event)) {
+          return;
         }
-        this.show(undefined, point);
+
+        if (this._touchstartTimeout) {
+          clearTimeout(this._touchstartTimeout);
+          this._touchstartTimeout = null;
+        }
+        this._isOpenedByTouch = false;
+        this._setupPointerExitEventsIfNeeded(mode);
+        this.show(undefined, event.x !== undefined && event.y !== undefined ? event : undefined);
       });
-    } else if (this.touchGestures !== 'off') {
+    }
+
+    if ((mode === 'touch' || mode === 'hybrid') && this.touchGestures !== 'off') {
       this._disableNativeGesturesIfNecessary();
       this._addListener('touchstart', (event: TouchEvent) => {
         const touch = event.targetTouches?.[0];
         const origin = touch ? {x: touch.clientX, y: touch.clientY} : undefined;
         // Note that it's important that we don't `preventDefault` here,
         // because it can prevent click events from firing on the element.
-        this._setupPointerExitEventsIfNeeded();
+        this._setupPointerExitEventsIfNeeded(mode);
         if (this._touchstartTimeout) {
           clearTimeout(this._touchstartTimeout);
         }
@@ -809,19 +826,24 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
         this._touchstartTimeout = setTimeout(() => {
           this._touchstartTimeout = null;
           this.show(undefined, origin);
+          this._isOpenedByTouch = !!this._tooltipInstance;
         }, this._defaultOptions?.touchLongPressShowDelay ?? DEFAULT_LONGPRESS_DELAY);
       });
     }
   }
 
-  private _setupPointerExitEventsIfNeeded() {
+  private _setupPointerExitEventsIfNeeded(mode: 'mouse' | 'touch' | 'hybrid') {
     if (this._pointerExitEventsInitialized) {
       return;
     }
     this._pointerExitEventsInitialized = true;
 
-    if (!this._isTouchPlatform()) {
+    if (mode === 'mouse' || mode === 'hybrid') {
       this._addListener('mouseleave', (event: MouseEvent) => {
+        if (this._isOpenedByTouch || (mode === 'hybrid' && isSyntheticMouseEvent(event))) {
+          return;
+        }
+
         const newTarget = event.relatedTarget as Node | null;
         if (!newTarget || !this._overlayRef?.overlayElement.contains(newTarget)) {
           this.hide();
@@ -829,7 +851,7 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
       });
 
       this._addListener('wheel', (event: WheelEvent) => {
-        if (this._isTooltipVisible()) {
+        if (!this._isOpenedByTouch && this._isTooltipVisible()) {
           const elementUnderPointer = this._document.elementFromPoint(event.clientX, event.clientY);
           const element = this._elementRef.nativeElement;
 
@@ -842,11 +864,14 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
           }
         }
       });
-    } else if (this.touchGestures !== 'off') {
+    }
+
+    if ((mode === 'touch' || mode === 'hybrid') && this.touchGestures !== 'off') {
       this._disableNativeGesturesIfNecessary();
       const touchendListener = () => {
         if (this._touchstartTimeout) {
           clearTimeout(this._touchstartTimeout);
+          this._touchstartTimeout = null;
         }
         this.hide(this._defaultOptions?.touchendHideDelay);
       };
@@ -862,22 +887,34 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
     );
   }
 
-  private _isTouchPlatform(): boolean {
+  private _getPointerMode(): 'mouse' | 'touch' | 'hybrid' {
     const detectHoverCapability = this._defaultOptions?.detectHoverCapability;
 
+    if (detectHoverCapability === 'hybrid') {
+      return 'hybrid';
+    }
+
     if (typeof detectHoverCapability === 'function') {
-      return !detectHoverCapability();
+      const capability = detectHoverCapability();
+
+      if (typeof capability === 'boolean') {
+        return capability ? 'mouse' : 'touch';
+      }
+
+      return capability;
     }
 
     if (this._platform.IOS || this._platform.ANDROID) {
       // If we detected iOS or Android, it's definitely supported.
-      return true;
+      return 'touch';
     } else if (!this._platform.isBrowser) {
       // If it's not a browser, it's definitely not supported.
-      return false;
+      return 'mouse';
     }
 
-    return !!detectHoverCapability && this._mediaMatcher.matchMedia('(any-hover: none)').matches;
+    return detectHoverCapability && this._mediaMatcher.matchMedia('(any-hover: none)').matches
+      ? 'touch'
+      : 'mouse';
   }
 
   /** Disables the native browser gestures, based on how the tooltip has been configured. */
@@ -1177,4 +1214,12 @@ export class TooltipComponent implements OnDestroy {
       this._finalizeAnimation(isVisible);
     }
   }
+}
+
+/** Checks whether a mouse event was synthesized from a touch event. */
+function isSyntheticMouseEvent(event: MouseEvent): boolean {
+  const sourceCapabilities = (
+    event as MouseEvent & {sourceCapabilities?: {firesTouchEvents?: boolean} | null}
+  ).sourceCapabilities;
+  return !!sourceCapabilities?.firesTouchEvents;
 }
