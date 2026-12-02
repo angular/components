@@ -1,3 +1,22 @@
+<a name="22.3.2"></a>
+# 22.3.2 "neon-nose" (2026-12-02)
+### aria
+| Commit | Type | Description |
+| -- | -- | -- |
+| [c012da42f](https://github.com/angular/components/commit/c012da42fe6e510d7478517b14c5aa1cb80028a7) | fix | **menu:** conditionally prevent escape presses on trigger ([#34202](https://github.com/angular/components/pull/34202)) |
+| [ef37d4271](https://github.com/angular/components/commit/ef37d42713f677a306cf35f724935bbdb9b5d0c5) | fix | **tabs:** keep roving tabindex in sync when active tab changes programmatically ([#34190](https://github.com/angular/components/pull/34190)) |
+### cdk
+| Commit | Type | Description |
+| -- | -- | -- |
+| [71dbf40f0](https://github.com/angular/components/commit/71dbf40f0b5b798e2b21bf1d87fa2033919e497c) | fix | **scrolling:** prevent nested tables from inheriting outer viewport ([#34122](https://github.com/angular/components/pull/34122)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [386a84576](https://github.com/angular/components/commit/386a845769cec51c6877d98deb65a39e980fa73e) | fix | **dialog:** animation when closed from a requestAnimationFrame ([#34194](https://github.com/angular/components/pull/34194)) |
+| [b12e281ce](https://github.com/angular/components/commit/b12e281ce15870ebec8675572430c2abf08f08a7) | fix | **schematics:** modernize ng generate schematics ([#34195](https://github.com/angular/components/pull/34195)) |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
 <a name="22.4.0-next.0"></a>
 # 22.4.0-next.0 "nitrogen-nightstand" (2026-11-18)
 No user facing changes in this release
