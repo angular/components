@@ -49,6 +49,8 @@ export class ConfigurableFocusTrap extends FocusTrap implements ManagedFocusTrap
 
   /** Notifies the FocusTrapManager that this FocusTrap will be destroyed. */
   override destroy() {
+    // Clear the flag so refocus callbacks queued by the inert strategy are skipped.
+    this._enabled = false;
     this._focusTrapManager.deregister(this);
     super.destroy();
   }

@@ -64,6 +64,21 @@ describe('EventListenerFocusTrapInertStrategy', () => {
       .withContext('Expected second focusable element to be focused')
       .toBe(secondFocusableElement.nativeElement);
   });
+
+  it('should not refocus the trap if it was destroyed while a refocus was pending', async () => {
+    const fixture = createComponent(SimpleFocusTrap, providers);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const {focusTrap, outsideFocusableElement} = fixture.componentInstance;
+
+    outsideFocusableElement.nativeElement.focus();
+    focusTrap.destroy();
+    await new Promise(resolve => setTimeout(resolve, 10));
+
+    expect(fixture.componentInstance.activeElement)
+      .withContext('Expected focus to stay outside the destroyed focus trap')
+      .toBe(outsideFocusableElement.nativeElement);
+  });
 });
 
 function createComponent<T>(
