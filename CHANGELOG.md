@@ -1,3 +1,28 @@
+<a name="22.3.1"></a>
+# 22.3.1 "neon-nose" (2026-12-02)
+### aria
+| Commit | Type | Description |
+| -- | -- | -- |
+| [53977db67](https://github.com/angular/components/commit/53977db67f8e4d075422d7360d659d78768e49ab) | fix | **combobox:** clear pending timeout on destroy ([#34167](https://github.com/angular/components/pull/34167)) |
+| [c012da42f](https://github.com/angular/components/commit/c012da42fe6e510d7478517b14c5aa1cb80028a7) | fix | **menu:** conditionally prevent escape presses on trigger ([#34202](https://github.com/angular/components/pull/34202)) |
+| [ef37d4271](https://github.com/angular/components/commit/ef37d42713f677a306cf35f724935bbdb9b5d0c5) | fix | **tabs:** keep roving tabindex in sync when active tab changes programmatically ([#34190](https://github.com/angular/components/pull/34190)) |
+### cdk
+| Commit | Type | Description |
+| -- | -- | -- |
+| [1ffeeb982](https://github.com/angular/components/commit/1ffeeb982e5572d987b8f5546e76dcd9b5592d06) | fix | **dialog:** handle overlay container inside shadow dom ([#34172](https://github.com/angular/components/pull/34172)) |
+| [71dbf40f0](https://github.com/angular/components/commit/71dbf40f0b5b798e2b21bf1d87fa2033919e497c) | fix | **scrolling:** prevent nested tables from inheriting outer viewport ([#34122](https://github.com/angular/components/pull/34122)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [c3c7ee5e6](https://github.com/angular/components/commit/c3c7ee5e6e02d9bd6d2d3fd00f1a44ab828b8b3c) | fix | **core:** keep globally disabled ripples off when a button is re-enabled ([#34170](https://github.com/angular/components/pull/34170)) |
+| [386a84576](https://github.com/angular/components/commit/386a845769cec51c6877d98deb65a39e980fa73e) | fix | **dialog:** animation when closed from a requestAnimationFrame ([#34194](https://github.com/angular/components/pull/34194)) |
+| [b12e281ce](https://github.com/angular/components/commit/b12e281ce15870ebec8675572430c2abf08f08a7) | fix | **schematics:** modernize ng generate schematics ([#34195](https://github.com/angular/components/pull/34195)) |
+| [fc10f1402](https://github.com/angular/components/commit/fc10f14025d0c9464dc97422102c9d74cb2e42c1) | fix | **slider:** handle pointercancel events ([#34168](https://github.com/angular/components/pull/34168)) |
+| [bd769ffee](https://github.com/angular/components/commit/bd769ffee7c25d2f10b366752e67a22f98d78639) | fix | **stepper:** duplicate aria-disabled binding ([#34161](https://github.com/angular/components/pull/34161)) |
+| [abac53cb1](https://github.com/angular/components/commit/abac53cb14a660e28fd3d866d8030bd35b484cfd) | fix | **timepicker:** glitchy animation of legacy animations are enabled ([#34140](https://github.com/angular/components/pull/34140)) |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
 <a name="22.3.0"></a>
 # 22.3.0 "nitrogen-nail" (2026-11-18)
 ### aria
