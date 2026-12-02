@@ -164,6 +164,7 @@ $fallbacks: m3-dialog.get-tokens();
   box-sizing: border-box;
   margin: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   max-height: $mat-dialog-content-max-height;
 
   > :first-child {
