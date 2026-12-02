@@ -1,3 +1,34 @@
+<a name="22.4.0-next.1"></a>
+# 22.4.0-next.1 "neon-napkin" (2026-12-02)
+### aria
+| Commit | Type | Description |
+| -- | -- | -- |
+| [e264ca692](https://github.com/angular/components/commit/e264ca6921dc9d5d39d79405ce2acc191616342a) | fix | **combobox:** clear pending timeout on destroy ([#34167](https://github.com/angular/components/pull/34167)) |
+| [196fd792c](https://github.com/angular/components/commit/196fd792c9812c370c531fc6562977bbf4a898fb) | fix | **menu:** conditionally prevent escape presses on trigger ([#34202](https://github.com/angular/components/pull/34202)) |
+| [cabf21089](https://github.com/angular/components/commit/cabf210891ad1151dd1c9ff5eb200b552067a272) | fix | **tabs:** keep roving tabindex in sync when active tab changes programmatically ([#34190](https://github.com/angular/components/pull/34190)) |
+### cdk
+| Commit | Type | Description |
+| -- | -- | -- |
+| [bd7292146](https://github.com/angular/components/commit/bd7292146267e32ff8cfd959966f76a9f3bd3f69) | fix | **dialog:** handle overlay container inside shadow dom ([#34172](https://github.com/angular/components/pull/34172)) |
+| [dbd4e0623](https://github.com/angular/components/commit/dbd4e06235b5e2373d553aeccc6f8fd9dbe7cbf2) | fix | **scrolling:** prevent nested tables from inheriting outer viewport ([#34122](https://github.com/angular/components/pull/34122)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [df58663f4](https://github.com/angular/components/commit/df58663f48754f7d774a7226a978d4a270231cc5) | feat | **select:** add a styling token for the panel shape ([#34119](https://github.com/angular/components/pull/34119)) |
+| [ce2673a1c](https://github.com/angular/components/commit/ce2673a1c5846e7a0b40d89b0e9c9a110854ee49) | feat | **tooltip:** add hover mode for hybrid devices ([#34200](https://github.com/angular/components/pull/34200)) |
+| [6b2e0ca91](https://github.com/angular/components/commit/6b2e0ca9103b7761b14e8f61ac015dae73dd07e3) | fix | **core:** keep globally disabled ripples off when a button is re-enabled ([#34170](https://github.com/angular/components/pull/34170)) |
+| [cfd77d470](https://github.com/angular/components/commit/cfd77d470ed47966f23a0cdaa58cf6dd28093252) | fix | **dialog:** animation when closed from a requestAnimationFrame ([#34194](https://github.com/angular/components/pull/34194)) |
+| [784855dcd](https://github.com/angular/components/commit/784855dcd23b5ab1c6cdb73d2b6c5f25a0199548) | fix | **schematics:** modernize ng generate schematics ([#34195](https://github.com/angular/components/pull/34195)) |
+| [9049a3377](https://github.com/angular/components/commit/9049a337771bff4a255ad4aef08713750def1674) | fix | **slider:** handle pointercancel events ([#34168](https://github.com/angular/components/pull/34168)) |
+| [46f92b20a](https://github.com/angular/components/commit/46f92b20adc0271ef262fa66f35699b18f2b0e4b) | fix | **stepper:** duplicate aria-disabled binding ([#34161](https://github.com/angular/components/pull/34161)) |
+| [e0aacfe92](https://github.com/angular/components/commit/e0aacfe928ca6fbf671a8b57b527c67a5fb4a2e5) | fix | **timepicker:** glitchy animation of legacy animations are enabled ([#34140](https://github.com/angular/components/pull/34140)) |
+### multiple
+| Commit | Type | Description |
+| -- | -- | -- |
+| [9a77d0de6](https://github.com/angular/components/commit/9a77d0de62424c161f93f3cd30f373cc84c011d4) | feat | add a styling token for the container elevation of bottom sheet and snack bar ([#34193](https://github.com/angular/components/pull/34193)) |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
 <a name="22.3.2"></a>
 # 22.3.2 "neon-nose" (2026-12-02)
 ### aria
