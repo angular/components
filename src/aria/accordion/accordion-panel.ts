@@ -14,6 +14,7 @@ import {
   contentChild,
   inject,
   input,
+  signal,
 } from '@angular/core';
 import {_IdGenerator} from '@angular/cdk/a11y';
 import {DeferredContentAware, AccordionTriggerPattern, reportViolations} from '../private';
@@ -51,7 +52,7 @@ import {AccordionContent} from './accordion-content';
   host: {
     'role': 'region',
     '[attr.id]': 'id()',
-    '[attr.aria-labelledby]': '_pattern?.id()',
+    '[attr.aria-labelledby]': '_triggerPattern()?.id()',
     '[attr.inert]': '!visible() ? true : null',
   },
 })
@@ -70,15 +71,15 @@ export class AccordionPanel {
   /** A global unique identifier for the panel. */
   readonly id = input(inject(_IdGenerator).getId('ng-accordion-panel-', true));
 
-  /** Whether the accordion panel is visible. True if the associated trigger is expanded. */
-  readonly visible = computed(() => this._pattern?.expanded() === true);
-
   /**
    * The pattern for the accordion trigger that controls this panel.
    * This is set by the trigger when it initializes.
    * There is no need for a panel pattern, as the trigger has all the necessary logic.
    */
-  _pattern?: AccordionTriggerPattern;
+  readonly _triggerPattern = signal<AccordionTriggerPattern | undefined>(undefined);
+
+  /** Whether the accordion panel is visible. True if the associated trigger is expanded. */
+  readonly visible = computed(() => this._triggerPattern()?.expanded() === true);
 
   constructor() {
     // Connect the panel's hidden state to the DeferredContentAware's visibility.
@@ -97,7 +98,7 @@ export class AccordionPanel {
           if (!this._accordionContent()) {
             violations.push('ngAccordionPanel must have an ngAccordionContent to render.');
           }
-          if (!this._pattern) {
+          if (!this._triggerPattern()) {
             violations.push('ngAccordionPanel must have an ngAccordionTrigger to control it.');
           }
 
@@ -109,16 +110,16 @@ export class AccordionPanel {
 
   /** Expands this item. */
   expand() {
-    this._pattern?.open();
+    this._triggerPattern()?.open();
   }
 
   /** Collapses this item. */
   collapse() {
-    this._pattern?.close();
+    this._triggerPattern()?.close();
   }
 
   /** Toggles the expansion state of this item. */
   toggle() {
-    this._pattern?.toggle();
+    this._triggerPattern()?.toggle();
   }
 }

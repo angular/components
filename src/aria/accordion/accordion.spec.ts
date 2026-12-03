@@ -840,15 +840,15 @@ describe('Accordion destruction', () => {
       .query(By.directive(AccordionGroup))
       .injector.get(AccordionGroup);
 
-    expect(panels[0]._pattern).toBe(trigger._pattern);
-    expect(panels[1]._pattern).toBeUndefined();
+    expect(panels[0]._triggerPattern()).toBe(trigger._pattern);
+    expect(panels[1]._triggerPattern()).toBeUndefined();
     expect(group._collection.orderedItems()).toEqual([trigger]);
 
     fixture.componentInstance.panel.set(panels[1]);
     await fixture.whenStable();
 
-    expect(panels[0]._pattern).toBeUndefined();
-    expect(panels[1]._pattern).toBe(trigger._pattern);
+    expect(panels[0]._triggerPattern()).toBeUndefined();
+    expect(panels[1]._triggerPattern()).toBe(trigger._pattern);
     expect(group._collection.orderedItems()).toEqual([trigger]);
 
     trigger.expand();
@@ -859,7 +859,7 @@ describe('Accordion destruction', () => {
     expect(trigger.expanded()).toBeFalse();
 
     fixture.destroy();
-    expect(panels[1]._pattern).toBeUndefined();
+    expect(panels[1]._triggerPattern()).toBeUndefined();
     expect(group._collection.orderedItems()).toEqual([]);
   });
 
@@ -879,10 +879,42 @@ describe('Accordion destruction', () => {
     const trigger = fixture.debugElement
       .query(By.directive(AccordionTrigger))
       .injector.get(AccordionTrigger);
-    expect(panel._pattern).toBe(trigger._pattern);
+    expect(panel._triggerPattern()).toBe(trigger._pattern);
 
     expect(() => fixture.destroy()).not.toThrow();
-    expect(panel._pattern).toBeUndefined();
+    expect(panel._triggerPattern()).toBeUndefined();
+  });
+});
+
+describe('AccordionPanel visibility', () => {
+  it('should update visible() when a template reads it before the trigger links the panel', async () => {
+    const fixture = TestBed.createComponent(AccordionWithVisibleBinding);
+    await fixture.whenStable();
+
+    const panelEl = fixture.debugElement.query(By.directive(AccordionPanel))
+      .nativeElement as HTMLElement;
+    const trigger = fixture.debugElement
+      .query(By.directive(AccordionTrigger))
+      .injector.get(AccordionTrigger);
+
+    expect(panelEl.getAttribute('aria-labelledby')).toBe(trigger.element.id);
+    expect(panelEl.classList).toContain('is-hidden');
+    expect(panelEl.hasAttribute('inert')).toBeTrue();
+
+    trigger.expand();
+    await fixture.whenStable();
+
+    expect(trigger.element.getAttribute('aria-expanded')).toBe('true');
+    expect(panelEl.classList).not.toContain('is-hidden');
+    expect(panelEl.hasAttribute('inert')).toBeFalse();
+    expect(panelEl.textContent?.trim()).toBe('Content');
+
+    trigger.collapse();
+    await fixture.whenStable();
+
+    expect(trigger.element.getAttribute('aria-expanded')).toBe('false');
+    expect(panelEl.classList).toContain('is-hidden');
+    expect(panelEl.hasAttribute('inert')).toBeTrue();
   });
 });
 
@@ -899,6 +931,20 @@ describe('Accordion destruction', () => {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class StaticAccordion {}
+
+@Component({
+  template: `
+    <div ngAccordionGroup>
+      <button ngAccordionTrigger [panel]="panel">Trigger</button>
+      <div ngAccordionPanel #panel="ngAccordionPanel" [class.is-hidden]="!panel.visible()">
+        <ng-template ngAccordionContent>Content</ng-template>
+      </div>
+    </div>
+  `,
+  imports: [AccordionGroup, AccordionTrigger, AccordionPanel, AccordionContent],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class AccordionWithVisibleBinding {}
 
 @Component({
   template: `
