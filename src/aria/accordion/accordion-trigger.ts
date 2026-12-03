@@ -100,11 +100,11 @@ export class AccordionTrigger {
     effect(onCleanup => {
       const panel = this.panel();
       untracked(() => {
-        panel._pattern = this._pattern;
+        panel._triggerPattern.set(this._pattern);
         this._accordionGroup._collection.register(this);
       });
       onCleanup(() => {
-        panel._pattern = undefined;
+        panel._triggerPattern.set(undefined);
         this._accordionGroup._collection.unregister(this);
       });
     });
@@ -125,7 +125,7 @@ export class AccordionTrigger {
               'ngAccordionTrigger must not be nested inside its controlled ngAccordionPanel, otherwise it will become unreachable when collapsed.',
             );
           }
-          if (this.panel() && (this.panel() as any)._pattern !== this._pattern) {
+          if (this.panel() && this.panel()._triggerPattern() !== this._pattern) {
             violations.push(
               'ngAccordionPanel is already controlled by another ngAccordionTrigger.',
             );
