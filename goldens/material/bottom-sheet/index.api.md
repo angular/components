@@ -39,8 +39,8 @@ export class MatBottomSheet implements OnDestroy {
     dismiss<R = any>(result?: R): void;
     // (undocumented)
     ngOnDestroy(): void;
-    open<T, D = any, R = any>(component: ComponentType<T>, config?: MatBottomSheetConfig<D>): MatBottomSheetRef<T, R>;
-    open<T, D = any, R = any>(template: TemplateRef<T>, config?: MatBottomSheetConfig<D>): MatBottomSheetRef<T, R>;
+    open<T, D = any, R = any>(component: ComponentType<T>, config?: Partial<MatBottomSheetConfig<D>>): MatBottomSheetRef<T, R>;
+    open<T, D = any, R = any>(template: TemplateRef<T>, config?: Partial<MatBottomSheetConfig<D>>): MatBottomSheetRef<T, R>;
     get _openedBottomSheetRef(): MatBottomSheetRef<any> | null;
     set _openedBottomSheetRef(value: MatBottomSheetRef<any> | null);
     // (undocumented)

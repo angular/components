@@ -271,7 +271,7 @@ export function createGlobalPositionStrategy(_injector: Injector): GlobalPositio
 export function createNoopScrollStrategy(): NoopScrollStrategy;
 
 // @public
-export function createOverlayRef(injector: Injector, config?: OverlayConfig): OverlayRef;
+export function createOverlayRef(injector: Injector, config?: Partial<OverlayConfig>): OverlayRef;
 
 // @public
 export function createRepositionScrollStrategy(injector: Injector, config?: RepositionScrollStrategyConfig): RepositionScrollStrategy;
@@ -372,7 +372,7 @@ export interface OriginConnectionPosition {
 
 // @public
 export class Overlay {
-    create(config?: OverlayConfig): OverlayRef;
+    create(config?: Partial<OverlayConfig>): OverlayRef;
     position(): OverlayPositionBuilder;
     // (undocumented)
     scrollStrategies: ScrollStrategyOptions;
@@ -387,7 +387,7 @@ export const OVERLAY_DEFAULT_CONFIG: InjectionToken<OverlayDefaultConfig>;
 
 // @public
 export class OverlayConfig {
-    constructor(config?: OverlayConfig);
+    constructor(config?: Partial<OverlayConfig>);
     backdropClass?: string | string[];
     direction?: Direction | Directionality;
     disableAnimations?: boolean;

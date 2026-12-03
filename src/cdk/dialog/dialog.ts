@@ -95,7 +95,7 @@ export class Dialog implements OnDestroy {
    */
   open<R = unknown, D = unknown, C = unknown>(
     component: ComponentType<C>,
-    config?: DialogConfig<D, DialogRef<R, C>>,
+    config?: Partial<DialogConfig<D, DialogRef<R, C>>>,
   ): DialogRef<R, C>;
 
   /**
@@ -106,17 +106,17 @@ export class Dialog implements OnDestroy {
    */
   open<R = unknown, D = unknown, C = unknown>(
     template: TemplateRef<C>,
-    config?: DialogConfig<D, DialogRef<R, C>>,
+    config?: Partial<DialogConfig<D, DialogRef<R, C>>>,
   ): DialogRef<R, C>;
 
   open<R = unknown, D = unknown, C = unknown>(
     componentOrTemplateRef: ComponentType<C> | TemplateRef<C>,
-    config?: DialogConfig<D, DialogRef<R, C>>,
+    config?: Partial<DialogConfig<D, DialogRef<R, C>>>,
   ): DialogRef<R, C>;
 
   open<R = unknown, D = unknown, C = unknown>(
     componentOrTemplateRef: ComponentType<C> | TemplateRef<C>,
-    config?: DialogConfig<D, DialogRef<R, C>>,
+    config?: Partial<DialogConfig<D, DialogRef<R, C>>>,
   ): DialogRef<R, C> {
     const defaults = (this._defaultOptions || new DialogConfig()) as DialogConfig<
       D,

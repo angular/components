@@ -43,11 +43,11 @@ export class MatSnackBar implements OnDestroy {
     handsetCssClass: string;
     // (undocumented)
     ngOnDestroy(): void;
-    open(message: string, action?: string, config?: MatSnackBarConfig): MatSnackBarRef<TextOnlySnackBar>;
+    open(message: string, action?: string, config?: Partial<MatSnackBarConfig>): MatSnackBarRef<TextOnlySnackBar>;
     get _openedSnackBarRef(): MatSnackBarRef<any> | null;
     set _openedSnackBarRef(value: MatSnackBarRef<any> | null);
-    openFromComponent<T, D = any>(component: ComponentType<T>, config?: MatSnackBarConfig<D>): MatSnackBarRef<T>;
-    openFromTemplate(template: TemplateRef<any>, config?: MatSnackBarConfig): MatSnackBarRef<EmbeddedViewRef<any>>;
+    openFromComponent<T, D = any>(component: ComponentType<T>, config?: Partial<MatSnackBarConfig<D>>): MatSnackBarRef<T>;
+    openFromTemplate(template: TemplateRef<any>, config?: Partial<MatSnackBarConfig>): MatSnackBarRef<EmbeddedViewRef<any>>;
     simpleSnackBarComponent: typeof SimpleSnackBar;
     snackBarContainerComponent: typeof MatSnackBarContainer;
     // (undocumented)
