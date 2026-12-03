@@ -1086,7 +1086,7 @@ describe('MatIcon', () => {
       fixture.componentInstance.iconName = 'fido';
       fixture.changeDetectorRef.markForCheck();
       fixture.detectChanges();
-      const circle = fixture.nativeElement.querySelector('mat-icon svg circle');
+      const circle = fixture.nativeElement.querySelector('mat-icon svg circle[mask]');
       const value = circle.getAttribute('mask')!;
 
       // A backslash must not be able to escape the closing quote of the string.
