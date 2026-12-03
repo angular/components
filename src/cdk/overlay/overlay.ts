@@ -49,7 +49,7 @@ export const OVERLAY_DEFAULT_CONFIG = new InjectionToken<OverlayDefaultConfig>(
  * @param config Configuration applied to the overlay.
  * @returns Reference to the created overlay.
  */
-export function createOverlayRef(injector: Injector, config?: OverlayConfig): OverlayRef {
+export function createOverlayRef(injector: Injector, config?: Partial<OverlayConfig>): OverlayRef {
   // This is done in the overlay container as well, but we have it here
   // since it's common to mock out the overlay container in tests.
   injector.get(_CdkPrivateStyleLoader).load(_CdkOverlayStyleLoader);
@@ -137,7 +137,7 @@ export class Overlay {
    * @param config Configuration applied to the overlay.
    * @returns Reference to the created overlay.
    */
-  create(config?: OverlayConfig): OverlayRef {
+  create(config?: Partial<OverlayConfig>): OverlayRef {
     return createOverlayRef(this._injector, config);
   }
 

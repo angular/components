@@ -112,7 +112,7 @@ export class MatDialog implements OnDestroy {
    */
   open<T, D = any, R = any>(
     component: ComponentType<T>,
-    config?: MatDialogConfig<D>,
+    config?: Partial<MatDialogConfig<D>>,
   ): MatDialogRef<T, R>;
 
   /**
@@ -123,17 +123,17 @@ export class MatDialog implements OnDestroy {
    */
   open<T, D = any, R = any>(
     template: TemplateRef<T>,
-    config?: MatDialogConfig<D>,
+    config?: Partial<MatDialogConfig<D>>,
   ): MatDialogRef<T, R>;
 
   open<T, D = any, R = any>(
     template: ComponentType<T> | TemplateRef<T>,
-    config?: MatDialogConfig<D>,
+    config?: Partial<MatDialogConfig<D>>,
   ): MatDialogRef<T, R>;
 
   open<T, D = any, R = any>(
     componentOrTemplateRef: ComponentType<T> | TemplateRef<T>,
-    config?: MatDialogConfig<D>,
+    config?: Partial<MatDialogConfig<D>>,
   ): MatDialogRef<T, R> {
     let dialogRef: MatDialogRef<T, R>;
     config = {...(this._defaultOptions || new MatDialogConfig()), ...config};
