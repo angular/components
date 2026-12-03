@@ -57,7 +57,7 @@ export class MatBottomSheet implements OnDestroy {
    */
   open<T, D = any, R = any>(
     component: ComponentType<T>,
-    config?: MatBottomSheetConfig<D>,
+    config?: Partial<MatBottomSheetConfig<D>>,
   ): MatBottomSheetRef<T, R>;
 
   /**
@@ -68,12 +68,12 @@ export class MatBottomSheet implements OnDestroy {
    */
   open<T, D = any, R = any>(
     template: TemplateRef<T>,
-    config?: MatBottomSheetConfig<D>,
+    config?: Partial<MatBottomSheetConfig<D>>,
   ): MatBottomSheetRef<T, R>;
 
   open<T, D = any, R = any>(
     componentOrTemplateRef: ComponentType<T> | TemplateRef<T>,
-    config?: MatBottomSheetConfig<D>,
+    config?: Partial<MatBottomSheetConfig<D>>,
   ): MatBottomSheetRef<T, R> {
     const _config = {...(this._defaultOptions || new MatBottomSheetConfig()), ...config};
     let ref: MatBottomSheetRef<T, R>;

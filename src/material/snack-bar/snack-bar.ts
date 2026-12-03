@@ -93,7 +93,7 @@ export class MatSnackBar implements OnDestroy {
    */
   openFromComponent<T, D = any>(
     component: ComponentType<T>,
-    config?: MatSnackBarConfig<D>,
+    config?: Partial<MatSnackBarConfig<D>>,
   ): MatSnackBarRef<T> {
     return this._attach(component, config) as MatSnackBarRef<T>;
   }
@@ -107,7 +107,7 @@ export class MatSnackBar implements OnDestroy {
    */
   openFromTemplate(
     template: TemplateRef<any>,
-    config?: MatSnackBarConfig,
+    config?: Partial<MatSnackBarConfig>,
   ): MatSnackBarRef<EmbeddedViewRef<any>> {
     return this._attach(template, config);
   }
@@ -121,7 +121,7 @@ export class MatSnackBar implements OnDestroy {
   open(
     message: string,
     action: string = '',
-    config?: MatSnackBarConfig,
+    config?: Partial<MatSnackBarConfig>,
   ): MatSnackBarRef<TextOnlySnackBar> {
     const _config = {...this._defaultConfig, ...config};
 
