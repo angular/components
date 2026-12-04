@@ -160,6 +160,19 @@ export class MatButtonBase implements AfterViewInit, OnDestroy {
     const element = this._elementRef.nativeElement;
 
     this._isAnchor = element.tagName === 'A';
+
+    // Another directive on the same element can set a static `tabindex` through its host
+    // attributes (e.g. `matTreeNodeToggle`). Use it as the default, because the `tabindex` host
+    // binding would otherwise remove it. Anchors are skipped, because their `tabindex` can also
+    // come from the `disabled` state (e.g. when hydrating server-rendered DOM).
+    if (!this._isAnchor) {
+      const initialTabIndex = element.getAttribute('tabindex');
+
+      if (initialTabIndex !== null) {
+        this.tabIndex = numberAttribute(initialTabIndex);
+      }
+    }
+
     this.disabledInteractive = this._config?.disabledInteractive ?? false;
     this.color = this._config?.color ?? null;
     this._rippleLoader?.configureRipple(element, {className: 'mat-mdc-button-ripple'});
