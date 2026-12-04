@@ -1,5 +1,5 @@
 import {createMouseEvent, dispatchEvent} from '@angular/cdk/testing/private';
-import {ApplicationRef, Component, ChangeDetectionStrategy} from '@angular/core';
+import {ApplicationRef, Component, ChangeDetectionStrategy, Directive, signal} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {ThemePalette} from '../core';
 import {By} from '@angular/platform-browser';
@@ -256,6 +256,34 @@ describe('MatButton', () => {
         'mat-mdc-button-progress-indicator-shown',
       );
     });
+  });
+
+  it('should keep a tabindex set through the host attributes of another directive', () => {
+    const fixture = TestBed.createComponent(ButtonWithHostTabindexDirective);
+    fixture.detectChanges();
+    const button = fixture.nativeElement.querySelector('.without-binding');
+
+    expect(button.getAttribute('tabindex')).toBe('-1');
+  });
+
+  it('should let a tabindex binding override a tabindex set by another directive', () => {
+    const fixture = TestBed.createComponent(ButtonWithHostTabindexDirective);
+    fixture.componentInstance.tabIndex = 2;
+    fixture.detectChanges();
+    const button = fixture.nativeElement.querySelector('.with-binding');
+
+    expect(button.getAttribute('tabindex')).toBe('2');
+  });
+
+  it('should not keep the initial tabindex of a disabled anchor once it is enabled', () => {
+    const fixture = TestBed.createComponent(AnchorWithHostTabindexDirective);
+    fixture.detectChanges();
+    const anchor = fixture.nativeElement.querySelector('a');
+    expect(anchor.getAttribute('tabindex')).toBe('-1');
+
+    fixture.componentInstance.disabled.set(false);
+    fixture.detectChanges();
+    expect(anchor.hasAttribute('tabindex')).toBe(false);
   });
 
   // Anchor button tests
@@ -558,4 +586,32 @@ class TestApp {
   increment() {
     this.clickCount++;
   }
+}
+
+/** Directive that sets a static `tabindex` through its host attributes. */
+@Directive({
+  selector: '[hostTabindex]',
+  host: {'tabindex': '-1'},
+})
+class HostTabindexDirective {}
+
+@Component({
+  template: `
+    <button class="without-binding" matButton hostTabindex>Toggle</button>
+    <button class="with-binding" matButton hostTabindex [tabIndex]="tabIndex">Toggle</button>
+  `,
+  imports: [MatButtonModule, HostTabindexDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class ButtonWithHostTabindexDirective {
+  tabIndex: number | undefined;
+}
+
+@Component({
+  template: `<a matButton hostTabindex href="#" [disabled]="disabled()">Link</a>`,
+  imports: [MatButtonModule, HostTabindexDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class AnchorWithHostTabindexDirective {
+  disabled = signal(true);
 }
