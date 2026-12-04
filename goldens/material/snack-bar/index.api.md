@@ -7,6 +7,7 @@
 import { AfterViewInit } from '@angular/core';
 import { AriaLivePoliteness } from '@angular/cdk/a11y';
 import { BasePortalOutlet } from '@angular/cdk/portal';
+import { Binding } from '@angular/core';
 import { CdkPortalOutlet } from '@angular/cdk/portal';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { ComponentRef } from '@angular/core';
@@ -75,6 +76,7 @@ export class MatSnackBarActions {
 // @public
 export class MatSnackBarConfig<D = any> {
     announcementMessage?: string;
+    bindings?: Binding[];
     data?: D | null;
     direction?: Direction;
     duration?: number;

@@ -198,7 +198,7 @@ export class MatSnackBar implements OnDestroy {
       snackBarRef.instance = container.attachTemplatePortal(portal);
     } else {
       const injector = this._createInjector(config, snackBarRef);
-      const portal = new ComponentPortal(content, undefined, injector);
+      const portal = new ComponentPortal(content, undefined, injector, null, config.bindings);
       const contentRef = container.attachComponentPortal<T>(portal);
 
       // We can't pass this via the injector, because the injector is created earlier.

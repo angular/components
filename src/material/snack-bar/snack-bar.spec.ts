@@ -5,11 +5,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   Directive,
+  Input,
   TemplateRef,
   ViewChild,
   ViewContainerRef,
   signal,
   inject,
+  inputBinding,
 } from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {
@@ -591,6 +593,15 @@ describe('MatSnackBar', () => {
         .toBe('Chimichanga');
     });
 
+    it('should be able to apply bindings', () => {
+      const snackBarRef = snackBar.openFromComponent(BurritosNotification, {
+        bindings: [inputBinding('flavor', () => 'pepperoni')],
+      });
+      viewContainerFixture.detectChanges();
+
+      expect(snackBarRef.instance.flavor).toBe('pepperoni');
+    });
+
     it('should allow manually dismissing with an action', async () => {
       const dismissCompleteSpy = jasmine.createSpy('dismiss complete spy');
       const actionCompleteSpy = jasmine.createSpy('action complete spy');
@@ -1005,6 +1016,7 @@ class ComponentWithTemplateRef {
 class BurritosNotification {
   snackBarRef = inject<MatSnackBarRef<BurritosNotification>>(MatSnackBarRef);
   data = inject(MAT_SNACK_BAR_DATA);
+  @Input() flavor = 'unknown';
 }
 
 @Component({

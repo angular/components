@@ -6,7 +6,7 @@
  * found in the LICENSE file at https://angular.dev/license
  */
 
-import {ViewContainerRef, InjectionToken} from '@angular/core';
+import {ViewContainerRef, InjectionToken, Binding} from '@angular/core';
 import {AriaLivePoliteness} from '@angular/cdk/a11y';
 import {Direction} from '@angular/cdk/bidi';
 
@@ -55,4 +55,10 @@ export class MatSnackBarConfig<D = any> {
 
   /** The vertical position to place the snack bar. */
   verticalPosition?: MatSnackBarVerticalPosition = 'bottom';
+
+  /**
+   * Bindings to apply to the component rendered inside the snack bar.
+   * Does nothing for template-based snack bars.
+   */
+  bindings?: Binding[];
 }
