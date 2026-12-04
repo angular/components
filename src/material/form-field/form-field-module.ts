@@ -7,7 +7,6 @@
  */
 
 import {BidiModule} from '@angular/cdk/bidi';
-import {ObserversModule} from '@angular/cdk/observers';
 import {NgModule} from '@angular/core';
 import {MatError} from './directives/error';
 import {MatHint} from './directives/hint';
@@ -17,7 +16,7 @@ import {MatSuffix} from './directives/suffix';
 import {MatFormField} from './form-field';
 
 @NgModule({
-  imports: [ObserversModule, MatFormField, MatLabel, MatError, MatHint, MatPrefix, MatSuffix],
+  imports: [MatFormField, MatLabel, MatError, MatHint, MatPrefix, MatSuffix],
   exports: [MatFormField, MatLabel, MatHint, MatError, MatPrefix, MatSuffix, BidiModule],
 })
 export class MatFormFieldModule {}

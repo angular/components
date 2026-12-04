@@ -7,7 +7,6 @@
  */
 
 import {NgModule} from '@angular/core';
-import {MatRippleModule} from '../core';
 import {OverlayModule} from '@angular/cdk/overlay';
 import {CdkScrollableModule} from '@angular/cdk/scrolling';
 import {BidiModule} from '@angular/cdk/bidi';
@@ -19,7 +18,6 @@ import {MatContextMenuTrigger} from './context-menu-trigger';
 
 @NgModule({
   imports: [
-    MatRippleModule,
     OverlayModule,
     MatMenu,
     MatMenuItem,
