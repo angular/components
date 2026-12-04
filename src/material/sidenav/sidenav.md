@@ -147,12 +147,16 @@ while it is open, you can use the `autosize` option to tell Material to continue
 Note that you should use this option **at your own risk**, because it could cause performance
 issues.
 
+Note that in M3 themes the drawer has a fixed default width, so it won't change size based on its
+content unless its width is set to `auto`. This can be done either through CSS or by setting the
+`container-width` token to `auto` using the `sidenav-overrides` mixin.
+
 <!-- example(sidenav-autosize) -->
 
 ### Setting the sidenav's size
 
-The `<mat-sidenav>` and `<mat-drawer>` will, by default, fit the size of its content. The width can
-be explicitly set via CSS:
+By default the `<mat-sidenav>` and `<mat-drawer>` have a fixed width of 360px in M3 themes and fit
+the size of their content in M2 themes. The width can be explicitly set via CSS:
 
 ```css
 mat-sidenav {
