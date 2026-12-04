@@ -23,17 +23,17 @@ catalog:
   '@angular-devkit/schematics': 22.3.0-rc.0
   '@angular/build': 22.3.0-rc.0
   '@angular/cli': 22.3.0-rc.0
-  '@angular/common': 22.3.0-rc.0
-  '@angular/compiler-cli': 22.3.0-rc.0
-  '@angular/compiler': 22.3.0-rc.0
-  '@angular/core': 22.3.0-rc.0
+  '@angular/common': 22.4.0-next.0
+  '@angular/compiler-cli': 22.4.0-next.0
+  '@angular/compiler': 22.4.0-next.0
+  '@angular/core': 22.4.0-next.0
   '@angular/ssr': 22.3.0-rc.0
-  '@angular/forms': 22.3.0-rc.0
-  '@angular/localize': 22.3.0-rc.0
-  '@angular/platform-browser': 22.3.0-rc.0
-  '@angular/platform-browser-dynamic': 22.3.0-rc.0
-  '@angular/platform-server': 22.3.0-rc.0
-  '@angular/router': 22.3.0-rc.0
+  '@angular/forms': 22.4.0-next.0
+  '@angular/localize': 22.4.0-next.0
+  '@angular/platform-browser': 22.4.0-next.0
+  '@angular/platform-browser-dynamic': 22.4.0-next.0
+  '@angular/platform-server': 22.4.0-next.0
+  '@angular/router': 22.4.0-next.0
   '@schematics/angular': 22.3.0-rc.0
   'rxjs': ^6.6.7
 

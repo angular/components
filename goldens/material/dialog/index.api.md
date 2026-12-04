@@ -74,10 +74,10 @@ export class MatDialog implements OnDestroy {
     getDialogById(id: string): MatDialogRef<any> | undefined;
     // (undocumented)
     ngOnDestroy(): void;
-    open<T, D = any, R = any>(component: ComponentType<T>, config?: MatDialogConfig<D>): MatDialogRef<T, R>;
-    open<T, D = any, R = any>(template: TemplateRef<T>, config?: MatDialogConfig<D>): MatDialogRef<T, R>;
+    open<T, D = any, R = any>(component: ComponentType<T>, config?: Partial<MatDialogConfig<D>>): MatDialogRef<T, R>;
+    open<T, D = any, R = any>(template: TemplateRef<T>, config?: Partial<MatDialogConfig<D>>): MatDialogRef<T, R>;
     // (undocumented)
-    open<T, D = any, R = any>(template: ComponentType<T> | TemplateRef<T>, config?: MatDialogConfig<D>): MatDialogRef<T, R>;
+    open<T, D = any, R = any>(template: ComponentType<T> | TemplateRef<T>, config?: Partial<MatDialogConfig<D>>): MatDialogRef<T, R>;
     get openDialogs(): MatDialogRef<any>[];
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MatDialog, never>;

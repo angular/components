@@ -91,10 +91,10 @@ export class Dialog implements OnDestroy {
     getDialogById<R, C>(id: string): DialogRef<R, C> | undefined;
     // (undocumented)
     ngOnDestroy(): void;
-    open<R = unknown, D = unknown, C = unknown>(component: ComponentType<C>, config?: DialogConfig<D, DialogRef<R, C>>): DialogRef<R, C>;
-    open<R = unknown, D = unknown, C = unknown>(template: TemplateRef<C>, config?: DialogConfig<D, DialogRef<R, C>>): DialogRef<R, C>;
+    open<R = unknown, D = unknown, C = unknown>(component: ComponentType<C>, config?: Partial<DialogConfig<D, DialogRef<R, C>>>): DialogRef<R, C>;
+    open<R = unknown, D = unknown, C = unknown>(template: TemplateRef<C>, config?: Partial<DialogConfig<D, DialogRef<R, C>>>): DialogRef<R, C>;
     // (undocumented)
-    open<R = unknown, D = unknown, C = unknown>(componentOrTemplateRef: ComponentType<C> | TemplateRef<C>, config?: DialogConfig<D, DialogRef<R, C>>): DialogRef<R, C>;
+    open<R = unknown, D = unknown, C = unknown>(componentOrTemplateRef: ComponentType<C> | TemplateRef<C>, config?: Partial<DialogConfig<D, DialogRef<R, C>>>): DialogRef<R, C>;
     get openDialogs(): readonly DialogRef<any, any>[];
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<Dialog, never>;

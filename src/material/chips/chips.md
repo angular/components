@@ -170,7 +170,7 @@ The chips components support 3 user interaction patterns, each with its own cont
 
 #### Static Content
 
-`<mat-chip-set>` and `<mat-chip>` as an unordered list : Present a list of items that are not interactive. This interaction pattern mimics using `ul` and `li` elements. Apply role="list" to the `<mat-list>`. Apply role="listitem" to each `<mat-list-item>`.
+`<mat-chip-set>` and `<mat-chip>` as an unordered list : Present a list of items that are not interactive. This interaction pattern mimics using `ul` and `li` elements. Apply role="list" to the `<mat-chip-set>`. Apply role="listitem" to each `<mat-chip>`.
 
 ```html
 <mat-chip-set role="list">

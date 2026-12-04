@@ -92,7 +92,7 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
 
 // @public
 export interface MatTooltipDefaultOptions {
-    detectHoverCapability?: boolean | (() => boolean);
+    detectHoverCapability?: boolean | 'hybrid' | (() => boolean | 'hybrid');
     disableTooltipInteractivity?: boolean;
     hideDelay: number;
     position?: TooltipPosition;

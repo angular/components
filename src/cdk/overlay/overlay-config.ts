@@ -80,7 +80,7 @@ export class OverlayConfig {
    */
   eventPredicate?: (event: Event) => boolean;
 
-  constructor(config?: OverlayConfig) {
+  constructor(config?: Partial<OverlayConfig>) {
     if (config) {
       // Use `Iterable` instead of `Array` because TypeScript, as of 3.6.3,
       // loses the array generic type in the `for of`. But we *also* have to use `Array` because
