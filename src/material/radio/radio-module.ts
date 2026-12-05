@@ -8,11 +8,10 @@
 
 import {BidiModule} from '@angular/cdk/bidi';
 import {NgModule} from '@angular/core';
-import {MatRippleModule} from '../core';
 import {MatRadioButton, MatRadioGroup} from './radio';
 
 @NgModule({
-  imports: [MatRippleModule, MatRadioGroup, MatRadioButton],
+  imports: [MatRadioGroup, MatRadioButton],
   exports: [BidiModule, MatRadioGroup, MatRadioButton],
 })
 export class MatRadioModule {}

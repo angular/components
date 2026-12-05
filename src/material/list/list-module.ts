@@ -7,7 +7,6 @@
  */
 
 import {NgModule} from '@angular/core';
-import {MatPseudoCheckboxModule, MatRippleModule} from '../core';
 import {MatDividerModule, MatDivider} from '../divider';
 import {MatActionList} from './action-list';
 import {MatList, MatListItem} from './list';
@@ -22,7 +21,6 @@ import {
 } from './list-item-sections';
 import {MatNavList} from './nav-list';
 import {MatSelectionList} from './selection-list';
-import {ObserversModule} from '@angular/cdk/observers';
 import {BidiModule} from '@angular/cdk/bidi';
 
 // Export required to fix compiler confusion about import module paths
@@ -30,9 +28,6 @@ export {MatDivider};
 
 @NgModule({
   imports: [
-    ObserversModule,
-    MatRippleModule,
-    MatPseudoCheckboxModule,
     MatList,
     MatActionList,
     MatNavList,

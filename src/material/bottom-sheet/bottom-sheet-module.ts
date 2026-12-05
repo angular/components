@@ -7,14 +7,13 @@
  */
 
 import {DialogModule} from '@angular/cdk/dialog';
-import {PortalModule} from '@angular/cdk/portal';
 import {NgModule} from '@angular/core';
 import {BidiModule} from '@angular/cdk/bidi';
 import {MatBottomSheetContainer} from './bottom-sheet-container';
 import {MatBottomSheet} from './bottom-sheet';
 
 @NgModule({
-  imports: [DialogModule, PortalModule, MatBottomSheetContainer],
+  imports: [DialogModule, MatBottomSheetContainer],
   exports: [MatBottomSheetContainer, BidiModule],
   providers: [MatBottomSheet],
 })
