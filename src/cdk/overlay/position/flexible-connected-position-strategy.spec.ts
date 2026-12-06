@@ -3031,6 +3031,65 @@ describe('FlexibleConnectedPositionStrategy', () => {
       expect(overlayRef.hostElement.getAttribute('popover')).toBe('manual');
     });
   });
+
+  describe('with a CSS zoom on an ancestor of the origin', () => {
+    let zoomedElement: HTMLElement;
+    let originElement: HTMLElement;
+
+    beforeEach(() => {
+      zoomedElement = document.createElement('div');
+      originElement = createPositionedBlockElement();
+      originElement.style.top = '100px';
+      originElement.style.left = '100px';
+      zoomedElement.appendChild(originElement);
+      document.body.appendChild(zoomedElement);
+    });
+
+    afterEach(() => {
+      zoomedElement.remove();
+    });
+
+    function getPositionStrategy() {
+      return createFlexibleConnectedPositionStrategy(injector, originElement)
+        .withPopoverLocation('inline')
+        .withFlexibleDimensions(false)
+        .withPositions([
+          {
+            overlayX: 'start',
+            overlayY: 'top',
+            originX: 'start',
+            originY: 'bottom',
+          },
+        ]);
+    }
+
+    [0.8, 1.25].forEach(zoom => {
+      it(`should position an inline popover below the origin with a zoom of ${zoom}`, () => {
+        zoomedElement.style.zoom = `${zoom}`;
+        attachOverlay({positionStrategy: getPositionStrategy(), usePopover: true});
+
+        const originRect = originElement.getBoundingClientRect();
+        const overlayRect = overlayRef.overlayElement.getBoundingClientRect();
+
+        expect(Math.round(overlayRect.top)).toBe(Math.round(originRect.bottom));
+        expect(Math.round(overlayRect.left)).toBe(Math.round(originRect.left));
+      });
+    });
+
+    it('should update the position when the zoom changes', () => {
+      zoomedElement.style.zoom = '0.8';
+      attachOverlay({positionStrategy: getPositionStrategy(), usePopover: true});
+
+      zoomedElement.style.zoom = '1.25';
+      overlayRef.updatePosition();
+
+      const originRect = originElement.getBoundingClientRect();
+      const overlayRect = overlayRef.overlayElement.getBoundingClientRect();
+
+      expect(Math.round(overlayRect.top)).toBe(Math.round(originRect.bottom));
+      expect(Math.round(overlayRect.left)).toBe(Math.round(originRect.left));
+    });
+  });
 });
 
 /** Creates an absolutely positioned, display: block element with a default size. */

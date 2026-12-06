@@ -165,6 +165,9 @@ export class FlexibleConnectedPositionStrategy implements PositionStrategy {
   /** Configures where in the DOM to insert the overlay when popovers are enabled. */
   private _popoverLocation: FlexibleOverlayPopoverLocation = 'global';
 
+  /** Value of the `zoom` that was set on the overlay host to cancel out the zoom that it inherits. */
+  private _zoomCompensation = 1;
+
   /** Observable sequence of position changes. */
   positionChanges: Observable<ConnectedOverlayPositionChange> = this._positionChanges;
 
@@ -244,6 +247,7 @@ export class FlexibleConnectedPositionStrategy implements PositionStrategy {
     this._clearPanelClasses();
     this._resetOverlayElementStyles();
     this._resetBoundingBoxStyles();
+    this._compensateInheritedZoom();
 
     // We need the bounding rects for the origin, the overlay and the container to determine how to position
     // the overlay relative to the origin.
@@ -1294,6 +1298,35 @@ export class FlexibleConnectedPositionStrategy implements PositionStrategy {
       height,
       width,
     };
+  }
+
+  /**
+   * Overlays that are inserted next to their origin inherit the CSS `zoom` of the origin's
+   * ancestors. This scales the `top` and `left` values that we set, but the rects that we measure
+   * already include the zoom, which leaves the overlay in the wrong place. This method cancels out
+   * the inherited zoom so that the overlay is positioned as if it was in the overlay container.
+   */
+  private _compensateInheritedZoom() {
+    if (!this._overlayRef.getConfig().usePopover || this._popoverLocation === 'global') {
+      return;
+    }
+
+    // The host is as wide as the viewport, which makes the ratio between its measured and its
+    // layout width the zoom that is applied to it.
+    const host = this._overlayRef.hostElement;
+    const layoutWidth = host.offsetWidth;
+
+    if (!layoutWidth) {
+      return;
+    }
+
+    const zoom = host.getBoundingClientRect().width / layoutWidth;
+
+    // The tolerance accounts for `offsetWidth` being rounded.
+    if (Math.abs(zoom - 1) > 0.01) {
+      this._zoomCompensation /= zoom;
+      host.style.zoom = `${this._zoomCompensation}`;
+    }
   }
 
   /** Gets the dimensions of the overlay container. */
