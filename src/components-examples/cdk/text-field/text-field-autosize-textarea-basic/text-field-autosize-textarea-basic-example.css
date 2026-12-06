@@ -1,0 +1,11 @@
+.demo-label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.demo-textarea {
+  box-sizing: border-box;
+  display: block;
+  margin-bottom: 16px;
+  width: 100%;
+}
