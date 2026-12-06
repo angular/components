@@ -68,6 +68,25 @@ describe('MatToolbar', () => {
       expect(toolbar.classList).toContain('mat-toolbar-multiple-rows');
     });
   });
+
+  describe('with mat-typography', () => {
+    let typographyStyles: HTMLStyleElement | undefined;
+
+    afterEach(() => typographyStyles?.remove());
+
+    it('should give heading styles precedence over mat-typography', () => {
+      const fixture = TestBed.createComponent(ToolbarWithHeading);
+      fixture.detectChanges();
+
+      // Added after the toolbar styles so that it would win if the specificity was equal.
+      typographyStyles = document.createElement('style');
+      typographyStyles.textContent = '.mat-typography h1 { margin: 0 0 16px; }';
+      document.head.appendChild(typographyStyles);
+
+      const heading = fixture.nativeElement.querySelector('h1');
+      expect(getComputedStyle(heading).marginBottom).toBe('0px');
+    });
+  });
 });
 
 @Component({
@@ -127,3 +146,16 @@ class ToolbarMixedRowModes {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class ToolbarMultipleIndirectRows {}
+
+@Component({
+  template: `
+    <div class="mat-typography">
+      <mat-toolbar>
+        <h1>Title</h1>
+      </mat-toolbar>
+    </div>
+  `,
+  imports: [MatToolbarModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class ToolbarWithHeading {}
