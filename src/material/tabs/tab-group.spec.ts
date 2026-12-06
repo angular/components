@@ -969,6 +969,51 @@ describe('MatTabGroup', () => {
     });
   });
 
+  describe('with a fixed height', () => {
+    function getHeights(fixture: ComponentFixture<TabGroupWithFixedHeight>) {
+      const element: HTMLElement = fixture.nativeElement;
+      return {
+        group: element.querySelector('mat-tab-group')!.getBoundingClientRect().height,
+        header: element.querySelector('.mat-mdc-tab-header')!.getBoundingClientRect().height,
+        wrapper: element.querySelector('.mat-mdc-tab-body-wrapper')!.getBoundingClientRect().height,
+        content: element.querySelector('.test-content')!.getBoundingClientRect().height,
+      };
+    }
+
+    it('should let the content fill the height of the tab group', () => {
+      const fixture = TestBed.createComponent(TabGroupWithFixedHeight);
+      fixture.detectChanges();
+
+      const {group, header, wrapper, content} = getHeights(fixture);
+
+      expect(group).toBe(300);
+      expect(wrapper).toBeCloseTo(group - header, 0);
+      expect(content).toBeCloseTo(group - header, 0);
+    });
+
+    it('should let the content of other tabs fill the height of the tab group', () => {
+      const fixture = TestBed.createComponent(TabGroupWithFixedHeight);
+      fixture.detectChanges();
+      fixture.componentInstance.tabGroup.selectedIndex = 1;
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+
+      const {group, header, content} = getHeights(fixture);
+
+      expect(content).toBeCloseTo(group - header, 0);
+    });
+
+    it('should not stretch the content of a tab group with a dynamic height', () => {
+      const fixture = TestBed.createComponent(TabGroupWithFixedHeight);
+      fixture.componentInstance.dynamicHeight = true;
+      fixture.detectChanges();
+
+      const {group, header, wrapper} = getHeights(fixture);
+
+      expect(wrapper).toBeLessThan(group - header);
+    });
+  });
+
   describe('tabs with custom css classes', () => {
     let fixture: ComponentFixture<TabsWithClassesTestApp>;
     let labelElements: DebugElement[];
@@ -1551,6 +1596,25 @@ class TabGroupWithIndirectDescendantTabs {
 })
 class TabGroupWithInkBarFitToContent {
   fitInkBarToContent = true;
+}
+
+@Component({
+  template: `
+    <mat-tab-group style="height: 300px" [dynamicHeight]="dynamicHeight">
+      <mat-tab label="One">
+        <div class="test-content" style="height: 100%"></div>
+      </mat-tab>
+      <mat-tab label="Two">
+        <div class="test-content" style="height: 100%"></div>
+      </mat-tab>
+    </mat-tab-group>
+  `,
+  imports: [MatTabsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class TabGroupWithFixedHeight {
+  @ViewChild(MatTabGroup) tabGroup!: MatTabGroup;
+  dynamicHeight = false;
 }
 
 @Component({

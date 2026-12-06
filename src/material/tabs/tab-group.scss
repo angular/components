@@ -39,4 +39,10 @@
   transition: height tabs-common.$mat-tab-animation-duration variables.$ease-in-out-curve-function;
 
   @include private.private-animation-noop();
+
+  // Allows the tab content to fill the height of a tab group that has a fixed height.
+  // Groups with a dynamic height set the height of the wrapper themselves.
+  .mat-mdc-tab-group:not(.mat-mdc-tab-group-dynamic-height) > & {
+    flex-grow: 1;
+  }
 }
