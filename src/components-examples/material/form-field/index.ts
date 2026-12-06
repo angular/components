@@ -10,3 +10,7 @@ export {FormFieldHintExample} from './form-field-hint/form-field-hint-example';
 export {FormFieldLabelExample} from './form-field-label/form-field-label-example';
 export {FormFieldOverviewExample} from './form-field-overview/form-field-overview-example';
 export {FormFieldPrefixSuffixExample} from './form-field-prefix-suffix/form-field-prefix-suffix-example';
+export {
+  FormFieldWrappedControlExample,
+  LanguageSelect,
+} from './form-field-wrapped-control/form-field-wrapped-control-example';

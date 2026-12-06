@@ -1,5 +1,31 @@
 # Creating a custom form field control
 
+## Wrapping an existing Material control
+
+If your component only configures an existing Material control, for example a `mat-select` with a
+fixed list of options and a shared error message, you don't need to implement
+`MatFormFieldControl`. Keep the value on the Material control and let the wrapper reuse the
+`FormControl` that the parent form created for it:
+
+<!-- example(form-field-wrapped-control) -->
+
+The wrapper works with `formControlName`, `formControl` and `ngModel`, because it follows three
+steps:
+
+1. Inject `NgControl` with `self: true` to get the control that the parent form created for the
+   wrapper's host element.
+2. Bind that control to the inner Material control with `[formControl]`. Value, validation, touched
+   and dirty state, and error state then work as they do for any other Material control.
+3. Assign the wrapper itself as `ngControl.valueAccessor`. Directives such as `formControlName`
+   require a value accessor on their element, but the inner control is already bound to the same
+   control, so the accessor methods can be empty.
+
+The wrapper can also render the errors of the control (as in the example above), so that messages
+used in many places live in one component.
+
+Use the approach below when the wrapper has to be the direct child of `<mat-form-field>`, or when it
+exposes a value that no existing Material control represents.
+
 It is possible to create custom form field controls that can be used inside `<mat-form-field>`. This
 can be useful if you need to create a component that shares a lot of common behavior with a form
 field, but adds some additional logic.

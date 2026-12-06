@@ -57,6 +57,7 @@ ng_project(
         "//src/material/form-field/testing",
         "//src/material/input",
         "//src/material/input/testing",
+        "//src/material/select/testing",
     ],
 )
 
