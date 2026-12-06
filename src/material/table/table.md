@@ -139,6 +139,15 @@ adding a `(click)` handler to the row template will cause each individual row to
 
 <!-- example(table-row-binding) -->
 
+#### Row recycling
+
+The `recycleRows` attribute is deprecated and has no effect. It previously enabled a view-repeater
+strategy that recycled row views to reduce rendering latency, but it was not compatible with tables
+that animate rows. Remove `recycleRows` from your templates; the directive will be removed in a
+future major release. See the
+[`MatRecycleRows` API reference](https://material.angular.dev/components/table/api#MatRecycleRows)
+for the deprecation notice.
+
 ### Features
 
 The `MatTable` is focused on a single responsibility: efficiently render rows of data in a
