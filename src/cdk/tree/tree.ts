@@ -1411,6 +1411,7 @@ export class CdkTreeNode<T, K = T> implements OnDestroy, OnInit, TreeKeyManagerI
       CdkTreeNode.mostRecentTreeNode = null;
     }
 
+    this._tree._unregisterNode(this);
     this._dataChanges.complete();
     this._destroyed.next();
     this._destroyed.complete();
