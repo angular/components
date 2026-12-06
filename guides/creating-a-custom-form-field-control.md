@@ -42,6 +42,27 @@ because the directive on its host element provides the group:
 2. Bind that group to the component's template with `[formGroup]`, so that `formControlName` and
    `mat-error` work with the nested controls as usual.
 
+### Wrapping a control that picks its value elsewhere
+
+Sometimes the value of the control isn't what the user sees or types. For example, a user picker can
+show the name of a user and open a dialog to change it, while the form holds the id of that user:
+
+<!-- example(form-field-wrapped-picker) -->
+
+Here the wrapper has a value of its own, so it implements `ControlValueAccessor` and registers
+itself as `ngControl.valueAccessor`, as in the first example. It differs in three ways:
+
+1. `writeValue` converts the value of the form (the id) to the text that the inner `input` shows,
+   and the dialog calls the registered `onChange` and `onTouched` callbacks to update the form.
+2. The `input` is bound to a control of its own that holds the displayed text. An `input` without a
+   control doesn't calculate an error state.
+3. The `input` uses an `ErrorStateMatcher` that reads the state of the control of the parent form,
+   so that `mat-error` is shown for the validators of the form.
+
+The error state is checked during change detection. If the component changes the state of the
+control outside of a template event, such as in the dialog callback above, call `markForCheck` so
+that the error is shown straight away.
+
 Use the approach below when the wrapper has to be the direct child of `<mat-form-field>`, or when it
 exposes a value that no existing Material control represents.
 

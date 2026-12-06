@@ -18,3 +18,8 @@ export {
   AddressField,
   FormFieldWrappedGroupExample,
 } from './form-field-wrapped-group/form-field-wrapped-group-example';
+export {
+  FormFieldWrappedPickerExample,
+  UserPicker,
+  UserPickerDialog,
+} from './form-field-wrapped-picker/form-field-wrapped-picker-example';
