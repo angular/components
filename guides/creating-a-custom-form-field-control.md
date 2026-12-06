@@ -4,8 +4,12 @@
 
 If your component only configures an existing Material control, for example a `mat-select` with a
 fixed list of options and a shared error message, you don't need to implement
-`MatFormFieldControl`. Keep the value on the Material control and let the wrapper reuse the
-`FormControl` that the parent form created for it:
+`MatFormFieldControl`. Keep the value on the Material control and let the wrapper reuse the form
+model that the parent form created for it.
+
+### Wrapping a single control
+
+The wrapper below hands the `FormControl` of the parent form to an inner `mat-select`:
 
 <!-- example(form-field-wrapped-control) -->
 
@@ -22,6 +26,21 @@ steps:
 
 The wrapper can also render the errors of the control (as in the example above), so that messages
 used in many places live in one component.
+
+### Wrapping a group of controls
+
+A component can also wrap several form fields, for example the fields of an address, together with
+their labels and error messages:
+
+<!-- example(form-field-wrapped-group) -->
+
+The component is used with `formGroupName` (or `[formGroup]`) and doesn't need a value accessor,
+because the directive on its host element provides the group:
+
+1. Inject `ControlContainer` with `self: true` to get the `FormGroup` that the parent form created
+   for the host element.
+2. Bind that group to the component's template with `[formGroup]`, so that `formControlName` and
+   `mat-error` work with the nested controls as usual.
 
 Use the approach below when the wrapper has to be the direct child of `<mat-form-field>`, or when it
 exposes a value that no existing Material control represents.
