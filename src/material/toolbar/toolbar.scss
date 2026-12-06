@@ -15,7 +15,14 @@ $height-mobile-portrait: 56px !default;
   background: token-utils.slot(toolbar-container-background-color, $fallbacks);
   color: token-utils.slot(toolbar-container-text-color, $fallbacks);
 
-  &, h1, h2, h3, h4, h5, h6 {
+  // Adds extra specificity to the headings so they take precedence over `mat-typography`.
+  &,
+  &.mat-toolbar h1,
+  &.mat-toolbar h2,
+  &.mat-toolbar h3,
+  &.mat-toolbar h4,
+  &.mat-toolbar h5,
+  &.mat-toolbar h6 {
     font-family: token-utils.slot(toolbar-title-text-font, $fallbacks);
     font-size: token-utils.slot(toolbar-title-text-size, $fallbacks);
     line-height: token-utils.slot(toolbar-title-text-line-height, $fallbacks);
