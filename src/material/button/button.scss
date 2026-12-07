@@ -17,6 +17,12 @@ $fallbacks: m3-button.get-tokens();
     flex-shrink: 0;
   }
 
+  // SVG icons have a fixed size, but their content includes the space below the inline `svg`
+  // element. `fit-content` would stretch the icon around it and move the graphic off center.
+  & .mat-icon:where([data-mat-icon-type='svg']) {
+    min-height: auto;
+  }
+
   // Hide the hover ripple on devices that don't support hover. Note that we have the `span`
   // in the selector in order to increase the specificity over the actual hover styles.
   @media (hover: none) {

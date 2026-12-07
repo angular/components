@@ -177,6 +177,7 @@ ng_project(
         "//src/cdk/platform",
         "//src/cdk/testing/private",
         "//src/material/core",
+        "//src/material/icon",
     ],
 )
 

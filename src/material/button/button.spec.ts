@@ -2,7 +2,8 @@ import {createMouseEvent, dispatchEvent} from '@angular/cdk/testing/private';
 import {ApplicationRef, Component, ChangeDetectionStrategy} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {ThemePalette} from '../core';
-import {By} from '@angular/platform-browser';
+import {By, DomSanitizer} from '@angular/platform-browser';
+import {MatIconModule, MatIconRegistry} from '../icon';
 import {
   MAT_BUTTON_CONFIG,
   MAT_FAB_DEFAULT_OPTIONS,
@@ -488,6 +489,24 @@ describe('MatButton', () => {
   });
 });
 
+describe('MatButton with an SVG icon', () => {
+  it('should not stretch the icon beyond its size', () => {
+    TestBed.inject(MatIconRegistry).addSvgIconLiteral(
+      'square',
+      TestBed.inject(DomSanitizer).bypassSecurityTrustHtml(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"></svg>',
+      ),
+    );
+
+    const fixture = TestBed.createComponent(ButtonWithSvgIcon);
+    fixture.detectChanges();
+    const icon: HTMLElement = fixture.nativeElement.querySelector('mat-icon');
+
+    expect(icon.querySelector('svg')).toBeTruthy();
+    expect(icon.getBoundingClientRect().height).toBe(icon.getBoundingClientRect().width);
+  });
+});
+
 describe('MatFabDefaultOptions', () => {
   function configure(defaults: MatFabDefaultOptions) {
     TestBed.configureTestingModule({
@@ -559,3 +578,10 @@ class TestApp {
     this.clickCount++;
   }
 }
+
+@Component({
+  template: `<button matButton><mat-icon svgIcon="square"></mat-icon>Button</button>`,
+  imports: [MatButtonModule, MatIconModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class ButtonWithSvgIcon {}
