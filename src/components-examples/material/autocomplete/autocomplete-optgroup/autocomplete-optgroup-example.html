@@ -8,7 +8,7 @@
            [matAutocomplete]="autoGroup">
 <!-- #docregion mat-autocomplete -->
       <mat-autocomplete #autoGroup="matAutocomplete">
-        @for (group of stateGroupOptions | async; track group) {
+        @for (group of stateGroupOptions | async; track group.letter) {
           <mat-optgroup [label]="group.letter">
             @for (name of group.names; track name) {
               <mat-option [value]="name">{{name}}</mat-option>
