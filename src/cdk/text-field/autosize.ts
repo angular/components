@@ -192,7 +192,9 @@ export class CdkTextareaAutosize implements AfterViewInit, DoCheck, OnDestroy {
    * textarea does not ever change.
    */
   private _cacheTextareaLineHeight(): void {
-    if (this._cachedLineHeight) {
+    // Don't measure before the view is initialized: the host bindings that style the textarea
+    // (e.g. the classes of `matInput`) aren't applied yet, so we'd cache a wrong line height.
+    if (!this._isViewInited || this._cachedLineHeight) {
       return;
     }
 

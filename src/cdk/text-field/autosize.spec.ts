@@ -1,4 +1,4 @@
-import {Component, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import {Component, Directive, ViewChild, ChangeDetectionStrategy} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {FormsModule} from '@angular/forms';
 import {By} from '@angular/platform-browser';
@@ -370,6 +370,16 @@ describe('CdkTextareaAutosize', () => {
 
     expect(textarea.hasAttribute('placeholder')).toBe(false);
   });
+
+  it('should account for styles that are applied through host bindings', () => {
+    const styledFixture = TestBed.createComponent(AutosizeTextareaWithHostClass);
+    styledFixture.detectChanges();
+    const styledTextarea: HTMLTextAreaElement =
+      styledFixture.nativeElement.querySelector('textarea');
+
+    expect(styledTextarea.style.minHeight).toBe('80px');
+    expect(styledTextarea.style.maxHeight).toBe('160px');
+  });
 });
 
 function wait(milliseconds: number) {
@@ -419,3 +429,18 @@ class AutosizeTextareaWithNgModel {
 class AutosizeTextareaWithoutAutosize {
   content: string = '';
 }
+
+@Directive({
+  selector: '[tallLines]',
+  host: {'[class.tall-lines]': 'true'},
+})
+class TallLines {}
+
+@Component({
+  template: `
+    <textarea tallLines cdkTextareaAutosize cdkAutosizeMinRows="2" cdkAutosizeMaxRows="4"></textarea>`,
+  styles: [textareaStyleReset, '.tall-lines { line-height: 40px; }'],
+  imports: [TallLines, TextFieldModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class AutosizeTextareaWithHostClass {}
