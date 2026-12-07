@@ -75,7 +75,7 @@
     "lighthouse": "^13.0.0",
     "lighthouse-logger": "~2.0.0",
     "npm-run-all": "^4.1.5",
-    "puppeteer-core": "^25.0.0",
+    "puppeteer-core": "^26.0.0",
     "sass": "1.108.2",
     "selenium-webdriver": "^3.6.0",
     "shelljs": "^0.10.0",
