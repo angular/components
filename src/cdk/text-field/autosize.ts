@@ -196,6 +196,12 @@ export class CdkTextareaAutosize implements AfterViewInit, DoCheck, OnDestroy {
       return;
     }
 
+    // The textarea can't be measured while it isn't in the DOM (e.g. in the content of
+    // a tab that isn't active yet). We'll try again on the next change detection.
+    if (!this._textareaElement.parentNode) {
+      return;
+    }
+
     // Use a clone element because we have to override some styles.
     const textareaClone = this._textareaElement.cloneNode(false) as HTMLTextAreaElement;
     const cloneStyles = textareaClone.style;
