@@ -9,7 +9,6 @@
 import {NgModule} from '@angular/core';
 import {MatRecycleRows, MatTable} from './table';
 import {BidiModule} from '@angular/cdk/bidi';
-import {CdkTableModule} from '@angular/cdk/table';
 import {
   MatCell,
   MatCellDef,
@@ -59,7 +58,7 @@ const EXPORTED_DECLARATIONS = [
 ];
 
 @NgModule({
-  imports: [CdkTableModule, ...EXPORTED_DECLARATIONS],
+  imports: EXPORTED_DECLARATIONS,
   exports: [BidiModule, EXPORTED_DECLARATIONS],
 })
 export class MatTableModule {}
