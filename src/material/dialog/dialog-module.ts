@@ -9,7 +9,6 @@
 import {BidiModule} from '@angular/cdk/bidi';
 import {DialogModule} from '@angular/cdk/dialog';
 import {OverlayModule} from '@angular/cdk/overlay';
-import {PortalModule} from '@angular/cdk/portal';
 import {NgModule} from '@angular/core';
 import {MatDialog} from './dialog';
 import {MatDialogContainer} from './dialog-container';
@@ -29,7 +28,7 @@ const DIRECTIVES = [
 ];
 
 @NgModule({
-  imports: [DialogModule, OverlayModule, PortalModule, ...DIRECTIVES],
+  imports: [DialogModule, OverlayModule, ...DIRECTIVES],
   exports: [BidiModule, ...DIRECTIVES],
   providers: [MatDialog],
 })

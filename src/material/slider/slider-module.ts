@@ -8,13 +8,12 @@
 
 import {BidiModule} from '@angular/cdk/bidi';
 import {NgModule} from '@angular/core';
-import {MatRippleModule} from '../core';
 import {MatSlider} from './slider';
 import {MatSliderVisualThumb} from './slider-thumb';
 import {MatSliderThumb, MatSliderRangeThumb} from './slider-input';
 
 @NgModule({
-  imports: [MatRippleModule, MatSlider, MatSliderThumb, MatSliderRangeThumb, MatSliderVisualThumb],
+  imports: [MatSlider, MatSliderThumb, MatSliderRangeThumb, MatSliderVisualThumb],
   exports: [MatSlider, MatSliderThumb, MatSliderRangeThumb, BidiModule],
 })
 export class MatSliderModule {}
