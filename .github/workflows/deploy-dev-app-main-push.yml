@@ -4,8 +4,7 @@ on:
   push:
     branches: [main]
 
-permissions:
-  deployments: write
+permissions: {}
 
 env:
   PREVIEW_PROJECT: ng-dev-previews
@@ -45,11 +44,3 @@ jobs:
           projectId: '${{env.PREVIEW_PROJECT}}'
           entryPoint: './'
           channelId: '${{env.PREVIEW_CHANNEL}}'
-
-      - name: Deployment Status
-        uses: zattoo/deploy-status@00e46ff4f584a96261c36d9337a4f7d2bfc4bdd3 # v1
-        with:
-          token: '${{github.token}}'
-          environment: 'dev'
-          environment_url: 'https://ng-comp-devapp.web.app'
-          state: success
