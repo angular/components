@@ -216,8 +216,10 @@ $fallbacks: m3-stepper.get-tokens();
 }
 
 .mat-vertical-content-container {
+  // Use `minmax(0, ...)` instead of bare `0fr`/`1fr` to work around a Safari 27.3
+  // regression where `auto` min track sizing prevents `0fr` from collapsing.
   display: grid;
-  grid-template-rows: 0fr;
+  grid-template-rows: minmax(0, 0fr);
   grid-template-columns: 100%;
   margin-left: stepper-variables.$vertical-stepper-content-margin;
   border: 0;
@@ -229,7 +231,7 @@ $fallbacks: m3-stepper.get-tokens();
   }
 
   &.mat-vertical-content-container-active {
-    grid-template-rows: 1fr;
+    grid-template-rows: minmax(0, 1fr);
   }
 
   .mat-step:last-child & {
@@ -249,7 +251,7 @@ $fallbacks: m3-stepper.get-tokens();
   // All the browsers we support have support for `grid` as well, but given that these styles are
   // load-bearing for the stepper, we have a fallback to height which doesn't animate, just in case.
   // stylelint-disable material/no-prefixes
-  @supports not (grid-template-rows: 0fr) {
+  @supports not (grid-template-rows: minmax(0, 0fr)) {
     height: 0;
 
     &.mat-vertical-content-container-active {
