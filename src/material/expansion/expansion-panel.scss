@@ -65,8 +65,10 @@ $fallbacks: m3-expansion.get-tokens();
   // Note: we can't use `overflow: hidden` here, because it can clip content with
   // ripples or box shadows. Instead we transition the `visibility` below.
   // Based on https://css-tricks.com/css-grid-can-do-auto-height-transitions.
+  // Use `minmax(0, ...)` instead of bare `0fr`/`1fr` to work around a Safari 27.3
+  // regression where `auto` min track sizing prevents `0fr` from collapsing.
   display: grid;
-  grid-template-rows: 0fr;
+  grid-template-rows: minmax(0, 0fr);
   grid-template-columns: 100%;
 
   .mat-expansion-panel-animations-enabled & {
@@ -74,14 +76,14 @@ $fallbacks: m3-expansion.get-tokens();
   }
 
   .mat-expansion-panel.mat-expanded > & {
-    grid-template-rows: 1fr;
+    grid-template-rows: minmax(0, 1fr);
   }
 
   // All the browsers we support have support for `grid` as well, but
   // given that these styles are load-bearing for the expansion panel,
   // we have a fallback to `height` which doesn't animate, just in case.
   // stylelint-disable material/no-prefixes
-  @supports not (grid-template-rows: 0fr) {
+  @supports not (grid-template-rows: minmax(0, 0fr)) {
     @include _fallback-styles;
   }
   // stylelint-enable material/no-prefixes
