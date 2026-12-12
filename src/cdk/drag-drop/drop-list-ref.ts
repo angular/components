@@ -163,6 +163,9 @@ export class DropListRef<T = any> {
   /** Whether an item in the list is being dragged. */
   private _isDragging = false;
 
+  /** Runs the DOM reset of the last drop immediately, if it is still pending. */
+  private _pendingDomReset: (() => void) | null = null;
+
   /** Keeps track of the positions of any parent scrollable elements. */
   private _parentPositions: ParentPositionTracker;
 
@@ -227,6 +230,7 @@ export class DropListRef<T = any> {
 
   /** Removes the drop list functionality from the DOM element. */
   dispose() {
+    this._pendingDomReset?.();
     this._stopScrolling();
     this._stopScrollTimers.complete();
     this._viewportScrollSubscription.unsubscribe();
@@ -312,7 +316,17 @@ export class DropListRef<T = any> {
     dropPoint: Point,
     event: MouseEvent | TouchEvent,
   ): void {
-    this._reset();
+    this._resetState();
+
+    // Resetting the DOM is deferred to the start of the next change detection cycle so that it
+    // happens in the same task as the re-render caused by the consumer's `dropped` handler.
+    // Otherwise, when change detection is scheduled asynchronously, the browser can paint the
+    // list in its pre-drop order before the consumer's changes have been rendered.
+    this._pendingDomReset = this._dragDropRegistry._runBeforeNextRender(() => {
+      this._pendingDomReset = null;
+      this._resetDom();
+    });
+
     this.dropped.next({
       item,
       currentIndex,
@@ -633,15 +647,24 @@ export class DropListRef<T = any> {
 
   /** Resets the container to its initial state. */
   private _reset() {
-    this._isDragging = false;
-    const styles = this._container.style as DragCSSStyleDeclaration;
-    styles.scrollSnapType = styles.msScrollSnapType = this._initialScrollSnap;
+    this._resetState();
+    this._resetDom();
+  }
 
+  /** Resets the internal state of the container once dragging has stopped. */
+  private _resetState() {
+    this._isDragging = false;
     this._siblings.forEach(sibling => sibling._stopReceiving(this));
-    this._sortStrategy.reset();
     this._stopScrolling();
     this._viewportScrollSubscription.unsubscribe();
     this._parentPositions.clear();
+  }
+
+  /** Reverts the DOM changes that were made while dragging. */
+  private _resetDom() {
+    const styles = this._container.style as DragCSSStyleDeclaration;
+    styles.scrollSnapType = styles.msScrollSnapType = this._initialScrollSnap;
+    this._sortStrategy.reset();
   }
 
   /** Starts the interval that'll auto-scroll the element. */
