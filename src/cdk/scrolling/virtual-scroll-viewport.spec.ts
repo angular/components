@@ -230,6 +230,32 @@ describe('CdkVirtualScrollViewport', () => {
       expect(viewport.getOffsetToRenderedContentStart()).toBe(10);
     });
 
+    it('should apply an offset that is set while change detection is in progress', async () => {
+      await finishInit(fixture);
+      const contentWrapper = fixture.nativeElement.querySelector(
+        '.cdk-virtual-scroll-content-wrapper',
+      ) as HTMLElement;
+
+      // Emits after the previous offset has been written to the DOM, but before the current change
+      // detection has finished.
+      const subscription = viewport.renderedContentOffset.subscribe(offset => {
+        if (offset === 10) {
+          viewport.setRenderedContentOffset(20);
+        }
+      });
+
+      viewport.setRenderedContentOffset(10);
+      for (let i = 0; i < 3; i++) {
+        fixture.detectChanges();
+        await fixture.whenStable();
+        await new Promise(resolve => requestAnimationFrame(resolve));
+      }
+      subscription.unsubscribe();
+
+      expect(viewport.getOffsetToRenderedContentStart()).toBe(20);
+      expect(contentWrapper.style.transform).toBe('translateY(20px)');
+    });
+
     it('should set content offset to bottom of content', async () => {
       await finishInit(fixture);
       const contentSize = viewport.measureRenderedContentSize();
