@@ -1669,6 +1669,60 @@ describe('MatSelectionList with forms', () => {
     });
   });
 
+  describe('option value changes', () => {
+    async function setup() {
+      const fixture = TestBed.createComponent(SelectionListWithDynamicValues);
+      const render = async () => {
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        await fixture.whenStable();
+        fixture.detectChanges();
+      };
+      await render();
+      const options = () => fixture.componentInstance.optionInstances.map(o => o.selected);
+      return {fixture, component: fixture.componentInstance, render, options};
+    }
+
+    it('should select an option whose value changes to match the model', async () => {
+      const {component, render, options} = await setup();
+      component.control.setValue([5]);
+      await render();
+      expect(options()).toEqual([false, false]);
+
+      const spy = jasmine.createSpy('valueChanges');
+      const subscription = component.control.valueChanges.subscribe(spy);
+      component.values[1] = 5;
+      await render();
+
+      expect(options()).toEqual([false, true]);
+      expect(component.control.value).toEqual([5]);
+      expect(spy).not.toHaveBeenCalled();
+      subscription.unsubscribe();
+    });
+
+    it('should not select an option whose value changes to one not in the model', async () => {
+      const {component, render, options} = await setup();
+      component.control.setValue([5]);
+      await render();
+      component.values[1] = 6;
+      await render();
+
+      expect(options()).toEqual([false, false]);
+      expect(component.control.value).toEqual([5]);
+    });
+
+    it('should keep deselecting a selected option when its value changes', async () => {
+      const {component, render, options} = await setup();
+      component.control.setValue([1]);
+      await render();
+      component.values[0] = 7;
+      await render();
+
+      expect(options()).toEqual([false, false]);
+      expect(component.control.value).toEqual([]);
+    });
+  });
+
   describe('with custom compare function', () => {
     it('should use a custom comparator to determine which options are selected', async () => {
       const fixture = TestBed.createComponent(SelectionListWithCustomComparator);
@@ -1988,4 +2042,21 @@ class SelectionListWithIndirectChildOptions {
 })
 class ListOptionWithTwoWayBinding {
   selected = false;
+}
+
+@Component({
+  template: `
+    <mat-selection-list [formControl]="control">
+      @for (value of values; track $index) {
+        <mat-list-option [value]="value">{{value}}</mat-list-option>
+      }
+    </mat-selection-list>
+  `,
+  imports: [MatListModule, ReactiveFormsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class SelectionListWithDynamicValues {
+  @ViewChildren(MatListOption) optionInstances!: QueryList<MatListOption>;
+  control = new FormControl<number[]>([]);
+  values = [1, 2];
 }
