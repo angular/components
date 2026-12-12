@@ -25,13 +25,13 @@ tr.example-element-row:not(.example-expanded-row):active {
 .example-element-detail-wrapper {
   overflow: hidden;
   display: grid;
-  grid-template-rows: 0fr;
+  grid-template-rows: minmax(0, 0fr);
   grid-template-columns: 100%;
   transition: grid-template-rows 225ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .example-element-detail-wrapper-expanded {
-  grid-template-rows: 1fr;
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .example-element-detail {
