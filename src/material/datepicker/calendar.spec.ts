@@ -114,16 +114,36 @@ describe('MatCalendar', () => {
       expect(normalizedYear.getFullYear()).toEqual(2017);
     });
 
-    it('should re-render when the i18n labels have changed', () => {
-      const button = fixture.debugElement.nativeElement.querySelector(
-        '.mat-calendar-period-button',
-      );
+    for (const [view, label] of [
+      ['month', 'JAN 2017, Choose month and year'],
+      ['year', '2017, Choose date'],
+      ['multi-year', '2016 – 2039, Choose date'],
+    ] as const) {
+      it(`should name the period button with the visible period and action in ${view} view`, () => {
+        calendarInstance.currentView = view;
+        fixture.detectChanges();
 
+        expect(periodButton.getAttribute('aria-label')).toBe(label);
+        expect(periodButton.hasAttribute('aria-describedby')).toBeFalse();
+      });
+    }
+
+    it('should update the live period when navigating months', () => {
+      const livePeriod = calendarElement.querySelector('[aria-live="polite"]')!;
+      const nextButton = calendarElement.querySelector<HTMLElement>('.mat-calendar-next-button')!;
+
+      nextButton.click();
+      fixture.detectChanges();
+
+      expect(livePeriod.textContent).toBe('FEB 2017');
+    });
+
+    it('should re-render when the i18n labels have changed', () => {
       intl.switchToMultiYearViewLabel = 'Go to multi-year view?';
       intl.changes.next();
       fixture.detectChanges();
 
-      expect(button.getAttribute('aria-label')).toBe('Go to multi-year view?');
+      expect(periodButton.getAttribute('aria-label')).toBe('JAN 2017, Go to multi-year view?');
     });
 
     it('should set all buttons to be `type="button"`', () => {

@@ -183,19 +183,17 @@ describe('MatCalendarHeader', () => {
       expect(periodButton.textContent).toContain('FAKE_YEAR');
     });
 
-    it('should label and describe period button for assistive technology', () => {
-      expect(calendarInstance.currentView).toBe('month');
-
+    it('should update the spoken year range when navigating multi-year pages', () => {
       periodButton.click();
       fixture.detectChanges();
 
-      expect(calendarInstance.currentView).toBe('multi-year');
-      expect(periodButton.hasAttribute('aria-label')).toBe(true);
-      expect(periodButton.getAttribute('aria-label')).toMatch(/^[a-z0-9\s]+$/i);
-      expect(periodButton.hasAttribute('aria-describedby')).toBe(true);
-      expect(periodButton.getAttribute('aria-describedby')).toMatch(
-        /mat-calendar-period-label-\w+[0-9]+/i,
-      );
+      const livePeriod = calendarElement.querySelector('[aria-live="polite"]')!;
+      expect(livePeriod.textContent).toBe('2016 to 2039');
+
+      nextButton.click();
+      fixture.detectChanges();
+
+      expect(livePeriod.textContent).toBe('2040 to 2063');
     });
   });
 
