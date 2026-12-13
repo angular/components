@@ -1472,7 +1472,7 @@ class TemplateTabs {}
 @Component({
   template: `
   <mat-tab-group>
-    <mat-tab [aria-label]="ariaLabel" [aria-labelledby]="ariaLabelledby"></mat-tab>
+    <mat-tab [aria-label]="ariaLabel" [aria-labelledby]="ariaLabelledby" />
   </mat-tab-group>
   `,
   imports: [MatTabsModule],

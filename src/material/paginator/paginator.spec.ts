@@ -649,8 +649,7 @@ function getLastButton(fixture: ComponentFixture<any>): HTMLButtonElement {
                    [length]="length"
                    [color]="color"
                    [disabled]="disabled"
-                   (page)="pageEvent($event)">
-    </mat-paginator>
+                   (page)="pageEvent($event)" />
   `,
   imports: [MatPaginator],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -709,8 +708,7 @@ class MatPaginatorWithoutOptionsApp {
     <mat-paginator pageIndex="0"
                    pageSize="10"
                    [pageSizeOptions]="$any(['5', '10', '25', '100'])"
-                   length="100">
-    </mat-paginator>
+                   length="100" />
   `,
   imports: [MatPaginator],
   changeDetection: ChangeDetectionStrategy.Eager,

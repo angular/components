@@ -1,4 +1,4 @@
-<ng-content select="mat-expansion-panel-header"></ng-content>
+<ng-content select="mat-expansion-panel-header" />
 <div class="mat-expansion-panel-content-wrapper" [attr.inert]="expanded ? null : ''" #bodyWrapper>
   <div class="mat-expansion-panel-content"
        role="region"
@@ -6,9 +6,9 @@
        [id]="id"
        #body>
     <div class="mat-expansion-panel-body">
-      <ng-content></ng-content>
-      <ng-template [cdkPortalOutlet]="_portal"></ng-template>
+      <ng-content />
+      <ng-template [cdkPortalOutlet]="_portal" />
     </div>
-    <ng-content select="mat-action-row"></ng-content>
+    <ng-content select="mat-action-row" />
   </div>
 </div>

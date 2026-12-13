@@ -14,7 +14,7 @@ import {MatMenuBarModule} from '@angular/material-experimental/menubar';
 @Component({
   selector: 'demo-menu',
   exportAs: 'demoMenu',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   host: {
     '[tabindex]': 'isInline ? 0 : null',
     'role': 'menu',
@@ -42,7 +42,7 @@ export class DemoMenu extends CdkMenu {}
     'class': 'cdk-menu-item mat-menu-item',
     '[attr.aria-disabled]': 'disabled || null',
   },
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   styleUrl: 'mat-menubar-demo.css',
   encapsulation: ViewEncapsulation.None,
 })

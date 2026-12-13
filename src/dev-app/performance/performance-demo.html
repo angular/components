@@ -60,13 +60,12 @@
       <tr mat-footer-row *matFooterRowDef="displayedColumns; sticky: true"></tr>
     </table>
   </div>
-  <mat-divider></mat-divider>
-  <mat-paginator
-    [pageSizeOptions]="[10, 50, 100]"
+  <mat-divider />
+  <mat-paginator [pageSizeOptions]="[10, 50, 100]"
     [pageSize]="100"
     showFirstLastButtons
     [disabled]="isRunningBenchmark"
-  ></mat-paginator>
+   />
 </div>
 
 @if (allSamples.length) {

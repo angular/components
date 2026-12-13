@@ -25,7 +25,7 @@ import {CdkScrollable} from '@angular/cdk/scrolling';
 
 @Component({
   selector: 'mat-sidenav-content',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   host: {
     'class': 'mat-drawer-content mat-sidenav-content',
   },

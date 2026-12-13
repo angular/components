@@ -19,7 +19,7 @@ export const MAT_NAV_LIST = new InjectionToken<MatNavList>('MatNavList');
 @Component({
   selector: 'mat-nav-list',
   exportAs: 'matNavList',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   host: {
     'class': 'mat-mdc-nav-list mat-mdc-list-base mdc-list',
     'role': 'navigation',

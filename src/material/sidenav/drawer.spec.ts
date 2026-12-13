@@ -1231,8 +1231,8 @@ describe('MatDrawerContainer', () => {
 @Component({
   template: `
     <mat-drawer-container>
-      <mat-drawer position="start"></mat-drawer>
-      <mat-drawer position="end"></mat-drawer>
+      <mat-drawer position="start" />
+      <mat-drawer position="end" />
     </mat-drawer-container>`,
   imports: [MatSidenavModule, A11yModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -1345,8 +1345,8 @@ class DrawerOpenBinding {
 @Component({
   template: `
     <mat-drawer-container>
-      <mat-drawer #drawer1 [position]="drawer1Position"></mat-drawer>
-      <mat-drawer #drawer2 [position]="drawer2Position"></mat-drawer>
+      <mat-drawer #drawer1 [position]="drawer1Position" />
+      <mat-drawer #drawer2 [position]="drawer2Position" />
     </mat-drawer-container>`,
   imports: [MatSidenavModule, A11yModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -1406,7 +1406,7 @@ class DrawerDelayed {
   template: `
     <mat-drawer-container [dir]="direction">
       @if (renderDrawer) {
-        <mat-drawer [mode]="mode" style="width:100px"></mat-drawer>
+        <mat-drawer [mode]="mode" style="width:100px" />
       }
     </mat-drawer-container>`,
   imports: [MatSidenavModule, A11yModule],

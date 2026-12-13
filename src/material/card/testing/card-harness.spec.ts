@@ -95,7 +95,7 @@ describe('MatCardHarness', () => {
 
 @Component({
   template: `
-      <mat-card></mat-card>
+      <mat-card />
       <mat-card>
         <mat-card-header>
           <div mat-card-avatar></div>

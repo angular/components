@@ -530,8 +530,8 @@ class FakeDataSource extends DataSource<never> {
         <cdk-cell *cdkCellDef="let row"> {{row.c}} </cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsToRender" />
     </cdk-table>
   `,
   imports: [MatSortModule, MatTableModule, CdkTableModule],
@@ -562,8 +562,8 @@ class CdkTableMatSortApp {
         <mat-cell *matCellDef="let row"> {{row.c}} </mat-cell>
       </ng-container>
 
-      <mat-header-row *matHeaderRowDef="columnsToRender"></mat-header-row>
-      <mat-row *matRowDef="let row; columns: columnsToRender"></mat-row>
+      <mat-header-row *matHeaderRowDef="columnsToRender" />
+      <mat-row *matRowDef="let row; columns: columnsToRender" />
     </mat-table>
   `,
   imports: [MatSortModule, MatTableModule, CdkTableModule],

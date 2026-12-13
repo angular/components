@@ -101,7 +101,7 @@ describe('FocusMouseManger', () => {
 
 @Component({
   selector: 'wrapper',
-  template: `<ng-content></ng-content>`,
+  template: `<ng-content />`,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class MockWrapper implements FocusableElement {

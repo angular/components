@@ -6,8 +6,7 @@
   class="mat-datepicker-content-container"
   [class.mat-datepicker-content-container-with-custom-header]="datepicker.calendarHeaderComponent"
   [class.mat-datepicker-content-container-with-actions]="_actionsPortal">
-  <mat-calendar
-    [id]="datepicker.id"
+  <mat-calendar [id]="datepicker.id"
     [class]="datepicker.panelClass"
     [startAt]="datepicker.startAt"
     [startView]="datepicker.startView"
@@ -25,9 +24,9 @@
     (monthSelected)="datepicker._selectMonth($event)"
     (viewChanged)="datepicker._viewChanged($event)"
     (_userSelection)="_handleUserSelection($event)"
-    (_userDragDrop)="_handleUserDragDrop($event)"></mat-calendar>
+    (_userDragDrop)="_handleUserDragDrop($event)" />
 
-  <ng-template [cdkPortalOutlet]="_actionsPortal"></ng-template>
+  <ng-template [cdkPortalOutlet]="_actionsPortal" />
 
   <!-- Invisible close button for screen reader users. -->
   <button

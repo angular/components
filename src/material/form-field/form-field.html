@@ -19,7 +19,7 @@
       [id]="_labelId"
       [attr.for]="_control.disableAutomaticLabeling ? null : _control.id"
     >
-      <ng-content select="mat-label"></ng-content>
+      <ng-content select="mat-label" />
       <!--
         We set the required marker as a separate element, in order to make it easier to target if
         apps want to override it and to be able to set `aria-hidden` so that screen readers don't
@@ -54,40 +54,40 @@
     @if (_hasOutline()) {
       <div matFormFieldNotchedOutline [matFormFieldNotchedOutlineOpen]="_shouldLabelFloat()">
         @if (!_forceDisplayInfixLabel()) {
-          <ng-template [ngTemplateOutlet]="labelTemplate"></ng-template>
+          <ng-template [ngTemplateOutlet]="labelTemplate" />
         }
       </div>
     }
 
     @if (_hasIconPrefix) {
       <div class="mat-mdc-form-field-icon-prefix" #iconPrefixContainer>
-        <ng-content select="[matPrefix], [matIconPrefix]"></ng-content>
+        <ng-content select="[matPrefix], [matIconPrefix]" />
       </div>
     }
 
     @if (_hasTextPrefix) {
       <div class="mat-mdc-form-field-text-prefix" #textPrefixContainer>
-        <ng-content select="[matTextPrefix]"></ng-content>
+        <ng-content select="[matTextPrefix]" />
       </div>
     }
 
     <div class="mat-mdc-form-field-infix">
       @if (!_hasOutline() || _forceDisplayInfixLabel()) {
-        <ng-template [ngTemplateOutlet]="labelTemplate"></ng-template>
+        <ng-template [ngTemplateOutlet]="labelTemplate" />
       }
 
-      <ng-content></ng-content>
+      <ng-content />
     </div>
 
     @if (_hasTextSuffix) {
       <div class="mat-mdc-form-field-text-suffix" #textSuffixContainer>
-        <ng-content select="[matTextSuffix]"></ng-content>
+        <ng-content select="[matTextSuffix]" />
       </div>
     }
 
     @if (_hasIconSuffix) {
       <div class="mat-mdc-form-field-icon-suffix" #iconSuffixContainer>
-        <ng-content select="[matSuffix], [matIconSuffix]"></ng-content>
+        <ng-content select="[matSuffix], [matIconSuffix]" />
       </div>
     }
   </div>
@@ -106,7 +106,7 @@
   @switch (subscriptMessageType) {
     @case ('error') {
       <div class="mat-mdc-form-field-error-wrapper">
-        <ng-content select="mat-error, [matError]"></ng-content>
+        <ng-content select="mat-error, [matError]" />
       </div>
     }
 
@@ -115,9 +115,9 @@
         @if (hintLabel) {
           <mat-hint [id]="_hintLabelId">{{hintLabel}}</mat-hint>
         }
-        <ng-content select="mat-hint:not([align='end'])"></ng-content>
+        <ng-content select="mat-hint:not([align='end'])" />
         <div class="mat-mdc-form-field-hint-spacer"></div>
-        <ng-content select="mat-hint[align='end']"></ng-content>
+        <ng-content select="mat-hint[align='end']" />
       </div>
     }
   }

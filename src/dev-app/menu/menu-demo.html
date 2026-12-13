@@ -29,7 +29,7 @@
       @for (item of items; track item) {
         <button mat-menu-item [disabled]="item.disabled">{{ item.text }}</button>
         @if (!$last) {
-          <mat-divider></mat-divider>
+          <mat-divider />
         }
       }
     </mat-menu>

@@ -241,7 +241,7 @@ interface ExampleFlatNode {
         </button>
         {{node.name}}
         <ul [class.example-tree-invisible]="!nestedTreeControl.isExpanded(node)">
-          <ng-container matTreeNodeOutlet></ng-container>
+          <ng-container matTreeNodeOutlet />
         </ul>
       </mat-nested-tree-node>
     </mat-tree>

@@ -235,7 +235,7 @@ describe('MatOption component', () => {
 });
 
 @Component({
-  template: `<mat-option [id]="id()" [disabled]="disabled()"></mat-option>`,
+  template: `<mat-option [id]="id()" [disabled]="disabled()" />`,
   imports: [MatOptionModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

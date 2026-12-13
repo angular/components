@@ -139,7 +139,7 @@ function escapeCssStringValue(value: string): string {
  *     `<mat-icon fontSet="fa" fontIcon="alarm"></mat-icon>`
  */
 @Component({
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   selector: 'mat-icon',
   exportAs: 'matIcon',
   styleUrl: 'icon.css',

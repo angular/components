@@ -5,8 +5,8 @@
     <input matEndDate formControlName="end" placeholder="End date">
   </mat-date-range-input>
   <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
-  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-  <mat-date-range-picker #picker></mat-date-range-picker>
+  <mat-datepicker-toggle matIconSuffix [for]="picker" />
+  <mat-date-range-picker #picker />
 
   @if (range.controls.start.hasError('matStartDateInvalid')) {
     <mat-error>Invalid start date</mat-error>

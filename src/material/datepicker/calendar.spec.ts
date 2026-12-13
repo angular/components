@@ -675,12 +675,10 @@ describe('MatCalendar', () => {
 
 @Component({
   template: `
-    <mat-calendar
-        [startAt]="startDate"
+    <mat-calendar [startAt]="startDate"
         [(selected)]="selected"
         (yearSelected)="selectedYear=$event"
-        (monthSelected)="selectedMonth=$event">
-    </mat-calendar>`,
+        (monthSelected)="selectedMonth=$event" />`,
   imports: [MatCalendar],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -693,7 +691,7 @@ class StandardCalendar {
 
 @Component({
   template: `
-    <mat-calendar [startAt]="startAt" [minDate]="minDate" [maxDate]="maxDate"></mat-calendar>
+    <mat-calendar [startAt]="startAt" [minDate]="minDate" [maxDate]="maxDate" />
   `,
   imports: [MatCalendar],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -706,8 +704,7 @@ class CalendarWithMinMax {
 
 @Component({
   template: `
-    <mat-calendar [startAt]="startDate" [(selected)]="selected" [dateFilter]="dateFilter">
-    </mat-calendar>
+    <mat-calendar [startAt]="startDate" [(selected)]="selected" [dateFilter]="dateFilter" />
   `,
   imports: [MatCalendar],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -723,12 +720,10 @@ class CalendarWithDateFilter {
 
 @Component({
   template: `
-    <mat-calendar
-      [startAt]="startAt"
+    <mat-calendar [startAt]="startAt"
       (selectedChange)="select($event)"
       [selected]="selected"
-      [minDate]="selected">
-    </mat-calendar>
+      [minDate]="selected" />
   `,
   imports: [MatCalendar],
   changeDetection: ChangeDetectionStrategy.Eager,

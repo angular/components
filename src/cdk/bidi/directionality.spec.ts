@@ -164,7 +164,7 @@ class InjectsDirectionality {
 @Component({
   template: `
     <div [dir]="direction()" (dirChange)="changeCount = changeCount + 1">
-      <injects-directionality></injects-directionality>
+      <injects-directionality />
     </div>
   `,
   imports: [Dir, InjectsDirectionality],

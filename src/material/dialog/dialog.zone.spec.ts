@@ -75,7 +75,7 @@ class DirectiveWithViewContainer {
 
 @Component({
   selector: 'arbitrary-component',
-  template: `@if (showChildView) {<dir-with-view-container></dir-with-view-container>}`,
+  template: `@if (showChildView) {<dir-with-view-container />}`,
   imports: [DirectiveWithViewContainer],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

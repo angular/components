@@ -1282,14 +1282,14 @@ class GridRowWithoutCells {}
 
 @Component({
   selector: 'my-custom-cell',
-  template: `<ng-content></ng-content>`,
+  template: `<ng-content />`,
   providers: [{provide: GRID_CELL, useExisting: MyCustomCell}],
 })
 class MyCustomCell extends GridCell {}
 
 @Component({
   selector: 'my-custom-row',
-  template: `<ng-content></ng-content>`,
+  template: `<ng-content />`,
   providers: [{provide: GRID_ROW, useExisting: MyCustomRow}],
 })
 class MyCustomRow extends GridRow {}
@@ -1310,7 +1310,7 @@ class SubclassGridTestComponent {}
 
 @Component({
   selector: 'composed-focus-widget',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   hostDirectives: [{directive: GridCellWidget, inputs: ['widgetType']}],
 })
 class ComposedFocusWidget {}

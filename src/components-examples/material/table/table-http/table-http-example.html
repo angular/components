@@ -53,9 +53,8 @@
     </table>
   </div>
 
-  <mat-paginator
-    [length]="resultsLength()"
+  <mat-paginator [length]="resultsLength()"
     [pageSize]="30"
     (page)="handlePage()"
-    aria-label="Select page of GitHub search results"></mat-paginator>
+    aria-label="Select page of GitHub search results" />
 </div>

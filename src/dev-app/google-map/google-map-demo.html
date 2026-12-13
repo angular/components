@@ -11,14 +11,13 @@
                 [mapTypeId]="mapTypeId"
                 [mapId]="mapId">
       <map-marker-clusterer>
-        <map-advanced-marker
-          #firstMarker="mapAdvancedMarker"
+        <map-advanced-marker #firstMarker="mapAdvancedMarker"
           [position]="center"
-          (mapClick)="infoWindow.open(firstMarker)"></map-advanced-marker>
+          (mapClick)="infoWindow.open(firstMarker)" />
         @for (markerPosition of markerPositions; track markerPosition) {
           <map-advanced-marker #marker="mapAdvancedMarker"
             [position]="markerPosition"
-            (mapClick)="infoWindow.open(marker)"></map-advanced-marker>
+            (mapClick)="infoWindow.open(marker)" />
         }
       </map-marker-clusterer>
       @if (hasCustomContentMarker) {
@@ -41,36 +40,35 @@
       }
       <map-info-window #infoWindow="mapInfoWindow">Testing 1 2 3</map-info-window>
       @if (isPolylineDisplayed) {
-        <map-polyline [options]="polylineOptions"></map-polyline>
+        <map-polyline [options]="polylineOptions" />
       }
       @if (isPolygonDisplayed) {
-        <map-polygon [options]="polygonOptions"></map-polygon>
+        <map-polygon [options]="polygonOptions" />
       }
       @if (isRectangleDisplayed) {
-        <map-rectangle [options]="rectangleOptions"></map-rectangle>
+        <map-rectangle [options]="rectangleOptions" />
       }
       @if (isCircleDisplayed) {
-        <map-circle [options]="circleOptions"></map-circle>
+        <map-circle [options]="circleOptions" />
       }
       @if (isGroundOverlayDisplayed) {
-        <map-ground-overlay
-          [url]="groundOverlayUrl"
-          [bounds]="groundOverlayBounds"></map-ground-overlay>
+        <map-ground-overlay [url]="groundOverlayUrl"
+          [bounds]="groundOverlayBounds" />
       }
       @if (isKmlLayerDisplayed) {
-        <map-kml-layer [url]="demoKml"></map-kml-layer>
+        <map-kml-layer [url]="demoKml" />
       }
       @if (isTrafficLayerDisplayed) {
-        <map-traffic-layer></map-traffic-layer>
+        <map-traffic-layer />
       }
       @if (isTransitLayerDisplayed) {
-        <map-transit-layer></map-transit-layer>
+        <map-transit-layer />
       }
       @if (isBicyclingLayerDisplayed) {
-        <map-bicycling-layer></map-bicycling-layer>
+        <map-bicycling-layer />
       }
       @if (directionsResult) {
-        <map-directions-renderer [directions]="directionsResult"></map-directions-renderer>
+        <map-directions-renderer [directions]="directionsResult" />
       }
     </google-map>
 

@@ -305,7 +305,7 @@ describe('radio harness', () => {
 
     <mat-radio-group [name]="thirdGroupName">
       <mat-radio-button [value]="true">First</mat-radio-button>
-      <mat-radio-button [value]="false" [name]="thirdGroupButtonName"></mat-radio-button>
+      <mat-radio-button [value]="false" [name]="thirdGroupButtonName" />
     </mat-radio-group>
   `,
   imports: [MatRadioModule, ReactiveFormsModule],

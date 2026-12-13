@@ -42,7 +42,7 @@ describe('MatCard', () => {
 });
 
 @Component({
-  template: '<mat-card [appearance]="appearance()!"></mat-card>',
+  template: '<mat-card [appearance]="appearance()!" />',
   imports: [MatCard],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -51,7 +51,7 @@ class BasicCard {
 }
 
 @Component({
-  template: '<mat-card></mat-card>',
+  template: '<mat-card />',
   imports: [MatCard],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

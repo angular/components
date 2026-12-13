@@ -38,8 +38,7 @@
                [pageSizeOptions]="showPageSizeOptions() ? pageSizeOptions() : []"
                [hidePageSize]="hidePageSize()"
                [pageIndex]="pageIndex()"
-               aria-label="Select page">
-</mat-paginator>
+               aria-label="Select page" />
 
 <div class="demo-data">
   <div> Output event: {{(pageEvent() | json) || 'No events dispatched yet'}} </div>

@@ -333,7 +333,7 @@ describe('MatFormFieldHarness', () => {
     <mat-form-field>
       <mat-label>Date</mat-label>
       <input matInput [matDatepicker]="datepicker">
-      <mat-datepicker #datepicker></mat-datepicker>
+      <mat-datepicker #datepicker />
     </mat-form-field>
 
     <mat-form-field>
@@ -342,7 +342,7 @@ describe('MatFormFieldHarness', () => {
         <input matStartDate placeholder="Start date"/>
         <input matEndDate placeholder="End date"/>
       </mat-date-range-input>
-      <mat-date-range-picker #rangePicker></mat-date-range-picker>
+      <mat-date-range-picker #rangePicker />
     </mat-form-field>
   `,
   imports: [

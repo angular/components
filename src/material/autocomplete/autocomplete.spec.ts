@@ -4291,7 +4291,7 @@ class AutocompleteWithSelectEvent {
 @Component({
   template: `
     <input [formControl]="formControl" [matAutocomplete]="auto"/>
-    <mat-autocomplete #auto="matAutocomplete"></mat-autocomplete>
+    <mat-autocomplete #auto="matAutocomplete" />
   `,
   imports: [MatAutocomplete, MatAutocompleteTrigger, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -4367,7 +4367,7 @@ class AutocompleteWithDifferentOrigin {
 @Component({
   template: `
     <input autocomplete="changed" [(ngModel)]="value" [matAutocomplete]="auto"/>
-    <mat-autocomplete #auto="matAutocomplete"></mat-autocomplete>
+    <mat-autocomplete #auto="matAutocomplete" />
   `,
   imports: [MatAutocomplete, MatAutocompleteTrigger, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -4413,8 +4413,7 @@ class AutocompleteWithActivatedEvent {
       <input matInput [matAutocomplete]="auto">
     </mat-form-field>
 
-    <mat-autocomplete #auto="matAutocomplete">
-    </mat-autocomplete>
+    <mat-autocomplete #auto="matAutocomplete" />
   `,
   imports: [MatAutocomplete, MatAutocompleteTrigger, MatInputModule],
   changeDetection: ChangeDetectionStrategy.Eager,

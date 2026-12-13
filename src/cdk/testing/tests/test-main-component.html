@@ -68,12 +68,12 @@
   <div id="number-input-value">Number value: {{numberControl.value}}</div>
 </div>
 <div class="subcomponents">
-  <test-sub class="test-special" title="test tools" [items]="testTools"></test-sub>
-  <test-sub title="test methods" [items]="testMethods"></test-sub>
+  <test-sub class="test-special" title="test tools" [items]="testTools" />
+  <test-sub title="test methods" [items]="testMethods" />
 </div>
 <div class="other">
-  <test-sub title="other 1"></test-sub>
-  <test-sub title="other 2"></test-sub>
+  <test-sub title="other 1" />
+  <test-sub title="other 2" />
 </div>
 <div class="parent">
   <div class="some-div">Div inside parent</div>
@@ -89,7 +89,7 @@
   <span id="task-state-result" #taskStateResult></span>
 </div>
 @if (_shadowDomSupported) {
-  <test-shadow-boundary></test-shadow-boundary>
+  <test-shadow-boundary />
 }
 
 <div

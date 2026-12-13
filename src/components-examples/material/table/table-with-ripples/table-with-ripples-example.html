@@ -4,6 +4,6 @@
     <mat-cell mat-cell *matCellDef="let element"> {{element.name}} </mat-cell>
   </ng-container>
 
-  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-  <mat-row matRipple *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  <mat-header-row *matHeaderRowDef="displayedColumns" />
+  <mat-row matRipple *matRowDef="let row; columns: displayedColumns;" />
 </mat-table>

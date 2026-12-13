@@ -69,7 +69,7 @@ class DirectiveWithViewContainer {
 
 @Component({
   selector: 'arbitrary-component',
-  template: `@if (childComponentExists()) {<dir-with-view-container></dir-with-view-container>}`,
+  template: `@if (childComponentExists()) {<dir-with-view-container />}`,
   imports: [DirectiveWithViewContainer],
 })
 class ComponentWithChildViewContainer {

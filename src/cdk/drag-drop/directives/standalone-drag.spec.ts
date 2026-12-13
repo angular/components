@@ -1996,7 +1996,7 @@ class StandaloneDraggableWithDelayedHandle {
  */
 @Component({
   selector: 'passthrough-component',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class PassthroughComponent {}
@@ -2024,7 +2024,7 @@ class StandaloneDraggableWithIndirectHandle {
 
 @Component({
   selector: 'shadow-wrapper',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   encapsulation: ViewEncapsulation.ShadowDom,
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -2096,7 +2096,7 @@ class DraggableWithAlternateRoot {
 
 @Component({
   template: `
-    <ng-container cdkDrag></ng-container>
+    <ng-container cdkDrag />
   `,
   imports: [CdkDrag],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2106,7 +2106,7 @@ class DraggableOnNgContainer {}
 @Component({
   template: `
     <div cdkDrag>
-      <ng-container cdkDragHandle></ng-container>
+      <ng-container cdkDragHandle />
     </div>
   `,
   imports: [CdkDrag, CdkDragHandle],

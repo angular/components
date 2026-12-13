@@ -2,15 +2,14 @@
   <thead>
     <tr ngGridRow class="example-header-row">
       <th ngGridCell role="columnheader" class="example-cell example-cell-checkbox">
-        <mat-checkbox
-          ngGridCellWidget
+        <mat-checkbox ngGridCellWidget
           [focusTarget]="cb._inputElement"
           [checked]="allSelected()"
           [indeterminate]="partiallySelected()"
           (change)="updateSelection($event.checked)"
           aria-label="all rows"
           #cb="matCheckbox"
-        ></mat-checkbox>
+         />
       </th>
       <th ngGridCell role="columnheader" class="example-cell">Summary</th>
       <th ngGridCell role="columnheader" class="example-cell">Assignee</th>
@@ -23,13 +22,12 @@
     @for (task of tasks(); track task) {
       <tr ngGridRow class="example-row">
         <td ngGridCell class="example-cell example-cell-checkbox">
-          <mat-checkbox
-            ngGridCellWidget
+          <mat-checkbox ngGridCellWidget
             [focusTarget]="cb._inputElement"
             [(ngModel)]="task.selected"
             aria-label="row {{$index}}"
             #cb="matCheckbox"
-          ></mat-checkbox>
+           />
         </td>
         <td ngGridCell class="example-cell example-cell-summary">
           <div

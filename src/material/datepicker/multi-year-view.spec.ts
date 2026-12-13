@@ -396,7 +396,7 @@ describe('MatMultiYearView', () => {
 @Component({
   template: `
     <mat-multi-year-view [(activeDate)]="date" [(selected)]="selected"
-                         (yearSelected)="selectedYear=$event"></mat-multi-year-view>`,
+                         (yearSelected)="selectedYear=$event" />`,
   imports: [MatMultiYearView],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -410,11 +410,10 @@ class StandardMultiYearView {
 
 @Component({
   template: `
-    <mat-multi-year-view
-      [(activeDate)]="activeDate"
+    <mat-multi-year-view [(activeDate)]="activeDate"
       [dateFilter]="dateFilter"
       [minDate]="minDate"
-      [maxDate]="maxDate"></mat-multi-year-view>
+      [maxDate]="maxDate" />
     `,
   imports: [MatMultiYearView],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -430,8 +429,7 @@ class MultiYearViewWithDateFilter {
 
 @Component({
   template: `
-    <mat-multi-year-view [(activeDate)]="activeDate" [minDate]="minDate" [maxDate]="maxDate">
-    </mat-multi-year-view>
+    <mat-multi-year-view [(activeDate)]="activeDate" [minDate]="minDate" [maxDate]="maxDate" />
     `,
   imports: [MatMultiYearView],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -444,7 +442,7 @@ class MultiYearViewWithMinMaxDate {
 
 @Component({
   template: `
-    <mat-multi-year-view [activeDate]="activeDate" [dateClass]="dateClass"></mat-multi-year-view>
+    <mat-multi-year-view [activeDate]="activeDate" [dateClass]="dateClass" />
   `,
   imports: [MatMultiYearView],
   changeDetection: ChangeDetectionStrategy.Eager,
