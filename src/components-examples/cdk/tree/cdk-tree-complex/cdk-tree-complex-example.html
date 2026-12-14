@@ -21,7 +21,7 @@
       @if (!node.areChildrenLoading() && node.isExpandable()) {
         <button
             matIconButton
-            cdkTreeNodeToggle
+            cdkTreeNodeToggle tabindex="-1"
             [attr.aria-label]="'Toggle ' + node.raw.name">
           <mat-icon class="mat-icon-rtl-mirror">
             {{tree.isExpanded(node) ? 'expand_more' : 'chevron_right'}}

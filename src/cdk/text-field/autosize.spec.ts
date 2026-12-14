@@ -1,4 +1,4 @@
-import {Component, ViewChild, ChangeDetectionStrategy} from '@angular/core';
+import {Component, ViewChild, ChangeDetectionStrategy, TemplateRef} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {FormsModule} from '@angular/forms';
 import {By} from '@angular/platform-browser';
@@ -370,6 +370,27 @@ describe('CdkTextareaAutosize', () => {
 
     expect(textarea.hasAttribute('placeholder')).toBe(false);
   });
+
+  it('should not throw if the textarea is not in the DOM yet', () => {
+    const detachedFixture = TestBed.createComponent(AutosizeTextareaInTemplate);
+    detachedFixture.detectChanges();
+
+    const view = detachedFixture.componentInstance.template.createEmbeddedView({});
+    const detachedTextarea = view.rootNodes[0] as HTMLTextAreaElement;
+
+    expect(detachedTextarea.parentNode).toBeNull();
+    expect(() => view.detectChanges()).not.toThrow();
+
+    // Once the textarea is attached, it should resize to fit its content.
+    detachedFixture.nativeElement.querySelector('div').appendChild(detachedTextarea);
+    view.detectChanges();
+
+    expect(detachedTextarea.clientHeight)
+      .withContext('Expected textarea height to match its scrollHeight')
+      .toBe(detachedTextarea.scrollHeight);
+    expect(detachedTextarea.clientHeight).toBeGreaterThan(0);
+    view.destroy();
+  });
 });
 
 function wait(milliseconds: number) {
@@ -418,4 +439,23 @@ class AutosizeTextareaWithNgModel {
 })
 class AutosizeTextareaWithoutAutosize {
   content: string = '';
+}
+
+@Component({
+  template: `
+    <ng-template #template>
+      <textarea cdkTextareaAutosize>
+        Line
+        Line
+        Line
+        Line
+        Line</textarea>
+    </ng-template>
+    <div></div>`,
+  styles: textareaStyleReset,
+  imports: [TextFieldModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class AutosizeTextareaInTemplate {
+  @ViewChild('template', {static: true}) template!: TemplateRef<unknown>;
 }

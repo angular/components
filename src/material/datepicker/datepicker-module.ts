@@ -6,11 +6,8 @@
  * found in the LICENSE file at https://angular.dev/license
  */
 
-import {A11yModule} from '@angular/cdk/a11y';
 import {OverlayModule} from '@angular/cdk/overlay';
-import {PortalModule} from '@angular/cdk/portal';
 import {NgModule} from '@angular/core';
-import {MatButtonModule} from '../button';
 import {CdkScrollableModule} from '@angular/cdk/scrolling';
 import {MatCalendar, MatCalendarHeader} from './calendar';
 import {MatCalendarBody} from './calendar-body';
@@ -30,10 +27,7 @@ import {BidiModule} from '@angular/cdk/bidi';
 
 @NgModule({
   imports: [
-    MatButtonModule,
     OverlayModule,
-    A11yModule,
-    PortalModule,
     MatCalendar,
     MatCalendarBody,
     MatDatepicker,

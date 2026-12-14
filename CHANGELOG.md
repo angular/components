@@ -1,3 +1,57 @@
+<a name="22.4.0-next.2"></a>
+# 22.4.0-next.2 "palladium-porcupine" (2026-12-10)
+### aria
+| Commit | Type | Description |
+| -- | -- | -- |
+| [094595ad3](https://github.com/angular/components/commit/094595ad391eb97c4f79b5de34748616e74faaa0) | fix | **accordion:** update panel visibility when the trigger links after first render ([#34198](https://github.com/angular/components/pull/34198)) |
+| [3cbf008cb](https://github.com/angular/components/commit/3cbf008cb514f2eb68df5f9d70e1c9f6909e4028) | fix | **menu:** accept a bare disabled attribute on MenuItem ([#33965](https://github.com/angular/components/pull/33965)) |
+### cdk
+| Commit | Type | Description |
+| -- | -- | -- |
+| [5f192ecd0](https://github.com/angular/components/commit/5f192ecd077e5b595d2e3e48ef654e6aa0e274d6) | fix | **a11y:** disable configurable focus trap on destroy ([#34215](https://github.com/angular/components/pull/34215)) |
+| [ef3360e50](https://github.com/angular/components/commit/ef3360e501767bf88234ece4ee727e0c20d4ad56) | fix | **text-field:** error when autosize textarea is not in the DOM ([#34238](https://github.com/angular/components/pull/34238)) |
+| [60f95c18c](https://github.com/angular/components/commit/60f95c18cc4a8291a17381511b7c183ed1541ee2) | fix | **tree:** destroyed nodes not being unregistered ([#34233](https://github.com/angular/components/pull/34233)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [657f9c547](https://github.com/angular/components/commit/657f9c5476d98a7aa9bb255e678fe1fac2ea3b0b) | fix | **dialog:** prevent content scroll from getting stuck on iOS ([#34196](https://github.com/angular/components/pull/34196)) |
+| [2c7d04fd5](https://github.com/angular/components/commit/2c7d04fd52a09da5f38fdb51167b2505db3ef630) | fix | **icon:** escape the path prefixed to FuncIRI references ([#34160](https://github.com/angular/components/pull/34160)) |
+| [e91f72e33](https://github.com/angular/components/commit/e91f72e3328cbffadb470a7e8e0fab2cc0695a67) | fix | **tooltip:** do not prevent scrolling in hybrid mode ([#34247](https://github.com/angular/components/pull/34247)) |
+### multiple
+| Commit | Type | Description |
+| -- | -- | -- |
+| [eb6296711](https://github.com/angular/components/commit/eb62967112ccfbe1226dd2e18e6c9d05e7b3fbab) | fix | make config classes less problematic for linters ([#34217](https://github.com/angular/components/pull/34217)) |
+| [d7b49f495](https://github.com/angular/components/commit/d7b49f495a9b3bba827ac37e11c42cd0f057f9e1) | fix | remove unnecessary module imports ([#34224](https://github.com/angular/components/pull/34224)) |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
+<a name="22.3.3"></a>
+# 22.3.3 "palladium-panda" (2026-12-10)
+### aria
+| Commit | Type | Description |
+| -- | -- | -- |
+| [88afbd812](https://github.com/angular/components/commit/88afbd81223c0637f22935ba548e5d4e33739226) | fix | **accordion:** update panel visibility when the trigger links after first render ([#34198](https://github.com/angular/components/pull/34198)) |
+| [7ed2d63e6](https://github.com/angular/components/commit/7ed2d63e65e51fc1479bb8e3ccceffaaace3a7fe) | fix | **menu:** accept a bare disabled attribute on MenuItem ([#33965](https://github.com/angular/components/pull/33965)) |
+### cdk
+| Commit | Type | Description |
+| -- | -- | -- |
+| [036f1c88f](https://github.com/angular/components/commit/036f1c88f73848d3d150d89857702b7861becc53) | fix | **a11y:** disable configurable focus trap on destroy ([#34215](https://github.com/angular/components/pull/34215)) |
+| [1ebdce00c](https://github.com/angular/components/commit/1ebdce00c74739cf9a2b8a2bd8d9c10689896365) | fix | **text-field:** error when autosize textarea is not in the DOM ([#34238](https://github.com/angular/components/pull/34238)) |
+| [ec6bb9bd9](https://github.com/angular/components/commit/ec6bb9bd98fe311cad44bf2af78969d7e007f0c0) | fix | **tree:** destroyed nodes not being unregistered ([#34233](https://github.com/angular/components/pull/34233)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [81afbf608](https://github.com/angular/components/commit/81afbf608f6ef1c5a13c1469925afee33ed6dc99) | fix | **dialog:** prevent content scroll from getting stuck on iOS ([#34196](https://github.com/angular/components/pull/34196)) |
+| [942342c18](https://github.com/angular/components/commit/942342c18d3b06c8e9d1b6e5a42892004a08f060) | fix | **icon:** escape the path prefixed to FuncIRI references ([#34160](https://github.com/angular/components/pull/34160)) |
+| [0199a5311](https://github.com/angular/components/commit/0199a5311bc04a92816063c5cc4ceb4a0395f7fc) | fix | **tooltip:** do not prevent scrolling in hybrid mode ([#34247](https://github.com/angular/components/pull/34247)) |
+### multiple
+| Commit | Type | Description |
+| -- | -- | -- |
+| [63991f81c](https://github.com/angular/components/commit/63991f81c18cc5d512194550a413a92782a9727b) | fix | make config classes less problematic for linters ([#34217](https://github.com/angular/components/pull/34217)) |
+| [610f628f4](https://github.com/angular/components/commit/610f628f46544e314a8ddcac6e1e93d55cc4a19e) | fix | remove unnecessary module imports ([#34224](https://github.com/angular/components/pull/34224)) |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
 <a name="22.4.0-next.1"></a>
 # 22.4.0-next.1 "neon-napkin" (2026-12-02)
 ### aria

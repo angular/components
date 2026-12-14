@@ -11,18 +11,9 @@ import {CdkStepper, CdkStep} from './stepper';
 import {CdkStepLabel} from './step-label';
 import {CdkStepperNext, CdkStepperPrevious} from './stepper-button';
 import {CdkStepHeader} from './step-header';
-import {BidiModule} from '../bidi';
 
 @NgModule({
-  imports: [
-    BidiModule,
-    CdkStep,
-    CdkStepper,
-    CdkStepHeader,
-    CdkStepLabel,
-    CdkStepperNext,
-    CdkStepperPrevious,
-  ],
+  imports: [CdkStep, CdkStepper, CdkStepHeader, CdkStepLabel, CdkStepperNext, CdkStepperPrevious],
   exports: [CdkStep, CdkStepper, CdkStepHeader, CdkStepLabel, CdkStepperNext, CdkStepperPrevious],
 })
 export class CdkStepperModule {}

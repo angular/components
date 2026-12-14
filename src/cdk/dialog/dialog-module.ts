@@ -9,12 +9,11 @@
 import {NgModule} from '@angular/core';
 import {OverlayModule} from '../overlay';
 import {PortalModule} from '../portal';
-import {A11yModule} from '../a11y';
 import {Dialog} from './dialog';
 import {CdkDialogContainer} from './dialog-container';
 
 @NgModule({
-  imports: [OverlayModule, PortalModule, A11yModule, CdkDialogContainer],
+  imports: [OverlayModule, PortalModule, CdkDialogContainer],
   exports: [
     // Re-export the PortalModule so that people extending the `CdkDialogContainer`
     // don't have to remember to import it or be faced with an unhelpful error.

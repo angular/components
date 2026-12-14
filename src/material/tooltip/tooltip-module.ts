@@ -7,14 +7,13 @@
  */
 
 import {NgModule} from '@angular/core';
-import {A11yModule} from '@angular/cdk/a11y';
 import {BidiModule} from '@angular/cdk/bidi';
 import {OverlayModule} from '@angular/cdk/overlay';
 import {CdkScrollableModule} from '@angular/cdk/scrolling';
 import {MatTooltip, TooltipComponent} from './tooltip';
 
 @NgModule({
-  imports: [A11yModule, OverlayModule, MatTooltip, TooltipComponent],
+  imports: [OverlayModule, MatTooltip, TooltipComponent],
   exports: [MatTooltip, TooltipComponent, BidiModule, CdkScrollableModule],
 })
 export class MatTooltipModule {}

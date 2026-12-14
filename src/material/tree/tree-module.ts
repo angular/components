@@ -9,7 +9,6 @@
 import {BidiModule} from '@angular/cdk/bidi';
 import {NgModule} from '@angular/core';
 
-import {CdkTreeModule} from '@angular/cdk/tree';
 import {MatNestedTreeNode, MatTreeNodeDef, MatTreeNode} from './node';
 import {MatTree} from './tree';
 import {MatTreeNodeToggle} from './toggle';
@@ -27,7 +26,7 @@ const MAT_TREE_DIRECTIVES = [
 ];
 
 @NgModule({
-  imports: [CdkTreeModule, ...MAT_TREE_DIRECTIVES],
+  imports: MAT_TREE_DIRECTIVES,
   exports: [BidiModule, MAT_TREE_DIRECTIVES],
 })
 export class MatTreeModule {}

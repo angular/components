@@ -6,7 +6,6 @@
  * found in the LICENSE file at https://angular.dev/license
  */
 
-import {ObserversModule} from '../observers';
 import {NgModule, inject} from '@angular/core';
 import {CdkMonitorFocus} from './focus-monitor/focus-monitor';
 import {CdkTrapFocus} from './focus-trap/focus-trap';
@@ -14,7 +13,7 @@ import {HighContrastModeDetector} from './high-contrast-mode/high-contrast-mode-
 import {CdkAriaLive} from './live-announcer/live-announcer';
 
 @NgModule({
-  imports: [ObserversModule, CdkAriaLive, CdkTrapFocus, CdkMonitorFocus],
+  imports: [CdkAriaLive, CdkTrapFocus, CdkMonitorFocus],
   exports: [CdkAriaLive, CdkTrapFocus, CdkMonitorFocus],
 })
 export class A11yModule {

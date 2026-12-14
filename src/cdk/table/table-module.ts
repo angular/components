@@ -35,7 +35,6 @@ import {
   CdkFooterCell,
 } from './cell';
 import {CdkTextColumn} from './text-column';
-import {ScrollingModule} from '../scrolling';
 
 const EXPORTED_DECLARATIONS = [
   CdkTable,
@@ -64,6 +63,6 @@ const EXPORTED_DECLARATIONS = [
 
 @NgModule({
   exports: EXPORTED_DECLARATIONS,
-  imports: [ScrollingModule, ...EXPORTED_DECLARATIONS],
+  imports: EXPORTED_DECLARATIONS,
 })
 export class CdkTableModule {}

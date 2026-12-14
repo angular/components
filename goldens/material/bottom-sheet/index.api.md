@@ -13,8 +13,7 @@ import { Direction } from '@angular/cdk/bidi';
 import { EventEmitter } from '@angular/core';
 import * as i0 from '@angular/core';
 import * as i1 from '@angular/cdk/dialog';
-import * as i2$1 from '@angular/cdk/bidi';
-import * as i2 from '@angular/cdk/portal';
+import * as i2 from '@angular/cdk/bidi';
 import { InjectionToken } from '@angular/core';
 import { Injector } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -102,7 +101,7 @@ export class MatBottomSheetModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<MatBottomSheetModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<MatBottomSheetModule, never, [typeof i1.DialogModule, typeof i2.PortalModule, typeof MatBottomSheetContainer], [typeof MatBottomSheetContainer, typeof i2$1.BidiModule]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<MatBottomSheetModule, never, [typeof i1.DialogModule, typeof MatBottomSheetContainer], [typeof MatBottomSheetContainer, typeof i2.BidiModule]>;
 }
 
 // @public

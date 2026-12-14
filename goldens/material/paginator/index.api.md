@@ -4,53 +4,13 @@
 
 ```ts
 
-import { AbstractControl } from '@angular/forms';
-import { AbstractControlDirective } from '@angular/forms';
-import { ActiveDescendantKeyManager } from '@angular/cdk/a11y';
-import { AfterContentChecked } from '@angular/core';
-import { AfterContentInit } from '@angular/core';
-import { AfterViewChecked } from '@angular/core';
-import { AfterViewInit } from '@angular/core';
-import { BooleanInput } from '@angular/cdk/coercion';
-import { CdkConnectedOverlay } from '@angular/cdk/overlay';
-import { CdkOverlayOrigin } from '@angular/cdk/overlay';
-import { ChangeDetectorRef } from '@angular/core';
-import { ConnectedPosition } from '@angular/cdk/overlay';
-import { ControlValueAccessor } from '@angular/forms';
-import { Directionality } from '@angular/cdk/bidi';
-import { DoCheck } from '@angular/core';
-import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
-import { Field } from '@angular/forms/signals';
-import { FlexibleOverlayPopoverLocation } from '@angular/cdk/overlay';
-import { FocusableOption } from '@angular/cdk/a11y';
-import { FocusOrigin } from '@angular/cdk/a11y';
-import { FormGroupDirective } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i1 from '@angular/cdk/scrolling';
-import * as i1_2 from '@angular/cdk/observers';
-import * as i1_3 from '@angular/cdk/a11y';
-import * as i2 from '@angular/cdk/bidi';
-import * as i2_2 from '@angular/cdk/overlay';
 import { InjectionToken } from '@angular/core';
-import { NgControl } from '@angular/forms';
-import { NgForm } from '@angular/forms';
-import { NgZone } from '@angular/core';
-import { NumberInput } from '@angular/cdk/coercion';
 import { Observable } from 'rxjs';
-import { OnChanges } from '@angular/core';
 import { OnDestroy } from '@angular/core';
 import { OnInit } from '@angular/core';
-import { OriginConnectionPosition } from '@angular/cdk/overlay';
-import { OverlayConnectionPosition } from '@angular/cdk/overlay';
-import { OverlayRef } from '@angular/cdk/overlay';
-import { QueryList } from '@angular/core';
-import { ScrollStrategy } from '@angular/cdk/overlay';
-import { SelectionModel } from '@angular/cdk/collections';
-import { Signal } from '@angular/core';
-import { SimpleChanges } from '@angular/core';
 import { Subject } from 'rxjs';
-import { ViewportRuler } from '@angular/cdk/scrolling';
 
 // @public
 export const MAT_PAGINATOR_DEFAULT_OPTIONS: InjectionToken<MatPaginatorDefaultOptions>;
@@ -142,7 +102,7 @@ export class MatPaginatorModule {
     // (undocumented)
     static ɵinj: i0.ɵɵInjectorDeclaration<MatPaginatorModule>;
     // (undocumented)
-    static ɵmod: i0.ɵɵNgModuleDeclaration<MatPaginatorModule, never, [typeof MatButtonModule, typeof MatSelectModule, typeof MatTooltipModule, typeof MatPaginator], [typeof MatPaginator]>;
+    static ɵmod: i0.ɵɵNgModuleDeclaration<MatPaginatorModule, never, [typeof MatPaginator], [typeof MatPaginator]>;
 }
 
 // @public

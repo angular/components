@@ -15,7 +15,6 @@ import { ElementRef } from '@angular/core';
 import { Field } from '@angular/forms/signals';
 import { FormGroupDirective } from '@angular/forms';
 import * as i0 from '@angular/core';
-import * as i1 from '@angular/cdk/observers';
 import * as i2 from '@angular/cdk/bidi';
 import * as i3 from '@angular/cdk/text-field';
 import { InjectionToken } from '@angular/core';

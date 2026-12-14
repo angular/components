@@ -6,15 +6,13 @@
  * found in the LICENSE file at https://angular.dev/license
  */
 
-import {BidiModule} from '../bidi';
-import {PortalModule} from '../portal';
 import {ScrollingModule} from '../scrolling';
 import {NgModule} from '@angular/core';
 import {Overlay} from './overlay';
 import {CdkConnectedOverlay, CdkOverlayOrigin} from './overlay-directives';
 
 @NgModule({
-  imports: [BidiModule, PortalModule, ScrollingModule, CdkConnectedOverlay, CdkOverlayOrigin],
+  imports: [ScrollingModule, CdkConnectedOverlay, CdkOverlayOrigin],
   exports: [CdkConnectedOverlay, CdkOverlayOrigin, ScrollingModule],
   providers: [Overlay],
 })

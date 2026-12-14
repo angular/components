@@ -8,11 +8,10 @@
 
 import {NgModule} from '@angular/core';
 import {BidiModule} from '@angular/cdk/bidi';
-import {MatRippleModule} from '../core';
 import {MatButtonToggle, MatButtonToggleGroup} from './button-toggle';
 
 @NgModule({
-  imports: [MatRippleModule, MatButtonToggleGroup, MatButtonToggle],
+  imports: [MatButtonToggleGroup, MatButtonToggle],
   exports: [BidiModule, MatButtonToggleGroup, MatButtonToggle],
 })
 export class MatButtonToggleModule {}

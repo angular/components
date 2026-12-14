@@ -7,13 +7,10 @@
  */
 
 import {NgModule} from '@angular/core';
-import {MatButtonModule} from '../button';
-import {MatSelectModule} from '../select';
-import {MatTooltipModule} from '../tooltip';
 import {MatPaginator} from './paginator';
 
 @NgModule({
-  imports: [MatButtonModule, MatSelectModule, MatTooltipModule, MatPaginator],
+  imports: [MatPaginator],
   exports: [MatPaginator],
 })
 export class MatPaginatorModule {}

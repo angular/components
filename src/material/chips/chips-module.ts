@@ -8,7 +8,7 @@
 
 import {ENTER} from '@angular/cdk/keycodes';
 import {NgModule} from '@angular/core';
-import {ErrorStateMatcher, MatRippleModule} from '../core';
+import {ErrorStateMatcher} from '../core';
 import {MatChip} from './chip';
 import {MAT_CHIPS_DEFAULT_OPTIONS, MatChipsDefaultOptions} from './tokens';
 import {MatChipEditInput} from './chip-edit-input';
@@ -45,7 +45,7 @@ const CHIP_DECLARATIONS = [
 ];
 
 @NgModule({
-  imports: [MatRippleModule, MatChipAction, CHIP_DECLARATIONS],
+  imports: [MatChipAction, CHIP_DECLARATIONS],
   exports: [BidiModule, CHIP_DECLARATIONS],
   providers: [
     ErrorStateMatcher,

@@ -941,7 +941,7 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
         style['webkitUserDrag'] = 'none';
       }
 
-      style['touchAction'] = 'none';
+      style['touchAction'] = this._getPointerMode() === 'hybrid' ? 'pan-x pan-y' : 'none';
       style['webkitTapHighlightColor'] = 'transparent';
     }
   }
