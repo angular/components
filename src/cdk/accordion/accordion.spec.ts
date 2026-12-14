@@ -111,8 +111,8 @@ describe('CdkAccordion', () => {
 @Component({
   template: `
   <cdk-accordion [multi]="multi">
-    <cdk-accordion-item></cdk-accordion-item>
-    <cdk-accordion-item></cdk-accordion-item>
+    <cdk-accordion-item />
+    <cdk-accordion-item />
   </cdk-accordion>`,
   imports: [CdkAccordionModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -127,7 +127,7 @@ class SetOfItems {
   template: `
   <cdk-accordion>
     <cdk-accordion-item #outerItem="cdkAccordionItem">
-      <cdk-accordion-item #innerItem="cdkAccordionItem"></cdk-accordion-item>
+      <cdk-accordion-item #innerItem="cdkAccordionItem" />
     </cdk-accordion-item>
   </cdk-accordion>`,
   imports: [CdkAccordionModule],

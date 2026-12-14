@@ -372,12 +372,10 @@ describe('MatCalendarHeader', () => {
 
 @Component({
   template: `
-    <mat-calendar
-        [startAt]="startDate"
+    <mat-calendar [startAt]="startDate"
         [(selected)]="selected"
         (yearSelected)="selectedYear=$event"
-        (monthSelected)="selectedMonth=$event">
-    </mat-calendar>`,
+        (monthSelected)="selectedMonth=$event" />`,
   imports: [MatDatepickerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -390,11 +388,9 @@ class StandardCalendar {
 
 @Component({
   template: `
-    <mat-calendar
-      [startAt]="startAt"
+    <mat-calendar [startAt]="startAt"
       [minDate]="minDate"
-      [maxDate]="maxDate">
-    </mat-calendar>
+      [maxDate]="maxDate" />
   `,
   imports: [MatDatepickerModule],
   changeDetection: ChangeDetectionStrategy.Eager,

@@ -1295,10 +1295,8 @@ class MultipleCheckboxes {}
 /** Simple test component with tabIndex */
 @Component({
   template: `
-    <mat-checkbox
-        [tabIndex]="customTabIndex"
-        [disabled]="isDisabled">
-    </mat-checkbox>`,
+    <mat-checkbox [tabIndex]="customTabIndex"
+        [disabled]="isDisabled" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1309,7 +1307,7 @@ class CheckboxWithTabIndex {
 
 /** Simple test component with an aria-label set. */
 @Component({
-  template: `<mat-checkbox aria-label="Super effective"></mat-checkbox>`,
+  template: `<mat-checkbox aria-label="Super effective" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1317,7 +1315,7 @@ class CheckboxWithAriaLabel {}
 
 /** Simple test component with an aria-label set. */
 @Component({
-  template: `<mat-checkbox aria-labelledby="some-id"></mat-checkbox>`,
+  template: `<mat-checkbox aria-labelledby="some-id" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1325,7 +1323,7 @@ class CheckboxWithAriaLabelledby {}
 
 /** Simple test component with an aria-describedby set. */
 @Component({
-  template: `<mat-checkbox aria-describedby="some-id"></mat-checkbox>`,
+  template: `<mat-checkbox aria-describedby="some-id" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1333,7 +1331,7 @@ class CheckboxWithAriaDescribedby {}
 
 /** Simple test component with an aria-expanded set with true. */
 @Component({
-  template: `<mat-checkbox aria-expanded="true"></mat-checkbox>`,
+  template: `<mat-checkbox aria-expanded="true" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1341,7 +1339,7 @@ class CheckboxWithPositiveAriaExpanded {}
 
 /** Simple test component with an aria-expanded set with false. */
 @Component({
-  template: `<mat-checkbox aria-expanded="false"></mat-checkbox>`,
+  template: `<mat-checkbox aria-expanded="false" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1349,7 +1347,7 @@ class CheckboxWithNegativeAriaExpanded {}
 
 /** Simple test component with an aria-controls set. */
 @Component({
-  template: `<mat-checkbox aria-controls="some-id"></mat-checkbox>`,
+  template: `<mat-checkbox aria-controls="some-id" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1357,7 +1355,7 @@ class CheckboxWithAriaControls {}
 
 /** Simple test component with an aria-owns set. */
 @Component({
-  template: `<mat-checkbox aria-owns="some-id"></mat-checkbox>`,
+  template: `<mat-checkbox aria-owns="some-id" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1365,7 +1363,7 @@ class CheckboxWithAriaOwns {}
 
 /** Simple test component with name attribute */
 @Component({
-  template: `<mat-checkbox name="test-name"></mat-checkbox>`,
+  template: `<mat-checkbox name="test-name" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1373,7 +1371,7 @@ class CheckboxWithNameAttribute {}
 
 /** Simple test component with change event */
 @Component({
-  template: `<mat-checkbox (change)="lastEvent = $event"></mat-checkbox>`,
+  template: `<mat-checkbox (change)="lastEvent = $event" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1383,7 +1381,7 @@ class CheckboxWithChangeEvent {
 
 /** Test component with reactive forms */
 @Component({
-  template: `<mat-checkbox [formControl]="formControl"></mat-checkbox>`,
+  template: `<mat-checkbox [formControl]="formControl" />`,
   imports: [MatCheckbox, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1403,21 +1401,21 @@ class CheckboxWithoutLabel {
 
 /** Test component with the native tabindex attribute. */
 @Component({
-  template: `<mat-checkbox tabindex="5"></mat-checkbox>`,
+  template: `<mat-checkbox tabindex="5" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class CheckboxWithTabindexAttr {}
 
 @Component({
-  template: `<mat-checkbox aria-label="Checkbox" aria-labelledby="something"></mat-checkbox>`,
+  template: `<mat-checkbox aria-label="Checkbox" aria-labelledby="something" />`,
   imports: [MatCheckbox],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class CheckboxWithStaticAriaAttributes {}
 
 @Component({
-  template: `<mat-checkbox [formField]="form"></mat-checkbox>`,
+  template: `<mat-checkbox [formField]="form" />`,
   imports: [MatCheckbox, FormField],
 })
 class CheckboxWithSignalForms {

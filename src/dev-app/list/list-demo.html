@@ -39,11 +39,11 @@
             <span>{{message.message}}</span>
           </div>
           @if (!$last) {
-            <mat-divider inset></mat-divider>
+            <mat-divider inset />
           }
         </mat-list-item>
       }
-      <mat-divider></mat-divider>
+      <mat-divider />
       @for (message of messages; track message) {
         <mat-list-item>
           <div matListItemTitle>{{message.from}}</div>

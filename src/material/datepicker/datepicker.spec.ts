@@ -2467,13 +2467,12 @@ const inputFixedWidthStyles = `
 @Component({
   template: `
     <input [matDatepicker]="d" [value]="date" [min]="min" [max]="max">
-    <mat-datepicker
-      #d
+    <mat-datepicker #d
       [touchUi]="touch"
       [disabled]="disabled"
       [opened]="opened"
       [xPosition]="xPosition"
-      [yPosition]="yPosition"></mat-datepicker>
+      [yPosition]="yPosition" />
   `,
   styles: inputFixedWidthStyles,
   imports: [MatDatepickerInput, MatDatepicker],
@@ -2494,7 +2493,7 @@ class StandardDatepicker {
 
 @Component({
   template: `
-    <input [matDatepicker]="d"><input [matDatepicker]="d"><mat-datepicker #d></mat-datepicker>
+    <input [matDatepicker]="d"><input [matDatepicker]="d"><mat-datepicker #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2502,7 +2501,7 @@ class StandardDatepicker {
 class MultiInputDatepicker {}
 
 @Component({
-  template: `<mat-datepicker #d></mat-datepicker>`,
+  template: `<mat-datepicker #d />`,
   imports: [MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -2513,7 +2512,7 @@ class NoInputDatepicker {
 @Component({
   template: `
     <input [matDatepicker]="d" [value]="date">
-    <mat-datepicker #d [startAt]="startDate"></mat-datepicker>
+    <mat-datepicker #d [startAt]="startDate" />
   `,
   imports: [MatDatepickerInput, MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2527,7 +2526,7 @@ class DatepickerWithStartAt {
 @Component({
   template: `
     <input [matDatepicker]="d" [value]="date">
-    <mat-datepicker #d startView="year" (monthSelected)="onYearSelection()"></mat-datepicker>
+    <mat-datepicker #d startView="year" (monthSelected)="onYearSelection()" />
   `,
   imports: [MatDatepickerInput, MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2543,7 +2542,7 @@ class DatepickerWithStartViewYear {
   template: `
     <input [matDatepicker]="d" [value]="date">
     <mat-datepicker #d startView="multi-year"
-        (yearSelected)="onMultiYearSelection()"></mat-datepicker>
+        (yearSelected)="onMultiYearSelection()" />
   `,
   imports: [MatDatepickerInput, MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2558,7 +2557,7 @@ class DatepickerWithStartViewMultiYear {
 @Component({
   template: `
     <input [(ngModel)]="selected" [matDatepicker]="d">
-    <mat-datepicker #d></mat-datepicker>
+    <mat-datepicker #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2572,7 +2571,7 @@ class DatepickerWithNgModel {
 @Component({
   template: `
     <input [formField]="dateForm" [matDatepicker]="d">
-    <mat-datepicker #d></mat-datepicker>
+    <mat-datepicker #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker, FormField],
 })
@@ -2583,8 +2582,8 @@ class DatepickerWithSignalForms {
 @Component({
   template: `
     <input [formControl]="formControl" [matDatepicker]="d">
-    <mat-datepicker-toggle [for]="d"></mat-datepicker-toggle>
-    <mat-datepicker #d></mat-datepicker>
+    <mat-datepicker-toggle [for]="d" />
+    <mat-datepicker #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker, MatDatepickerToggle, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2599,8 +2598,8 @@ class DatepickerWithFormControl {
 @Component({
   template: `
     <input [matDatepicker]="d">
-    <mat-datepicker-toggle [for]="d" [aria-label]="ariaLabel"></mat-datepicker-toggle>
-    <mat-datepicker #d [touchUi]="touchUI" [restoreFocus]="restoreFocus"></mat-datepicker>
+    <mat-datepicker-toggle [for]="d" [aria-label]="ariaLabel" />
+    <mat-datepicker #d [touchUi]="touchUI" [restoreFocus]="restoreFocus" />
   `,
   imports: [MatDatepickerInput, MatDatepicker, MatDatepickerToggle],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2617,8 +2616,8 @@ class DatepickerWithToggle {
   encapsulation: ViewEncapsulation.ShadowDom,
   template: `
     <input [matDatepicker]="d">
-    <mat-datepicker-toggle [for]="d" [aria-label]="ariaLabel"></mat-datepicker-toggle>
-    <mat-datepicker #d [touchUi]="touchUI" [restoreFocus]="restoreFocus"></mat-datepicker>
+    <mat-datepicker-toggle [for]="d" [aria-label]="ariaLabel" />
+    <mat-datepicker #d [touchUi]="touchUI" [restoreFocus]="restoreFocus" />
   `,
   imports: [MatDatepickerInput, MatDatepicker, MatDatepickerToggle],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2631,7 +2630,7 @@ class DatepickerWithToggleInShadowDom extends DatepickerWithToggle {}
     <mat-datepicker-toggle [for]="d">
       <div class="custom-icon" matDatepickerToggleIcon></div>
     </mat-datepicker-toggle>
-    <mat-datepicker #d></mat-datepicker>
+    <mat-datepicker #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker, MatDatepickerToggle],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2643,7 +2642,7 @@ class DatepickerWithCustomIcon {}
     <mat-form-field>
       <mat-label>Pick a date</mat-label>
       <input matInput [matDatepicker]="d">
-      <mat-datepicker #d></mat-datepicker>
+      <mat-datepicker #d />
     </mat-form-field>
   `,
   imports: [MatDatepickerInput, MatDatepicker, MatInputModule],
@@ -2658,8 +2657,8 @@ class FormFieldDatepicker {
 @Component({
   template: `
     <input [matDatepicker]="d" [(ngModel)]="date" [min]="minDate" [max]="maxDate">
-    <mat-datepicker-toggle [for]="d"></mat-datepicker-toggle>
-    <mat-datepicker #d></mat-datepicker>
+    <mat-datepicker-toggle [for]="d" />
+    <mat-datepicker #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker, MatDatepickerToggle, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2675,8 +2674,8 @@ class DatepickerWithMinAndMaxValidation {
 @Component({
   template: `
     <input [matDatepicker]="d" [(ngModel)]="date" [matDatepickerFilter]="filter">
-    <mat-datepicker-toggle [for]="d"></mat-datepicker-toggle>
-    <mat-datepicker #d [touchUi]="true"></mat-datepicker>
+    <mat-datepicker-toggle [for]="d" />
+    <mat-datepicker #d [touchUi]="true" />
   `,
   imports: [MatDatepickerInput, MatDatepicker, MatDatepickerToggle, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2692,7 +2691,7 @@ class DatepickerWithFilterAndValidation {
   template: `
     <input [matDatepicker]="d" (change)="onChange()" (input)="onInput()"
            (dateChange)="onDateChange()" (dateInput)="onDateInput()">
-    <mat-datepicker #d [touchUi]="true"></mat-datepicker>
+    <mat-datepicker #d [touchUi]="true" />
   `,
   imports: [MatDatepickerInput, MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2709,7 +2708,7 @@ class DatepickerWithChangeAndInputEvents {
 @Component({
   template: `
     <input [matDatepicker]="d" [(ngModel)]="date">
-    <mat-datepicker #d></mat-datepicker>
+    <mat-datepicker #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2723,7 +2722,7 @@ class DatepickerWithi18n {
 @Component({
   template: `
     <input [matDatepicker]="d" [(ngModel)]="value" [min]="min" [max]="max">
-    <mat-datepicker #d [startAt]="startAt"></mat-datepicker>
+    <mat-datepicker #d [startAt]="startAt" />
   `,
   imports: [MatDatepickerInput, MatDatepicker, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2740,7 +2739,7 @@ class DatepickerWithISOStrings {
 @Component({
   template: `
     <input [(ngModel)]="selected" [matDatepicker]="d">
-    <mat-datepicker (opened)="openedSpy()" (closed)="closedSpy()" #d></mat-datepicker>
+    <mat-datepicker (opened)="openedSpy()" (closed)="closedSpy()" #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2755,7 +2754,7 @@ class DatepickerWithEvents {
 @Component({
   template: `
     <input (focus)="d.open()" [matDatepicker]="d">
-    <mat-datepicker #d="matDatepicker"></mat-datepicker>
+    <mat-datepicker #d="matDatepicker" />
   `,
   imports: [MatDatepickerInput, MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2767,7 +2766,7 @@ class DatepickerOpeningOnFocus {
 @Component({
   template: `
     <input [matDatepicker]="ch">
-    <mat-datepicker #ch [calendarHeaderComponent]="customHeaderForDatePicker"></mat-datepicker>
+    <mat-datepicker #ch [calendarHeaderComponent]="customHeaderForDatePicker" />
   `,
   imports: [MatDatepickerInput, MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2780,7 +2779,7 @@ class DatepickerWithCustomHeader {
 @Component({
   template: `
     <div class="custom-element">Custom element</div>
-    <mat-calendar-header></mat-calendar-header>
+    <mat-calendar-header />
   `,
   imports: [MatCalendarHeader],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2790,7 +2789,7 @@ class CustomHeaderForDatepicker {}
 @Component({
   template: `
     <input [matDatepicker]="assignedDatepicker" [value]="date">
-    <mat-datepicker #d [touchUi]="touch"></mat-datepicker>
+    <mat-datepicker #d [touchUi]="touch" />
   `,
   imports: [MatDatepickerInput, MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2809,7 +2808,7 @@ class DelayedDatepicker {
     <mat-datepicker-toggle [tabIndex]="7" [for]="d" [disabled]="disabled">
       <div class="custom-icon" matDatepickerToggleIcon></div>
     </mat-datepicker-toggle>
-    <mat-datepicker #d></mat-datepicker>
+    <mat-datepicker #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker, MatDatepickerToggle, MatDatepickerToggleIcon],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2849,7 +2848,7 @@ class CustomValidator implements Validator {
 @Component({
   template: `
     <input [matDatepicker]="d" [(ngModel)]="value" [min]="min" [max]="max" customValidator>
-    <mat-datepicker #d></mat-datepicker>
+    <mat-datepicker #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker, CustomValidator, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -2864,7 +2863,7 @@ class DatepickerInputWithCustomValidator {
 @Component({
   template: `
   <input [matDatepicker]="d" [value]="date">
-  <mat-datepicker [panelClass]="panelClass" touchUi #d></mat-datepicker>
+  <mat-datepicker [panelClass]="panelClass" touchUi #d />
   `,
   imports: [MatDatepickerInput, MatDatepicker],
   changeDetection: ChangeDetectionStrategy.Eager,

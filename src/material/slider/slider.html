@@ -1,5 +1,5 @@
 <!-- Inputs -->
-<ng-content></ng-content>
+<ng-content />
 
 <!-- Track -->
 <div class="mdc-slider__track">
@@ -22,15 +22,11 @@
 
 <!-- Thumbs -->
 @if (_isRange) {
-  <mat-slider-visual-thumb
-    [discrete]="discrete"
+  <mat-slider-visual-thumb [discrete]="discrete"
     [thumbPosition]="1"
-    [valueIndicatorText]="startValueIndicatorText">
-  </mat-slider-visual-thumb>
+    [valueIndicatorText]="startValueIndicatorText" />
 }
 
-<mat-slider-visual-thumb
-  [discrete]="discrete"
+<mat-slider-visual-thumb [discrete]="discrete"
   [thumbPosition]="2"
-  [valueIndicatorText]="endValueIndicatorText">
-</mat-slider-visual-thumb>
+  [valueIndicatorText]="endValueIndicatorText" />

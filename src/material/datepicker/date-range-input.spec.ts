@@ -1143,9 +1143,8 @@ describe('MatDateRangeInput', () => {
       <label id='end-date-label-1' class="cdk-visually-hidden">End</label>
       <label id='end-date-label-2' class="cdk-visually-hidden">date</label>
 
-      <mat-date-range-picker
-        [startAt]="startAt"
-        #rangePicker></mat-date-range-picker>
+      <mat-date-range-picker [startAt]="startAt"
+        #rangePicker />
     </mat-form-field>
   `,
   imports: [
@@ -1188,7 +1187,7 @@ class StandardRangePicker {
         <input matEndDate/>
       </mat-date-range-input>
 
-      <mat-date-range-picker #rangePicker></mat-date-range-picker>
+      <mat-date-range-picker #rangePicker />
     </mat-form-field>
   `,
   imports: [MatDateRangeInput, MatEndDate, MatFormField, MatDateRangePicker],
@@ -1203,7 +1202,7 @@ class RangePickerNoStart {}
         <input matStartDate/>
       </mat-date-range-input>
 
-      <mat-date-range-picker #rangePicker></mat-date-range-picker>
+      <mat-date-range-picker #rangePicker />
     </mat-form-field>
   `,
   imports: [MatDateRangeInput, MatStartDate, MatFormField, MatDateRangePicker],
@@ -1219,7 +1218,7 @@ class RangePickerNoEnd {}
         <input matEndDate [(ngModel)]="end"/>
       </mat-date-range-input>
 
-      <mat-date-range-picker #rangePicker></mat-date-range-picker>
+      <mat-date-range-picker #rangePicker />
     </mat-form-field>
   `,
   imports: [
@@ -1266,7 +1265,7 @@ class RangePickerNgModel {
         <input #end matEndDate/>
       </mat-date-range-input>
 
-      <mat-date-range-picker #rangePicker></mat-date-range-picker>
+      <mat-date-range-picker #rangePicker />
     </mat-form-field>
   `,
   imports: [MatDateRangeInput, MatStartDate, MatEndDate, MatFormField, MatDateRangePicker],
@@ -1299,7 +1298,7 @@ class CustomValidator implements Validator {
         <input matEndDate [(ngModel)]="end" customValidator/>
       </mat-date-range-input>
 
-      <mat-date-range-picker #rangePicker></mat-date-range-picker>
+      <mat-date-range-picker #rangePicker />
     </mat-form-field>
   `,
   imports: [
@@ -1329,7 +1328,7 @@ class RangePickerWithCustomValidator {
         <input matEndDate [errorStateMatcher]="matcher"/>
       </mat-date-range-input>
 
-      <mat-date-range-picker #rangePicker></mat-date-range-picker>
+      <mat-date-range-picker #rangePicker />
     </mat-form-field>
   `,
   imports: [MatDateRangeInput, MatStartDate, MatEndDate, MatFormField, MatDateRangePicker],

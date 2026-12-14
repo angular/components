@@ -2634,7 +2634,7 @@ class OverlapMenu implements TestableMenu {
   template: `
     <ng-template>
       Custom Menu header
-      <ng-content></ng-content>
+      <ng-content />
     </ng-template>
   `,
   exportAs: 'matCustomMenu',
@@ -2962,21 +2962,21 @@ class LazyMenuWithOnPush {
 class InvalidRecursiveMenu {}
 
 @Component({
-  template: '<mat-menu aria-label="label"></mat-menu>',
+  template: '<mat-menu aria-label="label" />',
   imports: [MatMenu],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class StaticAriaLabelMenu {}
 
 @Component({
-  template: '<mat-menu aria-labelledby="some-element"></mat-menu>',
+  template: '<mat-menu aria-labelledby="some-element" />',
   imports: [MatMenu],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class StaticAriaLabelledByMenu {}
 
 @Component({
-  template: '<mat-menu aria-describedby="some-element"></mat-menu>',
+  template: '<mat-menu aria-describedby="some-element" />',
   imports: [MatMenu],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

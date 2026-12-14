@@ -12,7 +12,7 @@ import {ExampleList} from '../example/example-list';
 
 /** Renders all material examples listed in the generated EXAMPLE_COMPONENTS. */
 @Component({
-  template: `<material-example-list [ids]="examples"></material-example-list>`,
+  template: `<material-example-list [ids]="examples" />`,
   imports: [ExampleList],
 })
 export class ExamplesPage {

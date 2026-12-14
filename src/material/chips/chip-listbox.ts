@@ -59,7 +59,7 @@ export const MAT_CHIP_LISTBOX_CONTROL_VALUE_ACCESSOR: any = {
   selector: 'mat-chip-listbox',
   template: `
     <div class="mdc-evolution-chip-set__chips" role="presentation">
-      <ng-content></ng-content>
+      <ng-content />
     </div>
   `,
   styleUrl: 'chip-set.css',

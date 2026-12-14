@@ -504,13 +504,13 @@ describe('MatSelectionListHarness', () => {
           <div matListItemAvatar>Avatar</div>
         </mat-list-item>
         <div matSubheader>Section 1</div>
-        <mat-divider></mat-divider>
+        <mat-divider />
         <a mat-list-item>
           <span class="test-item-content">Item 2</span>
         </a>
         <button mat-list-item [disabled]="disableThirdItem()">Item 3</button>
         <div matSubheader>Section 2</div>
-        <mat-divider></mat-divider>
+        <mat-divider />
         <mat-list-item lines="3">
           <span matListItemTitle>Title</span>
           <span>Text that will wrap into the third line.</span>
@@ -523,7 +523,7 @@ describe('MatSelectionListHarness', () => {
         <div matSubheader>Section 3</div>
       </mat-list>
 
-      <mat-list class="test-empty"></mat-list>
+      <mat-list class="test-empty" />
   `,
   imports: [MatListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -542,7 +542,7 @@ class ListHarnessTest {
           <div matListItemAvatar>Avatar</div>
         </mat-list-item>
         <div matSubheader>Section 1</div>
-        <mat-divider></mat-divider>
+        <mat-divider />
         <a mat-list-item (click)="lastClicked = 'Item 2'">
           <span class="test-item-content">Item 2</span>
         </a>
@@ -551,7 +551,7 @@ class ListHarnessTest {
           (click)="lastClicked = 'Item 3'"
           [disabled]="disableThirdItem()">Item 3</button>
         <div matSubheader>Section 2</div>
-        <mat-divider></mat-divider>
+        <mat-divider />
         <button mat-list-item lines="3">
           <span matListItemTitle>Title</span>
           <span>Text that will wrap into the third line.</span>
@@ -564,7 +564,7 @@ class ListHarnessTest {
         <div matSubheader>Section 3</div>
       </mat-action-list>
 
-      <mat-action-list class="test-empty"></mat-action-list>
+      <mat-action-list class="test-empty" />
   `,
   imports: [MatListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -584,7 +584,7 @@ class ActionListHarnessTest {
           <div matListItemAvatar>Avatar</div>
         </a>
         <div matSubheader>Section 1</div>
-        <mat-divider></mat-divider>
+        <mat-divider />
         <a mat-list-item [activated]="true" href (click)="onClick($event, 'Item 2')">
           <span class="test-item-content">Item 2</span>
         </a>
@@ -594,7 +594,7 @@ class ActionListHarnessTest {
           (click)="onClick($event, 'Item 3')"
           [disabled]="disableThirdItem()">Item 3</a>
         <div matSubheader>Section 2</div>
-        <mat-divider></mat-divider>
+        <mat-divider />
         <a mat-list-item lines="3">
           <span matListItemTitle>Title</span>
           <span>Text that will wrap into the third line.</span>
@@ -607,7 +607,7 @@ class ActionListHarnessTest {
         <div matSubheader>Section 3</div>
       </mat-nav-list>
 
-      <mat-nav-list class="test-empty"></mat-nav-list>
+      <mat-nav-list class="test-empty" />
   `,
   imports: [MatListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -632,13 +632,13 @@ class NavListHarnessTest {
         <div matListItemAvatar>Avatar</div>
       </mat-list-option>
       <div matSubheader>Section 1</div>
-      <mat-divider></mat-divider>
+      <mat-divider />
       <mat-list-option>
         <span class="test-item-content">Item 2</span>
       </mat-list-option>
       <mat-list-option [disabled]="disableThirdItem()">Item 3</mat-list-option>
       <div matSubheader>Section 2</div>
-      <mat-divider></mat-divider>
+      <mat-divider />
       <mat-list-option lines="3">
         <span matListItemTitle>Title</span>
         <span>Text that will wrap into the third line.</span>
@@ -651,7 +651,7 @@ class NavListHarnessTest {
       <div matSubheader>Section 3</div>
     </mat-selection-list>
 
-    <mat-selection-list class="test-empty" disabled></mat-selection-list>
+    <mat-selection-list class="test-empty" disabled />
   `,
   imports: [MatListModule],
   changeDetection: ChangeDetectionStrategy.Eager,

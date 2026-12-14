@@ -224,7 +224,7 @@ describe('CdkAccordionItem', () => {
 });
 
 @Component({
-  template: `<cdk-accordion-item #item1></cdk-accordion-item>`,
+  template: `<cdk-accordion-item #item1 />`,
   imports: [CdkAccordionModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -232,8 +232,8 @@ class SingleItem {}
 
 @Component({
   template: `
-    <cdk-accordion-item #item1></cdk-accordion-item>
-    <cdk-accordion-item #item2></cdk-accordion-item>
+    <cdk-accordion-item #item1 />
+    <cdk-accordion-item #item2 />
   `,
   imports: [CdkAccordionModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -243,8 +243,8 @@ class ItemGroupWithoutAccordion {}
 @Component({
   template: `
     <cdk-accordion>
-      <cdk-accordion-item #item1></cdk-accordion-item>
-      <cdk-accordion-item #item2></cdk-accordion-item>
+      <cdk-accordion-item #item1 />
+      <cdk-accordion-item #item2 />
     </cdk-accordion>
   `,
   imports: [CdkAccordionModule],

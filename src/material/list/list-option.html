@@ -4,8 +4,7 @@
   into a template since we use it in multiple places.
 -->
 <ng-template #icons>
-  <ng-content select="[matListItemAvatar],[matListItemIcon]">
-  </ng-content>
+  <ng-content select="[matListItemAvatar],[matListItemIcon]" />
 </ng-template>
 
 <ng-template #checkbox>
@@ -39,48 +38,48 @@
 @if (_hasCheckboxAt('before')) {
   <!-- Container for the checkbox at start. -->
   <span class="mdc-list-item__start mat-mdc-list-option-checkbox-before">
-    <ng-template [ngTemplateOutlet]="checkbox"></ng-template>
+    <ng-template [ngTemplateOutlet]="checkbox" />
   </span>
 } @else if (_hasRadioAt('before')) {
   <!-- Container for the radio at the start. -->
   <span class="mdc-list-item__start mat-mdc-list-option-radio-before">
-    <ng-template [ngTemplateOutlet]="radio"></ng-template>
+    <ng-template [ngTemplateOutlet]="radio" />
   </span>
 }
 <!-- Conditionally renders icons/avatars before the list item text. -->
 @if (_hasIconsOrAvatarsAt('before')) {
-  <ng-template [ngTemplateOutlet]="icons"></ng-template>
+  <ng-template [ngTemplateOutlet]="icons" />
 }
 
 <!-- Text -->
 <span class="mdc-list-item__content">
-  <ng-content select="[matListItemTitle]"></ng-content>
-  <ng-content select="[matListItemLine]"></ng-content>
+  <ng-content select="[matListItemTitle]" />
+  <ng-content select="[matListItemLine]" />
   <span #unscopedContent class="mat-mdc-list-item-unscoped-content"
         (cdkObserveContent)="_updateItemLines(true)">
-    <ng-content></ng-content>
+    <ng-content />
   </span>
 </span>
 
 @if (_hasCheckboxAt('after')) {
   <!-- Container for the checkbox at the end. -->
   <span class="mdc-list-item__end">
-    <ng-template [ngTemplateOutlet]="checkbox"></ng-template>
+    <ng-template [ngTemplateOutlet]="checkbox" />
   </span>
 } @else if (_hasRadioAt('after')) {
   <!-- Container for the radio at the end. -->
   <span class="mdc-list-item__end">
-    <ng-template [ngTemplateOutlet]="radio"></ng-template>
+    <ng-template [ngTemplateOutlet]="radio" />
   </span>
 }
 
 <!-- Conditionally renders icons/avatars after the list item text. -->
 @if (_hasIconsOrAvatarsAt('after')) {
-  <ng-template [ngTemplateOutlet]="icons"></ng-template>
+  <ng-template [ngTemplateOutlet]="icons" />
 }
 
 <!-- Divider -->
-<ng-content select="mat-divider"></ng-content>
+<ng-content select="mat-divider" />
 
 <!--
   Strong focus indicator element. MDC uses the `::before` pseudo element for the default

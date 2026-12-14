@@ -42,17 +42,15 @@ import {MatSelectAll} from './select-all';
     <ng-container matColumnDef>
       <th mat-header-cell *matHeaderCellDef class="mat-selection-column-header">
         @if (selection && selection.multiple) {
-          <mat-checkbox
-              matSelectAll
+          <mat-checkbox matSelectAll
               #allToggler="matSelectAll"
-              [indeterminate]="allToggler.indeterminate | async"></mat-checkbox>
+              [indeterminate]="allToggler.indeterminate | async" />
         }
       </th>
       <td mat-cell *matCellDef="let row; let i = $index" class="mat-selection-column-cell">
-        <mat-checkbox
-            matSelectionToggle
+        <mat-checkbox matSelectionToggle
             [matSelectionToggleValue]="row"
-            [matSelectionToggleIndex]="i"></mat-checkbox>
+            [matSelectionToggleIndex]="i" />
       </td>
     </ng-container>
   `,

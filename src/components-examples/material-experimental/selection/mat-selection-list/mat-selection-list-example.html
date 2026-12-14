@@ -17,10 +17,10 @@ Selected: {{selected1}}
 <h3><code>mat-checkbox</code></h3>
 Selected: {{selected2}}
 <ul matSelection [dataSource]="data" [matSelectionMultiple]="true" (matSelectionChange)="selected2 = getCurrentSelected($event)">
-  <mat-checkbox matSelectAll #toggle1="matSelectAll" [indeterminate]="toggle1.indeterminate | async"></mat-checkbox>
+  <mat-checkbox matSelectAll #toggle1="matSelectAll" [indeterminate]="toggle1.indeterminate | async" />
   @for (item of data; track item) {
   <li>
-    <mat-checkbox matSelectionToggle [matSelectionToggleValue]="item"></mat-checkbox>
+    <mat-checkbox matSelectionToggle [matSelectionToggleValue]="item" />
     {{item}}
   </li>
 }
@@ -31,7 +31,7 @@ Selected: {{selected3}}
 <ul matSelection [dataSource]="data" [matSelectionMultiple]="false" (matSelectionChange)="selected3 = getCurrentSelected($event)">
   @for (item of data; track item) {
     <li>
-      <mat-checkbox matSelectionToggle [matSelectionToggleValue]="item"></mat-checkbox>
+      <mat-checkbox matSelectionToggle [matSelectionToggleValue]="item" />
       {{item}}
     </li>
   }
@@ -40,10 +40,10 @@ Selected: {{selected3}}
 <h3><code>with trackBy</code></h3>
 Selected: {{selected4}}
 <ul matSelection [dataSource]="data" [matSelectionMultiple]="true" [trackBy]="trackByFn" (matSelectionChange)="selected4 = getCurrentSelected($event)">
-  <mat-checkbox matSelectAll #toggle2="matSelectAll" [indeterminate]="toggle2.indeterminate | async"></mat-checkbox>
+  <mat-checkbox matSelectAll #toggle2="matSelectAll" [indeterminate]="toggle2.indeterminate | async" />
   @for (item of data; track trackByFn(i, item); let i = $index) {
     <li>
-      <mat-checkbox matSelectionToggle [matSelectionToggleValue]="item" [matSelectionToggleIndex]="i"></mat-checkbox>
+      <mat-checkbox matSelectionToggle [matSelectionToggleValue]="item" [matSelectionToggleIndex]="i" />
       {{item}}
     </li>
   }

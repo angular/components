@@ -4,7 +4,7 @@
 
 @if (_hasLeadingActionIcon()) {
   <span class="mdc-evolution-chip__cell mdc-evolution-chip__cell--leading" role="gridcell">
-    <ng-content select="[matChipEdit]"></ng-content>
+    <ng-content select="[matChipEdit]" />
   </span>
 }
 <span class="mdc-evolution-chip__cell mdc-evolution-chip__cell--primary" role="gridcell"
@@ -14,19 +14,19 @@
     [attr.aria-label]="ariaLabel">
   @if (_hasLeadingGraphic()) {
     <span class="mdc-evolution-chip__graphic mat-mdc-chip-graphic">
-      <ng-content select="mat-chip-avatar, [matChipAvatar], mat-chip-leading-icon, [matChipLeadingIcon]"></ng-content>
+      <ng-content select="mat-chip-avatar, [matChipAvatar], mat-chip-leading-icon, [matChipLeadingIcon]" />
     </span>
   }
 
   <span class="mdc-evolution-chip__text-label mat-mdc-chip-action-label">
     @if (_isEditing) {
       @if (contentEditInput) {
-        <ng-content select="[matChipEditInput]"></ng-content>
+        <ng-content select="[matChipEditInput]" />
       } @else {
         <span matChipEditInput></span>
       }
     } @else {
-      <ng-content></ng-content>
+      <ng-content />
     }
 
     <span class="mat-mdc-chip-primary-focus-indicator mat-focus-indicator" aria-hidden="true"></span>
@@ -38,6 +38,6 @@
   <span
     class="mdc-evolution-chip__cell mdc-evolution-chip__cell--trailing"
     role="gridcell">
-    <ng-content select="mat-chip-trailing-icon,[matChipRemove],[matChipTrailingIcon]"></ng-content>
+    <ng-content select="mat-chip-trailing-icon,[matChipRemove],[matChipTrailingIcon]" />
   </span>
 }

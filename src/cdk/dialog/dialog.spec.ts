@@ -1485,7 +1485,7 @@ class ComponentWithOnPushViewContainer {
 
 @Component({
   selector: 'arbitrary-component',
-  template: `<dir-with-view-container></dir-with-view-container>`,
+  template: `<dir-with-view-container />`,
   imports: [DirectiveWithViewContainer],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1595,7 +1595,7 @@ class TemplateInjectorInnerDirective {
 }
 
 @Component({
-  template: `<ng-template><template-injector-inner></template-injector-inner></ng-template>`,
+  template: `<ng-template><template-injector-inner /></ng-template>`,
   providers: [
     {
       provide: TEMPLATE_INJECTOR_TEST_TOKEN,

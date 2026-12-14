@@ -422,7 +422,7 @@ export class MatTabLink
 @Component({
   selector: 'mat-tab-nav-panel',
   exportAs: 'matTabNavPanel',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   host: {
     '[attr.aria-labelledby]': '_activeTabId',
     '[attr.id]': 'id',

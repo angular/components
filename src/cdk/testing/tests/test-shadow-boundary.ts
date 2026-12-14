@@ -20,7 +20,7 @@ export class TestSubShadowBoundary {}
   selector: 'test-shadow-boundary',
   template: `
     <div class="in-the-shadows">Shadow 1</div>
-    <test-sub-shadow-boundary></test-sub-shadow-boundary>
+    <test-sub-shadow-boundary />
   `,
   // tslint:disable-next-line:validate-decorators
   encapsulation: ViewEncapsulation.ShadowDom,

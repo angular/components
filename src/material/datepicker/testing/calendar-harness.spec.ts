@@ -313,21 +313,19 @@ describe('MatCalendarHarness', () => {
 
 @Component({
   template: `
-    <mat-calendar
-      id="single"
+    <mat-calendar id="single"
       [startAt]="startAt"
       [minDate]="minDate"
       [selected]="singleValue"
-      (selectedChange)="singleValue = $event"></mat-calendar>
+      (selectedChange)="singleValue = $event" />
 
-    <mat-calendar
-      id="range"
+    <mat-calendar id="range"
       [startAt]="startAt"
       [minDate]="minDate"
       [selected]="rangeValue"
       [comparisonStart]="comparisonStart"
       [comparisonEnd]="comparisonEnd"
-      (selectedChange)="rangeChanged($event)"></mat-calendar>
+      (selectedChange)="rangeChanged($event)" />
   `,
   imports: [MatDatepickerModule],
   changeDetection: ChangeDetectionStrategy.Eager,

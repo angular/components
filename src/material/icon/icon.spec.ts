@@ -1494,7 +1494,7 @@ class IconWithLigature {
 }
 
 @Component({
-  template: `<mat-icon [fontIcon]="iconName"></mat-icon>`,
+  template: `<mat-icon [fontIcon]="iconName" />`,
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1513,7 +1513,7 @@ class IconWithColor {
 }
 
 @Component({
-  template: `<mat-icon [fontSet]="fontSet" [fontIcon]="fontIcon"></mat-icon>`,
+  template: `<mat-icon [fontSet]="fontSet" [fontIcon]="fontIcon" />`,
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1523,7 +1523,7 @@ class IconWithCustomFontCss {
 }
 
 @Component({
-  template: `<mat-icon [svgIcon]="iconName"></mat-icon>`,
+  template: `<mat-icon [svgIcon]="iconName" />`,
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1549,7 +1549,7 @@ class IconWithBindingAndNgIf {
 }
 
 @Component({
-  template: `<mat-icon [inline]="inline"></mat-icon>`,
+  template: `<mat-icon [inline]="inline" />`,
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1576,7 +1576,7 @@ class IconWithLigatureAndSvgBinding {
 }
 
 @Component({
-  template: `<mat-icon></mat-icon>`,
+  template: `<mat-icon />`,
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

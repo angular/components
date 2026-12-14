@@ -1275,7 +1275,7 @@ class ButtonToggleGroupWithIndirectDescendantToggles {
 
 /** Simple test component with an aria-label set. */
 @Component({
-  template: `<mat-button-toggle aria-label="Super effective"></mat-button-toggle>`,
+  template: `<mat-button-toggle aria-label="Super effective" />`,
   imports: [MatButtonToggleModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1283,7 +1283,7 @@ class ButtonToggleWithAriaLabel {}
 
 /** Simple test component with an aria-label set. */
 @Component({
-  template: `<mat-button-toggle aria-labelledby="some-id"></mat-button-toggle>`,
+  template: `<mat-button-toggle aria-labelledby="some-id" />`,
   imports: [MatButtonToggleModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1309,14 +1309,14 @@ class RepeatedButtonTogglesWithPreselectedValue {
 }
 
 @Component({
-  template: `<mat-button-toggle tabindex="3"></mat-button-toggle>`,
+  template: `<mat-button-toggle tabindex="3" />`,
   imports: [MatButtonToggleModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class ButtonToggleWithTabindex {}
 
 @Component({
-  template: `<mat-button-toggle name="custom-name"></mat-button-toggle>`,
+  template: `<mat-button-toggle name="custom-name" />`,
   imports: [MatButtonToggleModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1339,7 +1339,7 @@ class ButtonToggleWithStaticChecked {
 
 @Component({
   template: `
-    <mat-button-toggle aria-label="Toggle me" aria-labelledby="something"></mat-button-toggle>
+    <mat-button-toggle aria-label="Toggle me" aria-labelledby="something" />
   `,
   imports: [MatButtonToggleModule],
   changeDetection: ChangeDetectionStrategy.Eager,

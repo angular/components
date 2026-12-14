@@ -1603,7 +1603,7 @@ class MenuItemOutsideMenu {}
 
 @Component({
   template: `
-    <ng-container *ngTemplateOutlet="menuTemplate"></ng-container>
+    <ng-container *ngTemplateOutlet="menuTemplate" />
 
     <ng-template #menuTemplate>
       <button

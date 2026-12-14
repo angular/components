@@ -332,14 +332,14 @@ describe('MatProgressBar', () => {
 });
 
 @Component({
-  template: '<mat-progress-bar></mat-progress-bar>',
+  template: '<mat-progress-bar />',
   imports: [MatProgressBar],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class BasicProgressBar {}
 
 @Component({
-  template: '<mat-progress-bar mode="buffer"></mat-progress-bar>',
+  template: '<mat-progress-bar mode="buffer" />',
   imports: [MatProgressBar],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

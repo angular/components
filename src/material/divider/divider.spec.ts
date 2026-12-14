@@ -58,7 +58,7 @@ describe('MatDivider', () => {
 });
 
 @Component({
-  template: `<mat-divider [vertical]="vertical" [inset]="inset"></mat-divider>`,
+  template: `<mat-divider [vertical]="vertical" [inset]="inset" />`,
   imports: [MatDividerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

@@ -35,8 +35,8 @@ describe('MatLegacyButtonHarness', () => {
 
 @Component({
   template: `
-    <mat-divider></mat-divider>
-    <mat-divider inset vertical></mat-divider>
+    <mat-divider />
+    <mat-divider inset vertical />
   `,
   imports: [MatDividerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
