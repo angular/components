@@ -621,7 +621,7 @@ class TabBarWithInactiveTabsOnInit {
       <a mat-tab-link>{{link}}</a>
     }
   </nav>
-  <mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>,
+  <mat-tab-nav-panel #tabPanel />,
   `,
   imports: [MatTabsModule],
   changeDetection: ChangeDetectionStrategy.Eager,

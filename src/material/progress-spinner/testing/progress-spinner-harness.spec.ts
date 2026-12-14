@@ -40,9 +40,9 @@ describe('MatProgressSpinnerHarness', () => {
 
 @Component({
   template: `
-    <mat-progress-spinner mode="determinate" [value]="value()"></mat-progress-spinner>
-    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
-    <mat-spinner></mat-spinner>
+    <mat-progress-spinner mode="determinate" [value]="value()" />
+    <mat-progress-spinner mode="indeterminate" />
+    <mat-spinner />
   `,
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,

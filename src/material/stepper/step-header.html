@@ -5,9 +5,8 @@
 <div class="mat-step-icon-state-{{state}} mat-step-icon" [class.mat-step-icon-selected]="selected">
   <div class="mat-step-icon-content">
     @if (iconOverrides && iconOverrides[state]) {
-      <ng-container
-        [ngTemplateOutlet]="iconOverrides[state]"
-        [ngTemplateOutletContext]="{index, active, optional}"></ng-container>
+      <ng-container [ngTemplateOutlet]="iconOverrides[state]"
+        [ngTemplateOutletContext]="{index, active, optional}" />
     } @else {
       @switch (state) {
         @case ('number') {
@@ -34,7 +33,7 @@
   @if (_templateLabel(); as templateLabel) {
     <!-- If there is a label template, use it. -->
     <div class="mat-step-text-label">
-      <ng-container [ngTemplateOutlet]="templateLabel.template"></ng-container>
+      <ng-container [ngTemplateOutlet]="templateLabel.template" />
     </div>
   } @else if (_stringLabel()) {
     <!-- If there is no label template, fall back to the text label. -->

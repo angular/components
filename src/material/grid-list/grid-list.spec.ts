@@ -535,28 +535,28 @@ function getComputedLeft(element: DebugElement): number {
 }
 
 @Component({
-  template: '<mat-grid-list></mat-grid-list>',
+  template: '<mat-grid-list />',
   imports: [MatGridListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class GridListWithoutCols {}
 
 @Component({
-  template: '<mat-grid-list cols="4" rowHeight="4:3:2"></mat-grid-list>',
+  template: '<mat-grid-list cols="4" rowHeight="4:3:2" />',
   imports: [MatGridListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class GridListWithInvalidRowHeightRatio {}
 
 @Component({
-  template: '<mat-grid-list cols="4"><mat-grid-tile colspan="5"></mat-grid-tile></mat-grid-list>',
+  template: '<mat-grid-list cols="4"><mat-grid-tile colspan="5" /></mat-grid-list>',
   imports: [MatGridListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class GridListWithTooWideColspan {}
 
 @Component({
-  template: '<mat-grid-list [cols]="cols"></mat-grid-list>',
+  template: '<mat-grid-list [cols]="cols" />',
   imports: [MatGridListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -569,7 +569,7 @@ class GridListWithDynamicCols {
   template: `
     <div style="width:200px">
       <mat-grid-list cols="1">
-        <mat-grid-tile></mat-grid-tile>
+        <mat-grid-tile />
       </mat-grid-list>
     </div>`,
   imports: [MatGridListModule],
@@ -581,7 +581,7 @@ class GridListWithUnspecifiedRowHeight {}
   template: `
     <div style="width:400px">
       <mat-grid-list cols="1" [rowHeight]="rowHeight">
-        <mat-grid-tile></mat-grid-tile>
+        <mat-grid-tile />
       </mat-grid-list>
     </div>`,
   imports: [MatGridListModule],
@@ -594,8 +594,8 @@ class GirdListWithRowHeightRatio {
 @Component({
   template: `
     <mat-grid-list cols="1" rowHeight="fit" [style.height]="totalHeight">
-      <mat-grid-tile></mat-grid-tile>
-      <mat-grid-tile></mat-grid-tile>
+      <mat-grid-tile />
+      <mat-grid-tile />
     </mat-grid-list>`,
   imports: [MatGridListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -607,7 +607,7 @@ class GridListWithFitRowHeightMode {
 @Component({
   template: `
     <mat-grid-list cols="4" [rowHeight]="rowHeight">
-      <mat-grid-tile></mat-grid-tile>
+      <mat-grid-tile />
     </mat-grid-list>`,
   imports: [MatGridListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -619,7 +619,7 @@ class GridListWithFixedRowHeightMode {
 @Component({
   template: `
     <mat-grid-list cols="4" rowHeight="100">
-      <mat-grid-tile></mat-grid-tile>
+      <mat-grid-tile />
     </mat-grid-list>`,
   imports: [MatGridListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -632,9 +632,9 @@ class GridListWithUnitlessFixedRowHeight {
   template: `
     <div style="width:200px">
       <mat-grid-list cols="2" rowHeight="100px">
-        <mat-grid-tile></mat-grid-tile>
-        <mat-grid-tile></mat-grid-tile>
-        <mat-grid-tile></mat-grid-tile>
+        <mat-grid-tile />
+        <mat-grid-tile />
+        <mat-grid-tile />
       </mat-grid-list>
     </div>`,
   imports: [MatGridListModule],
@@ -646,9 +646,9 @@ class GridListWithUnspecifiedGutterSize {}
   template: `
     <div style="width:200px">
       <mat-grid-list cols="2" gutterSize="2px" rowHeight="100px">
-        <mat-grid-tile></mat-grid-tile>
-        <mat-grid-tile></mat-grid-tile>
-        <mat-grid-tile></mat-grid-tile>
+        <mat-grid-tile />
+        <mat-grid-tile />
+        <mat-grid-tile />
       </mat-grid-list>
     </div>`,
   imports: [MatGridListModule],
@@ -660,9 +660,9 @@ class GridListWithGutterSize {}
   template: `
     <div style="width:200px">
       <mat-grid-list cols="2" gutterSize="2" rowHeight="100px">
-        <mat-grid-tile></mat-grid-tile>
-        <mat-grid-tile></mat-grid-tile>
-        <mat-grid-tile></mat-grid-tile>
+        <mat-grid-tile />
+        <mat-grid-tile />
+        <mat-grid-tile />
       </mat-grid-list>
     </div>`,
   imports: [MatGridListModule],
@@ -674,8 +674,8 @@ class GridListWithUnitlessGutterSize {}
   template: `
     <div style="width:400px">
       <mat-grid-list cols="1" rowHeight="4:1">
-        <mat-grid-tile></mat-grid-tile>
-        <mat-grid-tile></mat-grid-tile>
+        <mat-grid-tile />
+        <mat-grid-tile />
       </mat-grid-list>
     </div>`,
   imports: [MatGridListModule],
@@ -686,8 +686,8 @@ class GridListWithRatioHeightAndMulipleRows {}
 @Component({
   template: `
     <mat-grid-list cols="1" rowHeight="100px">
-      <mat-grid-tile></mat-grid-tile>
-      <mat-grid-tile></mat-grid-tile>
+      <mat-grid-tile />
+      <mat-grid-tile />
     </mat-grid-list>`,
   imports: [MatGridListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -698,7 +698,7 @@ class GridListWithFixRowHeightAndMultipleRows {}
   template: `
     <div style="width:400px">
       <mat-grid-list cols="4">
-        <mat-grid-tile [colspan]="colspan"></mat-grid-tile>
+        <mat-grid-tile [colspan]="colspan" />
       </mat-grid-list>
     </div>`,
   imports: [MatGridListModule],
@@ -711,7 +711,7 @@ class GridListWithColspanBinding {
 @Component({
   template: `
     <mat-grid-list cols="1" rowHeight="100px">
-      <mat-grid-tile [rowspan]="rowspan"></mat-grid-tile>
+      <mat-grid-tile [rowspan]="rowspan" />
     </mat-grid-list>`,
   imports: [MatGridListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -743,11 +743,11 @@ class GridListWithComplexLayout {
   template: `
   <div style="width:100px">
     <mat-grid-list [cols]="10" gutterSize="0px" rowHeight="10px">
-      <mat-grid-tile [colspan]="4" [rowspan]="4"></mat-grid-tile>
-      <mat-grid-tile [colspan]="2" [rowspan]="2"></mat-grid-tile>
-      <mat-grid-tile [colspan]="4" [rowspan]="4"></mat-grid-tile>
-      <mat-grid-tile [colspan]="4" [rowspan]="4"></mat-grid-tile>
-      <mat-grid-tile [colspan]="4" [rowspan]="4"></mat-grid-tile>
+      <mat-grid-tile [colspan]="4" [rowspan]="4" />
+      <mat-grid-tile [colspan]="2" [rowspan]="2" />
+      <mat-grid-tile [colspan]="4" [rowspan]="4" />
+      <mat-grid-tile [colspan]="4" [rowspan]="4" />
+      <mat-grid-tile [colspan]="4" [rowspan]="4" />
     </mat-grid-list>
   </div>`,
   imports: [MatGridListModule],
@@ -759,10 +759,10 @@ class GridListWithLayout {}
   template: `
   <div style="width:100px">
     <mat-grid-list [cols]="10" gutterSize="0px" rowHeight="10px">
-      <mat-grid-tile [colspan]="4" [rowspan]="4"></mat-grid-tile>
-      <mat-grid-tile [colspan]="2" [rowspan]="4"></mat-grid-tile>
-      <mat-grid-tile [colspan]="4" [rowspan]="4"></mat-grid-tile>
-      <mat-grid-tile [colspan]="1" [rowspan]="2"></mat-grid-tile>
+      <mat-grid-tile [colspan]="4" [rowspan]="4" />
+      <mat-grid-tile [colspan]="2" [rowspan]="4" />
+      <mat-grid-tile [colspan]="4" [rowspan]="4" />
+      <mat-grid-tile [colspan]="1" [rowspan]="2" />
     </mat-grid-list>
   </div>`,
   imports: [MatGridListModule],
@@ -854,7 +854,7 @@ class GridListWithRtl {}
     <div style="width:200px">
       <mat-grid-list cols="1">
         @if (true) {
-          <mat-grid-tile></mat-grid-tile>
+          <mat-grid-tile />
         }
       </mat-grid-list>
     </div>
@@ -868,12 +868,12 @@ class GridListWithIndirectTileDescendants {}
   template: `
     <div style="width:200px">
       <mat-grid-list cols="2" rowHeight="100px">
-        <mat-grid-tile></mat-grid-tile>
+        <mat-grid-tile />
         <mat-grid-tile>
           <mat-grid-list cols="1" rowHeight="100px">
-            <mat-grid-tile></mat-grid-tile>
-            <mat-grid-tile></mat-grid-tile>
-            <mat-grid-tile></mat-grid-tile>
+            <mat-grid-tile />
+            <mat-grid-tile />
+            <mat-grid-tile />
           </mat-grid-list>
         </mat-grid-tile>
       </mat-grid-list>

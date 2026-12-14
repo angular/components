@@ -7,7 +7,7 @@ import {TestMainComponent} from '@angular/cdk/testing/tests';
     <button id="reset-state" (click)="reset()">Reset state</button>
 
     @if (isShown()) {
-      <test-main></test-main>
+      <test-main />
     }
   `,
   imports: [TestMainComponent],

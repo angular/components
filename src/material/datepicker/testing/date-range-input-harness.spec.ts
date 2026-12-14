@@ -266,7 +266,7 @@ describe('matDateRangeInputHarness', () => {
         [required]="subInputsRequired"
         placeholder="End date">
     </mat-date-range-input>
-    <mat-date-range-picker #picker [touchUi]="touchUi"></mat-date-range-picker>
+    <mat-date-range-picker #picker [touchUi]="touchUi" />
 
     <mat-date-range-input no-range-picker>
       <input matStartDate>

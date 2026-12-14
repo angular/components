@@ -643,7 +643,7 @@ class ListWithDisabledItems {
 }
 
 @Component({
-  template: `<mat-list-item></mat-list-item>`,
+  template: `<mat-list-item />`,
   imports: [MatListModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

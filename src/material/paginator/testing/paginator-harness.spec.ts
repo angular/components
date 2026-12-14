@@ -123,14 +123,12 @@ describe('MatPaginatorHarness', () => {
 
 @Component({
   template: `
-    <mat-paginator
-      (page)="handlePageEvent($event)"
+    <mat-paginator (page)="handlePageEvent($event)"
       [length]="length"
       [pageSize]="pageSize"
       [showFirstLastButtons]="showFirstLastButtons()"
       [pageSizeOptions]="pageSizeOptions()"
-      [pageIndex]="pageIndex()">
-    </mat-paginator>
+      [pageIndex]="pageIndex()" />
   `,
   imports: [MatPaginatorModule],
   changeDetection: ChangeDetectionStrategy.Eager,

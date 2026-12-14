@@ -24,7 +24,7 @@
     </button>
     {{node.name}}
     <div [class.example-tree-invisible]="!tree.isExpanded(node)">
-      <ng-container cdkTreeNodeOutlet></ng-container>
+      <ng-container cdkTreeNodeOutlet />
     </div>
   </cdk-nested-tree-node>
 </cdk-tree>

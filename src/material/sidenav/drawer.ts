@@ -81,7 +81,7 @@ export const MAT_DRAWER_CONTAINER = new InjectionToken<MatDrawerContainer>('MAT_
 
 @Component({
   selector: 'mat-drawer-content',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   host: {
     'class': 'mat-drawer-content',
     '[style.margin-left.px]': '_container._contentMargins.left',

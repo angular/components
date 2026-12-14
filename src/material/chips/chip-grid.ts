@@ -58,7 +58,7 @@ export class MatChipGridChange {
   selector: 'mat-chip-grid',
   template: `
     <div class="mdc-evolution-chip-set__chips" role="presentation">
-      <ng-content></ng-content>
+      <ng-content />
     </div>
   `,
   styleUrl: 'chip-set.css',

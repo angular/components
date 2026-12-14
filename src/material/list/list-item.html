@@ -1,17 +1,17 @@
-<ng-content select="[matListItemAvatar],[matListItemIcon]"></ng-content>
+<ng-content select="[matListItemAvatar],[matListItemIcon]" />
 
 <span class="mdc-list-item__content">
-  <ng-content select="[matListItemTitle]"></ng-content>
-  <ng-content select="[matListItemLine]"></ng-content>
+  <ng-content select="[matListItemTitle]" />
+  <ng-content select="[matListItemLine]" />
   <span #unscopedContent class="mat-mdc-list-item-unscoped-content"
         (cdkObserveContent)="_updateItemLines(true)">
-    <ng-content></ng-content>
+    <ng-content />
   </span>
 </span>
 
-<ng-content select="[matListItemMeta]"></ng-content>
+<ng-content select="[matListItemMeta]" />
 
-<ng-content select="mat-divider"></ng-content>
+<ng-content select="mat-divider" />
 
 <!--
   Strong focus indicator element. MDC uses the `::before` pseudo element for the default

@@ -1,6 +1,6 @@
 Selected: {{selected}}
 <table class="example-table" cdk-table [dataSource]="dataSource" cdkSelection [cdkSelectionMultiple]="true" (cdkSelectionChange)="selectionChanged($event)">
-    <cdk-selection-column cdkSelectionColumnName="select"></cdk-selection-column>
+    <cdk-selection-column cdkSelectionColumnName="select" />
     <!-- Position Column -->
     <ng-container cdkColumnDef="position">
       <th cdk-header-cell *cdkHeaderCellDef> No. </th>

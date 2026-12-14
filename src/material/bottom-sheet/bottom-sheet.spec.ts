@@ -1085,7 +1085,7 @@ class DirectiveWithViewContainer {
 }
 
 @Component({
-  template: `<dir-with-view-container></dir-with-view-container>`,
+  template: `<dir-with-view-container />`,
   imports: [DirectiveWithViewContainer],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1190,8 +1190,7 @@ class ModuleBoundBottomSheetService {
 }
 
 @Component({
-  template:
-    '<module-bound-bottom-sheet-child-component></module-bound-bottom-sheet-child-component>',
+  template: '<module-bound-bottom-sheet-child-component />',
   imports: [forwardRef(() => ModuleBoundBottomSheetChildComponent)],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

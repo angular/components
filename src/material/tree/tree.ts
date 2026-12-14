@@ -16,7 +16,7 @@ import {MatTreeNodeOutlet} from './outlet';
 @Component({
   selector: 'mat-tree',
   exportAs: 'matTree',
-  template: `<ng-container matTreeNodeOutlet></ng-container>`,
+  template: `<ng-container matTreeNodeOutlet />`,
   host: {
     'class': 'mat-tree',
   },

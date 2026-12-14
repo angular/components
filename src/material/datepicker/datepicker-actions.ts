@@ -54,7 +54,7 @@ export class MatDatepickerCancel {
   template: `
     <ng-template>
       <div class="mat-datepicker-actions">
-        <ng-content></ng-content>
+        <ng-content />
       </div>
     </ng-template>
   `,

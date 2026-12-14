@@ -1479,7 +1479,7 @@ class SimpleCdkTreeAppWithIndirectNodes extends SimpleCdkTreeApp {}
     <cdk-tree [dataSource]="dataSource" [treeControl]="treeControl">
       <cdk-nested-tree-node *cdkTreeNodeDef="let node" class="customNodeClass">
                      {{node.pizzaTopping}} - {{node.pizzaCheese}} + {{node.pizzaBase}}
-         <ng-template cdkTreeNodeOutlet></ng-template>
+         <ng-template cdkTreeNodeOutlet />
       </cdk-nested-tree-node>
     </cdk-tree>
   `,
@@ -1504,7 +1504,7 @@ class NestedCdkTreeApp {
           class="customNodeClass"
           [isDisabled]="node.isDisabled">
                      {{node.pizzaTopping}} - {{node.pizzaCheese}} + {{node.pizzaBase}}
-         <ng-template cdkTreeNodeOutlet></ng-template>
+         <ng-template cdkTreeNodeOutlet />
       </cdk-nested-tree-node>
     </cdk-tree>
   `,
@@ -1538,11 +1538,11 @@ class StaticNestedCdkTreeApp {
     <cdk-tree [dataSource]="dataSource" [treeControl]="treeControl">
       <cdk-nested-tree-node *cdkTreeNodeDef="let node" class="customNodeClass">
                      {{node.pizzaTopping}} - {{node.pizzaCheese}} + {{node.pizzaBase}}
-         <ng-template cdkTreeNodeOutlet></ng-template>
+         <ng-template cdkTreeNodeOutlet />
       </cdk-nested-tree-node>
        <cdk-nested-tree-node *cdkTreeNodeDef="let node; when: isSecondNode" class="customNodeClass">
                      >> {{node.pizzaTopping}} - {{node.pizzaCheese}} + {{node.pizzaBase}}
-         <ng-template cdkTreeNodeOutlet></ng-template>
+         <ng-template cdkTreeNodeOutlet />
       </cdk-nested-tree-node>
     </cdk-tree>
   `,
@@ -1594,7 +1594,7 @@ class CdkTreeAppWithToggle {
                             [cdkTreeNodeToggleRecursive]="toggleRecursively">
                      {{node.pizzaTopping}} - {{node.pizzaCheese}} + {{node.pizzaBase}}
         @if (treeControl.isExpanded(node)) {
-          <ng-template cdkTreeNodeOutlet></ng-template>
+          <ng-template cdkTreeNodeOutlet />
         }
       </cdk-nested-tree-node>
     </cdk-tree>
@@ -1706,7 +1706,7 @@ class ObservableDataSourceCdkTreeApp {
     <cdk-tree [dataSource]="dataArray" [treeControl]="treeControl">
       <cdk-nested-tree-node *cdkTreeNodeDef="let node">
                      [{{node.pizzaTopping}}] - [{{node.pizzaCheese}}] + [{{node.pizzaBase}}]
-         <ng-template cdkTreeNodeOutlet></ng-template>
+         <ng-template cdkTreeNodeOutlet />
       </cdk-nested-tree-node>
     </cdk-tree>
   `,
@@ -1732,7 +1732,7 @@ class ArrayDataSourceNestedCdkTreeApp {
     <cdk-tree [dataSource]="dataObservable" [treeControl]="treeControl">
       <cdk-nested-tree-node *cdkTreeNodeDef="let node">
                      [{{node.pizzaTopping}}] - [{{node.pizzaCheese}}] + [{{node.pizzaBase}}]
-         <ng-template cdkTreeNodeOutlet></ng-template>
+         <ng-template cdkTreeNodeOutlet />
       </cdk-nested-tree-node>
     </cdk-tree>
   `,
@@ -1759,7 +1759,7 @@ class ObservableDataSourceNestedCdkTreeApp {
       <cdk-nested-tree-node *cdkTreeNodeDef="let node; let level = level">
           <span class="tree-test-level">{{level}}</span>
            [{{node.pizzaTopping}}] - [{{node.pizzaCheese}}] + [{{node.pizzaBase}}]
-         <ng-template cdkTreeNodeOutlet></ng-template>
+         <ng-template cdkTreeNodeOutlet />
       </cdk-nested-tree-node>
     </cdk-tree>
   `,
@@ -1819,7 +1819,7 @@ class CdkTreeAppWithTrackBy {
     <cdk-tree [dataSource]="dataArray" [treeControl]="treeControl" [trackBy]="trackByFn">
       <cdk-nested-tree-node *cdkTreeNodeDef="let node">
            [{{node.pizzaTopping}}] - [{{node.pizzaCheese}}] + [{{node.pizzaBase}}]
-         <ng-template cdkTreeNodeOutlet></ng-template>
+         <ng-template cdkTreeNodeOutlet />
       </cdk-nested-tree-node>
     </cdk-tree>
   `,

@@ -2276,11 +2276,11 @@ class BooleanDataSource extends DataSource<boolean> {
       </ng-container>
 
       <cdk-header-row class="customHeaderRowClass"
-                      *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
+                      *cdkHeaderRowDef="columnsToRender" />
       <cdk-row class="customRowClass"
-               *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
+               *cdkRowDef="let row; columns: columnsToRender" />
       <cdk-footer-row class="customFooterRowClass"
-                      *cdkFooterRowDef="columnsToRender"></cdk-footer-row>
+                      *cdkFooterRowDef="columnsToRender" />
 
       <div *cdkNoDataRow>No data</div>
     </cdk-table>
@@ -2314,8 +2314,8 @@ class SimpleCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.c}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsToRender" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2332,12 +2332,12 @@ class CdkTableWithDifferentDataInputsApp {
   template: `
     <cdk-table [dataSource]="dataSource">
       <ng-container cdkColumnDef="column_a">
-        <cdk-header-cell *cdkHeaderCellDef></cdk-header-cell>
+        <cdk-header-cell *cdkHeaderCellDef />
         <cdk-cell *cdkCellDef="let data"> {{data}} </cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="['column_a']"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: ['column_a']"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="['column_a']" />
+      <cdk-row *cdkRowDef="let row; columns: ['column_a']" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2352,12 +2352,12 @@ class BooleanRowCdkTableApp {
     <cdk-table [dataSource]="dataSource"
                (contentChanged)="contentChangedCount = contentChangedCount + 1">
       <ng-container cdkColumnDef="column_a">
-        <cdk-header-cell *cdkHeaderCellDef></cdk-header-cell>
+        <cdk-header-cell *cdkHeaderCellDef />
         <cdk-cell *cdkCellDef="let data"> {{data}} </cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="['column_a']"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: ['column_a']"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="['column_a']" />
+      <cdk-row *cdkRowDef="let row; columns: ['column_a']" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2441,10 +2441,10 @@ class MultipleHeaderFooterRowsCdkTableApp {}
         <cdk-cell *cdkCellDef="let renderIndex = renderIndex"> {{renderIndex}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsForIsIndex1Row; when: isIndex1"></cdk-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsForHasC3Row; when: hasC3"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsForIsIndex1Row; when: isIndex1" />
+      <cdk-row *cdkRowDef="let row; columns: columnsForHasC3Row; when: hasC3" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2482,9 +2482,9 @@ class WhenRowCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.a}} </cdk-cell>
       </ng-container>
 
-      <cdk-row *cdkRowDef="let row; columns: ['column_a']" class="default-row"></cdk-row>
+      <cdk-row *cdkRowDef="let row; columns: ['column_a']" class="default-row" />
       <cdk-row *cdkRowDef="let row; columns: ['column_a']; when: isAlternateRow"
-               class="alternate-row"></cdk-row>
+               class="alternate-row" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2543,10 +2543,10 @@ class WhenRowChangeDetectionCdkTableApp {
         <cdk-cell *cdkCellDef="let renderIndex = renderIndex"> {{renderIndex}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsForIsIndex1Row; when: isIndex1"></cdk-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsForHasC3Row; when: hasC3"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsForIsIndex1Row; when: isIndex1" />
+      <cdk-row *cdkRowDef="let row; columns: columnsForHasC3Row; when: hasC3" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2582,9 +2582,9 @@ class CoercedMultiTemplateDataRows extends WhenRowCdkTableApp {}
         <cdk-cell *cdkCellDef> c3_special_row </cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: ['index1Column']; when: isIndex1"></cdk-row>
-      <cdk-row *cdkRowDef="let row; columns: ['c3Column']; when: hasC3"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: ['index1Column']; when: isIndex1" />
+      <cdk-row *cdkRowDef="let row; columns: ['c3Column']; when: hasC3" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2627,10 +2627,10 @@ class WhenRowWithoutDefaultCdkTableApp {
         <cdk-cell *cdkCellDef> c3_special_row </cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
-      <cdk-row *cdkRowDef="let row; columns: ['index1Column']"></cdk-row>
-      <cdk-row *cdkRowDef="let row; columns: ['c3Column']; when: hasC3"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: ['index1Column']" />
+      <cdk-row *cdkRowDef="let row; columns: ['c3Column']; when: hasC3" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2652,8 +2652,8 @@ class WhenRowMultipleDefaultsCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.a}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsToRender" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2679,8 +2679,8 @@ class DynamicDataSourceCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.b}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsToRender" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2742,21 +2742,15 @@ class StickyPositioningListenerTest implements StickyPositioningListener {
         </ng-container>
       }
 
-      <cdk-header-row *cdkHeaderRowDef="columns; sticky: isStuck(stickyHeaders, 'header-1')">
-      </cdk-header-row>
-      <cdk-header-row *cdkHeaderRowDef="columns; sticky: isStuck(stickyHeaders, 'header-2')">
-      </cdk-header-row>
-      <cdk-header-row *cdkHeaderRowDef="columns; sticky: isStuck(stickyHeaders, 'header-3')">
-      </cdk-header-row>
+      <cdk-header-row *cdkHeaderRowDef="columns; sticky: isStuck(stickyHeaders, 'header-1')" />
+      <cdk-header-row *cdkHeaderRowDef="columns; sticky: isStuck(stickyHeaders, 'header-2')" />
+      <cdk-header-row *cdkHeaderRowDef="columns; sticky: isStuck(stickyHeaders, 'header-3')" />
 
-      <cdk-row *cdkRowDef="let row; columns: columns"></cdk-row>
+      <cdk-row *cdkRowDef="let row; columns: columns" />
 
-      <cdk-footer-row *cdkFooterRowDef="columns; sticky: isStuck(stickyFooters, 'footer-1')">
-      </cdk-footer-row>
-      <cdk-footer-row *cdkFooterRowDef="columns; sticky: isStuck(stickyFooters, 'footer-2')">
-      </cdk-footer-row>
-      <cdk-footer-row *cdkFooterRowDef="columns; sticky: isStuck(stickyFooters, 'footer-3')">
-      </cdk-footer-row>
+      <cdk-footer-row *cdkFooterRowDef="columns; sticky: isStuck(stickyFooters, 'footer-1')" />
+      <cdk-footer-row *cdkFooterRowDef="columns; sticky: isStuck(stickyFooters, 'footer-2')" />
+      <cdk-footer-row *cdkFooterRowDef="columns; sticky: isStuck(stickyFooters, 'footer-3')" />
     </cdk-table>
   `,
   styles: `
@@ -2856,8 +2850,8 @@ class StickyNativeLayoutCdkTableApp extends StickyPositioningListenerTest {
         </ng-container>
       }
 
-      <cdk-header-row *cdkHeaderRowDef="dynamicColumns"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: dynamicColumns;"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="dynamicColumns" />
+      <cdk-row *cdkRowDef="let row; columns: dynamicColumns;" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2878,8 +2872,8 @@ class DynamicColumnDefinitionsCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.a}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsToRender" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2900,8 +2894,8 @@ class CustomRoleCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.a}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: columnsToRender"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row *cdkRowDef="let row; columns: columnsToRender" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2927,8 +2921,8 @@ class CrazyColumnNameCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.a}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="['column_a']"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: ['column_a']"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="['column_a']" />
+      <cdk-row *cdkRowDef="let row; columns: ['column_a']" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2946,8 +2940,8 @@ class DuplicateColumnDefNameCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.a}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="['column_a']"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: ['column_a']"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="['column_a']" />
+      <cdk-row *cdkRowDef="let row; columns: ['column_a']" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -2965,8 +2959,8 @@ class MissingColumnDefCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.a}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="displayedColumns"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: displayedColumns"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="displayedColumns" />
+      <cdk-row *cdkRowDef="let row; columns: displayedColumns" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -3010,8 +3004,8 @@ class MissingAllRowDefsCdkTableApp {
         <cdk-footer-cell *cdkFooterCellDef> Footer A </cdk-footer-cell>
       </ng-container>
 
-      <cdk-row *cdkRowDef="let row; columns: ['column_a']"></cdk-row>
-      <cdk-footer-row *cdkFooterRowDef="['column_a']"></cdk-footer-row>
+      <cdk-row *cdkRowDef="let row; columns: ['column_a']" />
+      <cdk-footer-row *cdkFooterRowDef="['column_a']" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -3030,8 +3024,8 @@ class MissingHeaderRowDefCdkTableApp {
         <cdk-footer-cell *cdkFooterCellDef> Footer A </cdk-footer-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="['column_a']"></cdk-header-row>
-      <cdk-footer-row *cdkFooterRowDef="['column_a']"></cdk-footer-row>
+      <cdk-header-row *cdkHeaderRowDef="['column_a']" />
+      <cdk-footer-row *cdkFooterRowDef="['column_a']" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -3050,8 +3044,8 @@ class MissingRowDefCdkTableApp {
         <cdk-footer-cell *cdkFooterCellDef> Footer A </cdk-footer-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="['column_a']"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: ['column_a']"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="['column_a']" />
+      <cdk-row *cdkRowDef="let row; columns: ['column_a']" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -3069,8 +3063,8 @@ class MissingFooterRowDefCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.a}}</cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="undefinedColumns"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: undefinedColumns"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="undefinedColumns" />
+      <cdk-row *cdkRowDef="let row; columns: undefinedColumns" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -3097,7 +3091,7 @@ class UndefinedColumnsCdkTableApp {
           {{row.a}}
         </cdk-cell>
       </ng-container>
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
       <cdk-row *cdkRowDef="let row; columns: columnsToRender;
                            let first = first; let last = last; let even = even; let odd = odd"
                [class]="{
@@ -3105,8 +3099,7 @@ class UndefinedColumnsCdkTableApp {
                  'custom-row-class-last': enableRowContextClasses && last,
                  'custom-row-class-even': enableRowContextClasses && even,
                  'custom-row-class-odd': enableRowContextClasses && odd
-               }">
-      </cdk-row>
+               }" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -3132,7 +3125,7 @@ class RowContextCdkTableApp {
         <cdk-cell *cdkCellDef="let row"> {{row.b}} </cdk-cell>
       </ng-container>
 
-      <cdk-row *cdkRowDef="let row; columns: columns"></cdk-row>
+      <cdk-row *cdkRowDef="let row; columns: columns" />
       <div *cdkNoDataRow>No data</div>
     </cdk-table>
   `,
@@ -3176,9 +3169,8 @@ class WrapperCdkTableApp<T> implements AfterContentInit {
         <cdk-cell *cdkCellDef="let row"> injected row with when predicate </cdk-cell>
       </ng-container>
 
-      <cdk-header-row *cdkHeaderRowDef="columnsToRender"></cdk-header-row>
-      <cdk-row class="first-row" *cdkRowDef="let row; columns: ['special_column']; when: firstRow">
-      </cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="columnsToRender" />
+      <cdk-row class="first-row" *cdkRowDef="let row; columns: ['special_column']; when: firstRow" />
     </wrapper-table>
   `,
   imports: [CdkTableModule, WrapperCdkTableApp],
@@ -3376,8 +3368,8 @@ class NativeHtmlTableWithColgroupAndCol {
         </ng-container>
       }
 
-      <cdk-header-row *cdkHeaderRowDef="['column_a']"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: ['column_a']"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="['column_a']" />
+      <cdk-row *cdkRowDef="let row; columns: ['column_a']" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -3422,7 +3414,7 @@ class NativeHtmlTableAppOnPush {
 
 @Component({
   template: `
-    <cdk-table-change-detection-on-push [dataSource]="dataSource"></cdk-table-change-detection-on-push>
+    <cdk-table-change-detection-on-push [dataSource]="dataSource" />
   `,
   imports: [NativeHtmlTableAppOnPush],
   changeDetection: ChangeDetectionStrategy.Eager,

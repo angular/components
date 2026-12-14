@@ -12,7 +12,7 @@ import {MatListBase} from './list-base';
 @Component({
   selector: 'mat-action-list',
   exportAs: 'matActionList',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   host: {
     'class': 'mat-mdc-action-list mat-mdc-list-base mdc-list',
     'role': 'group',

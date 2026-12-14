@@ -927,7 +927,7 @@ class MatTreeWithNullOrUndefinedChild {
     <mat-tree [dataSource]="dataSource" [childrenAccessor]="childrenAccessor">
       <mat-nested-tree-node *matTreeNodeDef="let node" class="customNodeClass">
         {{node.name}}
-        <ng-template matTreeNodeOutlet></ng-template>
+        <ng-template matTreeNodeOutlet />
       </mat-nested-tree-node>
     </mat-tree>
   `,
@@ -951,7 +951,7 @@ class MatNestedTreeWithNullOrUndefinedChild {
                             [isExpandable]="isExpandable(node) | async"
                             [isDisabled]="node.isDisabled">
                      {{node.pizzaTopping}} - {{node.pizzaCheese}} + {{node.pizzaBase}}
-         <ng-template matTreeNodeOutlet></ng-template>
+         <ng-template matTreeNodeOutlet />
       </mat-nested-tree-node>
     </mat-tree>
   `,
@@ -980,14 +980,14 @@ class NestedMatTreeApp {
     <mat-tree [dataSource]="dataSource" [childrenAccessor]="childrenAccessor">
       <mat-nested-tree-node *matTreeNodeDef="let node">
                      {{node.pizzaTopping}} - {{node.pizzaCheese}} + {{node.pizzaBase}}
-         <ng-template matTreeNodeOutlet></ng-template>
+         <ng-template matTreeNodeOutlet />
       </mat-nested-tree-node>
        <mat-nested-tree-node *matTreeNodeDef="let node; when: isSpecial"
                              matTreeNodeToggle>
                      >>> {{node.pizzaTopping}} - {{node.pizzaCheese}} + {{node.pizzaBase}}
          @if (isExpanded(node)) {
             <div>
-              <ng-template matTreeNodeOutlet></ng-template>
+              <ng-template matTreeNodeOutlet />
             </div>
          }
       </mat-nested-tree-node>
@@ -1053,7 +1053,7 @@ class MatTreeAppWithToggle {
                      {{node.pizzaTopping}} - {{node.pizzaCheese}} + {{node.pizzaBase}}
         @if (isExpanded(node)) {
           <div>
-            <ng-template matTreeNodeOutlet></ng-template>
+            <ng-template matTreeNodeOutlet />
           </div>
         }
       </mat-nested-tree-node>

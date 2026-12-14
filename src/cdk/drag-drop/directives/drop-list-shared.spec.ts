@@ -5207,8 +5207,8 @@ class DraggableInOnPushDropZone extends DraggableInDropZone {}
 @Component({
   template: `
     <div cdkDropListGroup>
-      <draggable-in-on-push-zone></draggable-in-on-push-zone>
-      <draggable-in-on-push-zone></draggable-in-on-push-zone>
+      <draggable-in-on-push-zone />
+      <draggable-in-on-push-zone />
     </div>
   `,
   imports: [CdkDropListGroup, DraggableInOnPushDropZone],
@@ -5696,7 +5696,7 @@ class NestedDropListGroups {
 
 @Component({
   template: `
-    <ng-container cdkDropList></ng-container>
+    <ng-container cdkDropList />
   `,
   imports: [CdkDropList],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -5761,8 +5761,8 @@ class WrappedDropContainerComponent {
   `,
   template: `
     <div cdkDropListGroup>
-      <wrapped-drop-container [items]="todo"></wrapped-drop-container>
-      <wrapped-drop-container [items]="done"></wrapped-drop-container>
+      <wrapped-drop-container [items]="todo" />
+      <wrapped-drop-container [items]="done" />
     </div>
   `,
   imports: [CdkDropListGroup, WrappedDropContainerComponent],
@@ -5919,7 +5919,7 @@ class NestedDragsComponent {
       (cdkDragStarted)="containerDragStartedSpy($event)"
       (cdkDragMoved)="containerDragMovedSpy($event)"
       (cdkDragReleased)="containerDragReleasedSpy($event)">
-      <ng-container [ngTemplateOutlet]="itemTemplate"></ng-container>
+      <ng-container [ngTemplateOutlet]="itemTemplate" />
     </div>
 
     <ng-template #itemTemplate>

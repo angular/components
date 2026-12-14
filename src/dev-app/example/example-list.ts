@@ -28,7 +28,7 @@ import {Example} from './example';
           </mat-expansion-panel-header>
 
           <ng-template matExpansionPanelContent>
-            <material-example [id]="id"></material-example>
+            <material-example [id]="id" />
           </ng-template>
         </mat-expansion-panel>
       }

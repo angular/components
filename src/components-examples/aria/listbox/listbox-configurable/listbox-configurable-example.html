@@ -76,10 +76,9 @@
       ngOption
       #option="ngOption"
     >
-      <mat-pseudo-checkbox
-        [disabled]="optionDisabled || listbox.disabled()"
+      <mat-pseudo-checkbox [disabled]="optionDisabled || listbox.disabled()"
         [state]="option.selected() ? 'checked' : 'unchecked'"
-      ></mat-pseudo-checkbox>
+       />
       <span>{{ fruit }}</span>
     </li>
   }

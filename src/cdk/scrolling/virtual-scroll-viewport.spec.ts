@@ -1525,7 +1525,7 @@ class VirtualScrollWithScrollableWindow {
 }
 
 @Component({
-  template: '<cdk-virtual-scroll-viewport itemSize="50"></cdk-virtual-scroll-viewport>',
+  template: '<cdk-virtual-scroll-viewport itemSize="50" />',
   imports: [ScrollingModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

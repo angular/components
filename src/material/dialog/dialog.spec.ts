@@ -2454,7 +2454,7 @@ class ComponentWithOnPushViewContainer {
 
 @Component({
   selector: 'arbitrary-component',
-  template: `@if (showChildView) {<dir-with-view-container></dir-with-view-container>}`,
+  template: `@if (showChildView) {<dir-with-view-container />}`,
   imports: [DirectiveWithViewContainer],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -2626,7 +2626,7 @@ class ModuleBoundDialogService {
 }
 
 @Component({
-  template: '<module-bound-dialog-child-component></module-bound-dialog-child-component>',
+  template: '<module-bound-dialog-child-component />',
   imports: [forwardRef(() => ModuleBoundDialogChildComponent)],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

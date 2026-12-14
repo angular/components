@@ -927,7 +927,7 @@ class SlideToggleWithForm {
 
 @Component({
   template: `<mat-slide-toggle [(ngModel)]="modelValue" [disabled]="isDisabled"
-                               [checked]="isChecked"></mat-slide-toggle>`,
+                               [checked]="isChecked" />`,
   imports: [MatSlideToggleModule, FormsModule, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -957,7 +957,7 @@ class SlideToggleWithFormControl {
 }
 
 @Component({
-  template: `<mat-slide-toggle tabindex="5" [disabled]="disabled"></mat-slide-toggle>`,
+  template: `<mat-slide-toggle tabindex="5" [disabled]="disabled" />`,
   imports: [MatSlideToggleModule, BidiModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -966,7 +966,7 @@ class SlideToggleWithTabindexAttr {
 }
 
 @Component({
-  template: `<mat-slide-toggle [(ngModel)]="checked" (change)="onChange()"></mat-slide-toggle>`,
+  template: `<mat-slide-toggle [(ngModel)]="checked" (change)="onChange()" />`,
   imports: [MatSlideToggleModule, FormsModule, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -977,7 +977,7 @@ class SlideToggleWithModelAndChangeEvent {
 
 @Component({
   template: `
-    <mat-slide-toggle aria-label="Slide toggle" aria-labelledby="something"></mat-slide-toggle>
+    <mat-slide-toggle aria-label="Slide toggle" aria-labelledby="something" />
   `,
   imports: [MatSlideToggleModule, BidiModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -985,7 +985,7 @@ class SlideToggleWithModelAndChangeEvent {
 class SlideToggleWithStaticAriaAttributes {}
 
 @Component({
-  template: `<mat-slide-toggle [formField]="form"></mat-slide-toggle>`,
+  template: `<mat-slide-toggle [formField]="form" />`,
   imports: [MatSlideToggle, FormField],
 })
 class SlideToggleWithSignalForms {

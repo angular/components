@@ -2027,9 +2027,9 @@ class LinearMatVerticalStepperApp {
 @Component({
   template: `
     <mat-stepper [linear]="true" [selectedIndex]="index">
-      <mat-step label="One"></mat-step>
-      <mat-step label="Two"></mat-step>
-      <mat-step label="Three"></mat-step>
+      <mat-step label="One" />
+      <mat-step label="Two" />
+      <mat-step label="Three" />
     </mat-stepper>
   `,
   imports: [MatStepperModule],
@@ -2100,7 +2100,7 @@ class LinearMatVerticalStepperAppForAlreadyFilledForm {
   template: `
     <mat-stepper linear>
       @for (step of steps; track step) {
-        <mat-step [label]="step.label" [completed]="step.completed"></mat-step>
+        <mat-step [label]="step.label" [completed]="step.completed" />
       }
     </mat-stepper>
   `,
@@ -2120,10 +2120,9 @@ class SimpleStepperWithoutStepControl {
   template: `
     <mat-stepper linear>
       @for (step of steps; track step) {
-        <mat-step
-          [label]="step.label"
+        <mat-step [label]="step.label"
           [stepControl]="step.control"
-          [completed]="step.completed"></mat-step>
+          [completed]="step.completed" />
       }
     </mat-stepper>
   `,
@@ -2201,9 +2200,9 @@ class IndirectDescendantIconOverridesStepper extends IconOverridesStepper {}
 @Component({
   template: `
     <mat-stepper linear>
-      <mat-step label="Step 1" [stepControl]="controls[0]"></mat-step>
-      <mat-step label="Step 2" [stepControl]="controls[1]" [optional]="step2Optional"></mat-step>
-      <mat-step label="Step 3" [stepControl]="controls[2]"></mat-step>
+      <mat-step label="Step 1" [stepControl]="controls[0]" />
+      <mat-step label="Step 2" [stepControl]="controls[1]" [optional]="step2Optional" />
+      <mat-step label="Step 3" [stepControl]="controls[2]" />
     </mat-stepper>
   `,
   imports: [MatStepperModule],
@@ -2217,7 +2216,7 @@ class LinearStepperWithValidOptionalStep {
 @Component({
   template: `
     <mat-stepper>
-      <mat-step [aria-label]="ariaLabel()" [aria-labelledby]="ariaLabelledby()" label="One"></mat-step>
+      <mat-step [aria-label]="ariaLabel()" [aria-labelledby]="ariaLabelledby()" label="One" />
     </mat-stepper>
   `,
   imports: [MatStepperModule],
@@ -2346,9 +2345,9 @@ class HorizontalStepperWithDelayedStep {
 @Component({
   template: `
     <mat-stepper [(selectedIndex)]="index">
-      <mat-step label="One"></mat-step>
-      <mat-step label="Two"></mat-step>
-      <mat-step label="Three"></mat-step>
+      <mat-step label="One" />
+      <mat-step label="Two" />
+      <mat-step label="Three" />
     </mat-stepper>
   `,
   imports: [MatStepperModule],
@@ -2361,9 +2360,9 @@ class StepperWithTwoWayBindingOnSelectedIndex {
 @Component({
   template: `
     <mat-stepper [headerPrefix]="stepHeaderPrefix" linear>
-      <mat-step label="One"></mat-step>
-      <mat-step label="Two"></mat-step>
-      <mat-step label="Three"></mat-step>
+      <mat-step label="One" />
+      <mat-step label="Two" />
+      <mat-step label="Three" />
     </mat-stepper>
 
     <ng-template #stepHeaderPrefix>
@@ -2380,9 +2379,9 @@ class HorizontalStepperWithHeaderPrefix {
 @Component({
   template: `
     <mat-stepper [headerPrefix]="stepHeaderPrefix" orientation="vertical" linear>
-      <mat-step label="One"></mat-step>
-      <mat-step label="Two"></mat-step>
-      <mat-step label="Three"></mat-step>
+      <mat-step label="One" />
+      <mat-step label="Two" />
+      <mat-step label="Three" />
     </mat-stepper>
 
     <ng-template #stepHeaderPrefix>

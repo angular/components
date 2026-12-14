@@ -140,12 +140,12 @@ interface TestData {
 @Component({
   template: `
     <cdk-table [dataSource]="data">
-      <cdk-text-column name="propertyA" [dataAccessor]="dataAccessorA"></cdk-text-column>
-      <cdk-text-column name="propertyB" [headerText]="headerTextB"></cdk-text-column>
-      <cdk-text-column name="propertyC" [justify]="justifyC"></cdk-text-column>
+      <cdk-text-column name="propertyA" [dataAccessor]="dataAccessorA" />
+      <cdk-text-column name="propertyB" [headerText]="headerTextB" />
+      <cdk-text-column name="propertyC" [justify]="justifyC" />
 
-      <cdk-header-row *cdkHeaderRowDef="displayedColumns"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: displayedColumns"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="displayedColumns" />
+      <cdk-row *cdkRowDef="let row; columns: displayedColumns" />
     </cdk-table>
   `,
   imports: [CdkTableModule],
@@ -166,7 +166,7 @@ class BasicTextColumnApp {
 
 @Component({
   template: `
-    <cdk-text-column name="column-a"></cdk-text-column>
+    <cdk-text-column name="column-a" />
   `,
   imports: [CdkTableModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -176,10 +176,10 @@ class MissingTableApp {}
 @Component({
   template: `
     <cdk-table [dataSource]="data">
-      <cdk-text-column [dataAccessor]="dataAccessorA"></cdk-text-column>
+      <cdk-text-column [dataAccessor]="dataAccessorA" />
 
-      <cdk-header-row *cdkHeaderRowDef="displayedColumns"></cdk-header-row>
-      <cdk-row *cdkRowDef="let row; columns: displayedColumns"></cdk-row>
+      <cdk-header-row *cdkHeaderRowDef="displayedColumns" />
+      <cdk-row *cdkRowDef="let row; columns: displayedColumns" />
     </cdk-table>
   `,
   imports: [CdkTableModule],

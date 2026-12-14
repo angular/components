@@ -1799,7 +1799,7 @@ class TreeWithChangingParent {
     <ul ngTree #tree="ngTree">
       <li ngTreeItem [parent]="tree" value="first" #first="ngTreeItem">First</li>
       <li ngTreeItem [parent]="tree" value="second">Second</li>
-      <ng-template ngTreeItemGroup [ownedBy]="owner() || first"></ng-template>
+      <ng-template ngTreeItemGroup [ownedBy]="owner() || first" />
     </ul>
   `,
   imports: [Tree, TreeItem, TreeItemGroup],

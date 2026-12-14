@@ -63,7 +63,7 @@ export class MatSelectionListChange {
     '[attr.aria-multiselectable]': 'multiple',
     '(keydown)': '_handleKeydown($event)',
   },
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   styleUrl: 'list.css',
   encapsulation: ViewEncapsulation.None,
   providers: [

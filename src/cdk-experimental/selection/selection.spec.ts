@@ -533,7 +533,7 @@ class ListWithSingleSelection {
 @Component({
   template: `
     <table cdk-table cdkSelection [dataSource]="data" [cdkSelectionMultiple]="true">
-      <cdk-selection-column cdkSelectionColumnName="select"></cdk-selection-column>
+      <cdk-selection-column cdkSelectionColumnName="select" />
       <ng-container cdkColumnDef="name">
         <th cdk-header-cell *cdkHeaderCellDef>Name</th>
         <td cdk-cell *cdkCellDef="let element">{{element}}</td>
@@ -598,7 +598,7 @@ class MultiSelectTableWithSelectionColumn {
 @Component({
   template: `
     <table cdk-table cdkSelection [dataSource]="data" [cdkSelectionMultiple]="false">
-      <cdk-selection-column cdkSelectionColumnName="select"></cdk-selection-column>
+      <cdk-selection-column cdkSelectionColumnName="select" />
       <ng-container cdkColumnDef="name">
         <th cdk-header-cell *cdkHeaderCellDef>Name</th>
         <td cdk-cell *cdkCellDef="let element">{{element}}</td>

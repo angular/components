@@ -45,8 +45,8 @@ describe('MatMenuBar', () => {
 @Component({
   template: `
     <mat-menubar>
-      <mat-menubar-item id="first"></mat-menubar-item>
-      <mat-menubar-item id="second"></mat-menubar-item>
+      <mat-menubar-item id="first" />
+      <mat-menubar-item id="second" />
     </mat-menubar>
   `,
   imports: [MatMenuBarModule],

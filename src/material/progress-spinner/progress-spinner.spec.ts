@@ -379,14 +379,14 @@ describe('MatProgressSpinner', () => {
 });
 
 @Component({
-  template: '<mat-progress-spinner></mat-progress-spinner>',
+  template: '<mat-progress-spinner />',
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class BasicProgressSpinner {}
 
 @Component({
-  template: '<mat-progress-spinner [strokeWidth]="strokeWidth"></mat-progress-spinner>',
+  template: '<mat-progress-spinner [strokeWidth]="strokeWidth" />',
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -395,7 +395,7 @@ class ProgressSpinnerCustomStrokeWidth {
 }
 
 @Component({
-  template: '<mat-progress-spinner [diameter]="diameter"></mat-progress-spinner>',
+  template: '<mat-progress-spinner [diameter]="diameter" />',
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -404,14 +404,14 @@ class ProgressSpinnerCustomDiameter {
 }
 
 @Component({
-  template: '<mat-progress-spinner mode="indeterminate"></mat-progress-spinner>',
+  template: '<mat-progress-spinner mode="indeterminate" />',
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class IndeterminateProgressSpinner {}
 
 @Component({
-  template: '<mat-progress-spinner [value]="value()" [mode]="mode()"></mat-progress-spinner>',
+  template: '<mat-progress-spinner [value]="value()" [mode]="mode()" />',
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -422,7 +422,7 @@ class ProgressSpinnerWithValueAndBoundMode {
 
 @Component({
   template: `
-    <mat-spinner [color]="color()"></mat-spinner>`,
+    <mat-spinner [color]="color()" />`,
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -432,7 +432,7 @@ class SpinnerWithColor {
 
 @Component({
   template: `
-    <mat-progress-spinner value="50" [color]="color()"></mat-progress-spinner>`,
+    <mat-progress-spinner value="50" [color]="color()" />`,
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -442,7 +442,7 @@ class ProgressSpinnerWithColor {
 
 @Component({
   template: `
-    <mat-progress-spinner value="25" diameter="37" strokeWidth="11"></mat-progress-spinner>
+    <mat-progress-spinner value="25" diameter="37" strokeWidth="11" />
   `,
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -450,7 +450,7 @@ class ProgressSpinnerWithColor {
 class ProgressSpinnerWithStringValues {}
 
 @Component({
-  template: '<mat-spinner mode="determinate"></mat-spinner>',
+  template: '<mat-spinner mode="determinate" />',
   imports: [MatProgressSpinnerModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

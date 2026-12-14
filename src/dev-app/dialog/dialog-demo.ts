@@ -155,7 +155,7 @@ export class DialogDemo {
       <mat-form-field>
         <mat-label>What color?</mat-label>
         <mat-select #whatColor>
-          <mat-option></mat-option>
+          <mat-option />
           <mat-option value="black">Black</mat-option>
           <mat-option value="cyan">Cyan</mat-option>
           <mat-option value="magenta">Magenta</mat-option>

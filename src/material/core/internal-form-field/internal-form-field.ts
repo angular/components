@@ -15,7 +15,7 @@ import {Component, Input, ViewEncapsulation} from '@angular/core';
  */
 @Component({
   selector: '[mat-internal-form-field]',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   styleUrl: 'internal-form-field.css',
   encapsulation: ViewEncapsulation.None,
   host: {

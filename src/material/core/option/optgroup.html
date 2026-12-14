@@ -3,7 +3,7 @@
   role="presentation"
   [class.mdc-list-item--disabled]="disabled"
   [id]="_labelId">
-  <span class="mdc-list-item__primary-text">{{ label }} <ng-content></ng-content></span>
+  <span class="mdc-list-item__primary-text">{{ label }} <ng-content /></span>
 </span>
 
-<ng-content select="mat-option, ng-container"></ng-content>
+<ng-content select="mat-option, ng-container" />
