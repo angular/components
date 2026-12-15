@@ -84,6 +84,25 @@ describe('SortedCollection with real directives', () => {
 
     expect(collection.orderedItems()).toBe(previousItems);
   });
+
+  it('should not re-sort all items whenever an item is registered', () => {
+    const collection = new SortedCollection<HasElement & {value: number}>();
+    const container = document.createElement('div');
+    const items = Array.from({length: 100}, (_, value) => ({
+      element: container.appendChild(document.createElement('div')),
+      value,
+    }));
+    const spy = spyOn(Node.prototype, 'compareDocumentPosition').and.callThrough();
+
+    for (const item of [...items].reverse()) {
+      collection.register(item);
+    }
+
+    expect(collection.orderedItems().map(item => item.value)).toEqual(
+      items.map(item => item.value),
+    );
+    expect(spy.calls.count()).toBeLessThan(1000);
+  });
 });
 
 @Component({

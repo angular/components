@@ -26,14 +26,28 @@ export class SortedCollection<T extends HasElement> {
   register(item: T) {
     if (!this._items.has(item)) {
       this._items.add(item);
-      this._sortedItems.set(this._getSortedItems());
+      const items = this._sortedItems();
+      let low = 0;
+      let high = items.length;
+
+      while (low < high) {
+        const middle = (low + high) >> 1;
+
+        if (sortDirectives(items[middle], item) > 0) {
+          high = middle;
+        } else {
+          low = middle + 1;
+        }
+      }
+
+      this._sortedItems.set([...items.slice(0, low), item, ...items.slice(low)]);
     }
   }
 
   unregister(item: T) {
     if (this._items.has(item)) {
       this._items.delete(item);
-      this._sortedItems.set(this._getSortedItems());
+      this._sortedItems.set(this._sortedItems().filter(current => current !== item));
     }
   }
 
