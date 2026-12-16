@@ -1124,8 +1124,7 @@ class RadiosInsidePreCheckedRadioGroup {}
                      value="banana"
                      [aria-label]="ariaLabel"
                      [aria-labelledby]="ariaLabelledby"
-                     [aria-describedby]="ariaDescribedby">
-    </mat-radio-button>
+                     [aria-describedby]="ariaDescribedby" />
     <mat-radio-button name="fruit" value="raspberry">Raspberry</mat-radio-button>
     <mat-radio-button id="nameless" value="no-name">No name</mat-radio-button>
   `,
@@ -1191,7 +1190,7 @@ class RadioGroupWithFormControl {
 }
 
 @Component({
-  template: `<mat-radio-button [disabled]="disabled" [tabIndex]="tabIndex"></mat-radio-button>`,
+  template: `<mat-radio-button [disabled]="disabled" [tabIndex]="tabIndex" />`,
   imports: [MatRadioModule, FormsModule, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1203,7 +1202,7 @@ class FocusableRadioButton {
 @Component({
   selector: 'transcluding-wrapper',
   template: `
-    <div><ng-content></ng-content></div>
+    <div><ng-content /></div>
   `,
   imports: [MatRadioModule, FormsModule, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -1233,21 +1232,21 @@ class InterleavedRadioGroup {
 }
 
 @Component({
-  template: `<mat-radio-button tabindex="5"></mat-radio-button>`,
+  template: `<mat-radio-button tabindex="5" />`,
   imports: [MatRadioModule, FormsModule, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class RadioButtonWithPredefinedTabindex {}
 
 @Component({
-  template: `<mat-radio-button></mat-radio-button>`,
+  template: `<mat-radio-button />`,
   imports: [MatRadioModule, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class DefaultRadioButton {}
 
 @Component({
-  template: `<mat-radio-button color="warn"></mat-radio-button>`,
+  template: `<mat-radio-button color="warn" />`,
   imports: [MatRadioModule, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1255,10 +1254,9 @@ class RadioButtonWithColorBinding {}
 
 @Component({
   template: `
-    <mat-radio-button
-      aria-label="Radio button"
+    <mat-radio-button aria-label="Radio button"
       aria-describedby="something"
-      aria-labelledby="something-else"></mat-radio-button>`,
+      aria-labelledby="something-else" />`,
   imports: [MatRadioModule, FormsModule, ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -1270,13 +1268,13 @@ class RadioButtonWithPredefinedAriaAttributes {}
   template: `
     @if (true) {
       <mat-radio-group [formControl]="controls.predecessor">
-        <mat-radio-button value="predecessor"></mat-radio-button>
+        <mat-radio-button value="predecessor" />
       </mat-radio-group>
     }
     <mat-radio-group [formControl]="controls.target" #preselectedGroup>
-      <mat-radio-button value="a"></mat-radio-button>
+      <mat-radio-button value="a" />
         @if (true) {
-          <mat-radio-button value="b" #preselectedRadio></mat-radio-button>
+          <mat-radio-button value="b" #preselectedRadio />
         }
     </mat-radio-group>
   `,

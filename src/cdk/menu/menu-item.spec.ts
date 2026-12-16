@@ -138,7 +138,7 @@ describe('MenuItem', () => {
 
 @Component({
   selector: 'mat-icon',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class FakeMatIcon {}

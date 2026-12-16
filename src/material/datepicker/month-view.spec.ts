@@ -836,14 +836,13 @@ describe('MatMonthView', () => {
 
 @Component({
   template: `
-    <mat-month-view
-      [(activeDate)]="date"
+    <mat-month-view [(activeDate)]="date"
       [(selected)]="selected"
       (selectedChange)="selectedChangeSpy($event)"
       (_userSelection)="userSelectionSpy($event)"
       (dragStarted)="dragStarted($event)"
       (dragEnded)="dragEnded($event)"
-      [activeDrag]="activeDrag"></mat-month-view>
+      [activeDrag]="activeDrag" />
       `,
   imports: [MatMonthView],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -872,11 +871,10 @@ class StandardMonthView {
 
 @Component({
   template: `
-    <mat-month-view
-      [activeDate]="activeDate"
+    <mat-month-view [activeDate]="activeDate"
       [dateFilter]="dateFilter"
       [minDate]="minDate"
-      [maxDate]="maxDate"></mat-month-view>`,
+      [maxDate]="maxDate" />`,
   imports: [MatMonthView],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -890,7 +888,7 @@ class MonthViewWithDateFilter {
 }
 
 @Component({
-  template: `<mat-month-view [activeDate]="activeDate" [dateClass]="dateClass"></mat-month-view>`,
+  template: `<mat-month-view [activeDate]="activeDate" [dateClass]="dateClass" />`,
   imports: [MatMonthView],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

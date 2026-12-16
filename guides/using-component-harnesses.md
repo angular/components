@@ -48,7 +48,8 @@ let loader: HarnessLoader;
 
 describe('my-component', () => {
   beforeEach(async () => {
-    TestBed.configureTestingModule({imports: [MyModule], declarations: [UserProfile]});
+    TestBed.configureTestingModule({});
+    
     fixture = TestBed.createComponent(UserProfile);
     loader = TestbedHarnessEnvironment.loader(fixture);
   });
@@ -172,10 +173,7 @@ describe('issue-report-selector', () => {
   let fixture: ComponentFixture<IssueReportSelector>;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({
-      imports: [IssueReportSelectorModule],
-      declarations: [IssueReportSelector],
-    });
+    TestBed.configureTestingModule({});
 
     fixture = TestBed.createComponent(IssueReportSelector);
     fixture.detectChanges();
@@ -204,10 +202,7 @@ describe('issue-report-selector', () => {
   let loader: HarnessLoader;
 
   beforeEach(async () => {
-    TestBed.configureTestingModule({
-      imports: [IssueReportSelectorModule],
-      declarations: [IssueReportSelector],
-    });
+    TestBed.configureTestingModule({});
 
     fixture = TestBed.createComponent(IssueReportSelector);
     fixture.detectChanges();

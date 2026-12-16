@@ -19,7 +19,7 @@
     <mat-label>Min date</mat-label>
     <input matInput [matDatepicker]="minDatePicker" [(ngModel)]="minDate"
         [disabled]="inputDisabled" [max]="maxDate">
-    <mat-datepicker-toggle matSuffix [for]="minDatePicker"></mat-datepicker-toggle>
+    <mat-datepicker-toggle matSuffix [for]="minDatePicker" />
     <mat-datepicker #minDatePicker [touchUi]="touch" [disabled]="datepickerDisabled">
       @if (showActions) {
         <mat-datepicker-actions>
@@ -33,7 +33,7 @@
     <mat-label>Max date</mat-label>
     <input matInput [matDatepicker]="maxDatePicker" [(ngModel)]="maxDate"
         [disabled]="inputDisabled" [min]="minDate">
-    <mat-datepicker-toggle matSuffix [for]="maxDatePicker"></mat-datepicker-toggle>
+    <mat-datepicker-toggle matSuffix [for]="maxDatePicker" />
     <mat-datepicker #maxDatePicker [touchUi]="touch" [disabled]="datepickerDisabled">
       @if (showActions) {
         <mat-datepicker-actions>
@@ -49,7 +49,7 @@
     <mat-label>Start at date</mat-label>
     <input matInput [matDatepicker]="startAtPicker" [(ngModel)]="startAt"
         [disabled]="inputDisabled">
-    <mat-datepicker-toggle matSuffix [for]="startAtPicker"></mat-datepicker-toggle>
+    <mat-datepicker-toggle matSuffix [for]="startAtPicker" />
     <mat-datepicker #startAtPicker [touchUi]="touch" [disabled]="datepickerDisabled">
       @if (showActions) {
         <mat-datepicker-actions>
@@ -64,7 +64,7 @@
 <h2>Result</h2>
 
 <p>
-  <mat-datepicker-toggle [for]="resultPicker"></mat-datepicker-toggle>
+  <mat-datepicker-toggle [for]="resultPicker" />
   <mat-form-field>
     <mat-label>Pick a date</mat-label>
     <input matInput
@@ -119,7 +119,7 @@
          [disabled]="inputDisabled"
          [matDatepickerFilter]="filterOdd ? dateFilter : undefined!"
          placeholder="Pick a date">
-  <mat-datepicker-toggle [for]="resultPicker2"></mat-datepicker-toggle>
+  <mat-datepicker-toggle [for]="resultPicker2" />
   <mat-datepicker
       #resultPicker2
       [touchUi]="touch"
@@ -137,25 +137,25 @@
 
 <h2>Input disabled datepicker</h2>
 <p>
-  <mat-datepicker-toggle [for]="datePicker1"></mat-datepicker-toggle>
+  <mat-datepicker-toggle [for]="datePicker1" />
   <mat-form-field>
     <mat-label>Input disabled</mat-label>
     <input matInput [matDatepicker]="datePicker1" [(ngModel)]="date" [min]="minDate" [max]="maxDate"
            [matDatepickerFilter]="filterOdd ? dateFilter : undefined!" disabled>
     <mat-datepicker #datePicker1 [touchUi]="touch" [startAt]="startAt"
-                    [startView]="yearView ? 'year' : 'month'"></mat-datepicker>
+                    [startView]="yearView ? 'year' : 'month'" />
   </mat-form-field>
 </p>
 
 <h2>Input disabled via FormControl</h2>
 <p>
-  <mat-datepicker-toggle [for]="datePicker2"></mat-datepicker-toggle>
+  <mat-datepicker-toggle [for]="datePicker2" />
   <mat-form-field>
     <mat-label>FormControl disabled</mat-label>
     <input matInput [matDatepicker]="datePicker2" [formControl]="dateCtrl" [min]="minDate"
            [max]="maxDate" [matDatepickerFilter]="filterOdd ? dateFilter : undefined!">
     <mat-datepicker #datePicker2 [touchUi]="touch" [startAt]="startAt"
-                    [startView]="yearView ? 'year' : 'month'"></mat-datepicker>
+                    [startView]="yearView ? 'year' : 'month'" />
   </mat-form-field>
 
   <button matButton (click)="dateCtrl.disabled ? dateCtrl.enable() : dateCtrl.disable()">
@@ -165,19 +165,19 @@
 
 <h2>Input disabled, datepicker popup enabled</h2>
 <p>
-  <mat-datepicker-toggle [for]="datePicker3"></mat-datepicker-toggle>
+  <mat-datepicker-toggle [for]="datePicker3" />
   <mat-form-field>
     <mat-label>Input disabled, datepicker enabled</mat-label>
     <input matInput disabled [matDatepicker]="datePicker3" [(ngModel)]="date" [min]="minDate"
            [max]="maxDate" [matDatepickerFilter]="filterOdd ? dateFilter : undefined!">
     <mat-datepicker #datePicker3 [touchUi]="touch" [disabled]="false" [startAt]="startAt"
-                    [startView]="yearView ? 'year' : 'month'"></mat-datepicker>
+                    [startView]="yearView ? 'year' : 'month'" />
   </mat-form-field>
 </p>
 
 <h2>Datepicker with value property binding</h2>
 <p>
-  <mat-datepicker-toggle [for]="datePicker4"></mat-datepicker-toggle>
+  <mat-datepicker-toggle [for]="datePicker4" />
   <mat-form-field>
     <mat-label>Value binding</mat-label>
     <!--  TODO Angular sets the inputs for both directives on the input element here.
@@ -188,7 +188,7 @@
     <input matInput [matDatepicker]="datePicker4" [value]="date" [min]="minDate"
            [max]="maxDate" [matDatepickerFilter]="filterOdd ? dateFilter : undefined!">
     <mat-datepicker #datePicker4 [touchUi]="touch" [startAt]="startAt"
-                    [startView]="yearView ? 'year' : 'month'"></mat-datepicker>
+                    [startView]="yearView ? 'year' : 'month'" />
   </mat-form-field>
 </p>
 
@@ -197,8 +197,8 @@
   <mat-form-field>
     <mat-label>Custom calendar header</mat-label>
     <input matInput [matDatepicker]="customHeaderPicker">
-    <mat-datepicker-toggle matSuffix [for]="customHeaderPicker"></mat-datepicker-toggle>
-    <mat-datepicker #customHeaderPicker [calendarHeaderComponent]="customHeader"></mat-datepicker>
+    <mat-datepicker-toggle matSuffix [for]="customHeaderPicker" />
+    <mat-datepicker #customHeaderPicker [calendarHeaderComponent]="customHeader" />
   </mat-form-field>
 </p>
 
@@ -207,8 +207,8 @@
   <mat-form-field>
     <mat-label>Custom calendar header extending default</mat-label>
     <input matInput [matDatepicker]="customHeaderNgContentPicker">
-    <mat-datepicker-toggle matSuffix [for]="customHeaderNgContentPicker"></mat-datepicker-toggle>
-    <mat-datepicker #customHeaderNgContentPicker [calendarHeaderComponent]="customHeaderNgContent"></mat-datepicker>
+    <mat-datepicker-toggle matSuffix [for]="customHeaderNgContentPicker" />
+    <mat-datepicker #customHeaderNgContentPicker [calendarHeaderComponent]="customHeaderNgContent" />
   </mat-form-field>
 </p>
 
@@ -229,7 +229,7 @@
       <input matStartDate formControlName="start" placeholder="Start date"/>
       <input matEndDate formControlName="end" placeholder="End date"/>
     </mat-date-range-input>
-    <mat-datepicker-toggle [for]="range1Picker" matSuffix></mat-datepicker-toggle>
+    <mat-datepicker-toggle [for]="range1Picker" matSuffix />
     <mat-date-range-picker
       [touchUi]="touch"
       [disabled]="datepickerDisabled"
@@ -261,7 +261,7 @@
       <input matStartDate formControlName="start" placeholder="Start date"/>
       <input matEndDate formControlName="end" placeholder="End date"/>
     </mat-date-range-input>
-    <mat-datepicker-toggle [for]="range2Picker" matSuffix></mat-datepicker-toggle>
+    <mat-datepicker-toggle [for]="range2Picker" matSuffix />
     <mat-date-range-picker
       [touchUi]="touch"
       [disabled]="datepickerDisabled"
@@ -293,7 +293,7 @@
       <input matStartDate formControlName="start" placeholder="Start date"/>
       <input matEndDate formControlName="end" placeholder="End date"/>
     </mat-date-range-input>
-    <mat-datepicker-toggle [for]="range3Picker" matSuffix></mat-datepicker-toggle>
+    <mat-datepicker-toggle [for]="range3Picker" matSuffix />
     <mat-date-range-picker
       [touchUi]="touch"
       [disabled]="datepickerDisabled"
@@ -318,7 +318,7 @@
       <input matStartDate placeholder="Start date"/>
       <input matEndDate placeholder="End date"/>
     </mat-date-range-input>
-    <mat-datepicker-toggle [for]="range4Picker" matSuffix></mat-datepicker-toggle>
+    <mat-datepicker-toggle [for]="range4Picker" matSuffix />
     <mat-date-range-picker customRangeStrategy #range4Picker>
       @if (showActions) {
         <mat-date-range-picker-actions>
@@ -338,7 +338,7 @@
     <mat-datepicker-toggle matSuffix [for]="ci1">
       <mat-icon matDatepickerToggleIcon>add</mat-icon>
     </mat-datepicker-toggle>
-    <mat-datepicker #ci1></mat-datepicker>
+    <mat-datepicker #ci1 />
   </mat-form-field>
   <br>
   <mat-form-field appearance="outline">
@@ -347,13 +347,13 @@
     <mat-datepicker-toggle matSuffix [for]="ci2">
       <mat-icon matDatepickerToggleIcon>add</mat-icon>
     </mat-datepicker-toggle>
-    <mat-datepicker #ci2></mat-datepicker>
+    <mat-datepicker #ci2 />
   </mat-form-field>
   <br>
   <mat-form-field>
     <mat-label>Custom icon</mat-label>
     <input matInput [matDatepicker]="ci3">
-    <mat-datepicker #ci3></mat-datepicker>
+    <mat-datepicker #ci3 />
   </mat-form-field>
   <mat-datepicker-toggle matSuffix [for]="ci3">
     <mat-icon matDatepickerToggleIcon>add</mat-icon>

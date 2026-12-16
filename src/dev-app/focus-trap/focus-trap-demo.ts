@@ -32,7 +32,7 @@ import {MatToolbarModule} from '@angular/material/toolbar';
 
 @Component({
   selector: 'shadow-dom-demo',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   host: {'class': 'demo-focus-trap-shadow-root'},
   encapsulation: ViewEncapsulation.ShadowDom,
 })

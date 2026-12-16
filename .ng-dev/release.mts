@@ -48,7 +48,7 @@ export const release: ReleaseConfig = {
       };
     },
   },
-  publishRegistry: 'https://wombat-dressing-room.appspot.com',
+  exitGate: {projectName: 'angular-components'},
   representativeNpmPackage: '@angular/cdk',
   npmPackages: releasePackages.map(pkg => ({name: `@angular/${pkg}`})),
   buildPackages: async () => {

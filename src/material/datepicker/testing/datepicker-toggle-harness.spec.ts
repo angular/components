@@ -80,10 +80,10 @@ describe('MatDatepickerToggleHarness', () => {
 @Component({
   template: `
     <input [matDatepicker]="picker">
-    <mat-datepicker-toggle id="basic" [for]="picker" [disabled]="disabled"></mat-datepicker-toggle>
-    <mat-datepicker #picker [touchUi]="touchUi"></mat-datepicker>
+    <mat-datepicker-toggle id="basic" [for]="picker" [disabled]="disabled" />
+    <mat-datepicker #picker [touchUi]="touchUi" />
 
-    <mat-datepicker-toggle id="no-calendar"></mat-datepicker-toggle>
+    <mat-datepicker-toggle id="no-calendar" />
   `,
   imports: [MatDatepickerModule],
   changeDetection: ChangeDetectionStrategy.Eager,

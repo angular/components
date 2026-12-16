@@ -108,7 +108,7 @@ type RenderingData<T> =
 @Component({
   selector: 'cdk-tree',
   exportAs: 'cdkTree',
-  template: `<ng-container cdkTreeNodeOutlet></ng-container>`,
+  template: `<ng-container cdkTreeNodeOutlet />`,
   host: {
     'class': 'cdk-tree',
     'role': 'tree',

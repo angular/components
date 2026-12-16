@@ -103,10 +103,10 @@ describe('MatIconHarness', () => {
 
 @Component({
   template: `
-    <mat-icon fontSet="fontIcons" fontIcon="fontIcon"></mat-icon>
-    <mat-icon svgIcon="svgIcons:svgIcon"></mat-icon>
+    <mat-icon fontSet="fontIcons" fontIcon="fontIcon" />
+    <mat-icon svgIcon="svgIcons:svgIcon" />
     <mat-icon inline>ligature_icon</mat-icon>
-    <mat-icon fontIcon="ligature_icon_by_attribute"></mat-icon>
+    <mat-icon fontIcon="ligature_icon_by_attribute" />
     <mat-icon>ligature_icon_with_additional_content <span class="fake-badge">Hello</span></mat-icon>
     <mat-icon><span>ligature_icon_with_indirect_name</span></mat-icon>
   `,

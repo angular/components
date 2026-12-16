@@ -64,14 +64,12 @@
     @for (appearance of appearances; track $index) {
       <button [matButton]="appearance" [showProgress]="true">
         {{appearance}}
-        <mat-progress-spinner
-          progressIndicator
+        <mat-progress-spinner progressIndicator
           mode="indeterminate"
           diameter="20"
           aria-label="Loading"
           tabindex=""
-        >
-        </mat-progress-spinner>
+         />
       </button>
     }
     <button matFab [showProgress]="true">

@@ -13,7 +13,7 @@ import {DevAppLayout} from './dev-app/dev-app-layout';
 /** Root component for the dev-app demos. */
 @Component({
   selector: 'dev-app',
-  template: '<dev-app-layout><router-outlet></router-outlet></dev-app-layout>',
+  template: '<dev-app-layout><router-outlet /></dev-app-layout>',
   encapsulation: ViewEncapsulation.None,
   imports: [DevAppLayout, RouterModule],
 })

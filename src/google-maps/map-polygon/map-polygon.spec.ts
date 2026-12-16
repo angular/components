@@ -143,12 +143,10 @@ describe('MapPolygon', () => {
   selector: 'test-app',
   template: `
     <google-map>
-      <map-polygon
-        [options]="options"
+      <map-polygon [options]="options"
         [paths]="paths"
         (polygonClick)="handleClick()"
-        (polygonRightclick)="handleRightclick()">
-      </map-polygon>
+        (polygonRightclick)="handleRightclick()" />
     </google-map>
   `,
   imports: [GoogleMap, MapPolygon],

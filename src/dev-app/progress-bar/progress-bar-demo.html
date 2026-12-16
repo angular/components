@@ -16,8 +16,7 @@
 
 <div class="demo-progress-bar-container">
   <mat-progress-bar mode="determinate" [value]="determinateProgressValue" [color]="color"
-                    (animationEnd)="determinateAnimationEndValue = $event.value">
-  </mat-progress-bar>
+                    (animationEnd)="determinateAnimationEndValue = $event.value" />
 </div>
 
 <h1>Buffer</h1>
@@ -36,16 +35,15 @@
 
 <div class="demo-progress-bar-container">
   <mat-progress-bar [value]="bufferProgressValue" [bufferValue]="bufferBufferValue" mode="buffer"
-                   [color]="color" (animationEnd)="bufferAnimationEndValue = $event.value">
-  </mat-progress-bar>
+                   [color]="color" (animationEnd)="bufferAnimationEndValue = $event.value" />
 </div>
 
 <h1>Indeterminate</h1>
 <div class="demo-progress-bar-container">
-  <mat-progress-bar mode="indeterminate" [color]="color"></mat-progress-bar>
+  <mat-progress-bar mode="indeterminate" [color]="color" />
 </div>
 
 <h1>Query</h1>
 <div class="demo-progress-bar-container">
-  <mat-progress-bar mode="query" [color]="color"></mat-progress-bar>
+  <mat-progress-bar mode="query" [color]="color" />
 </div>

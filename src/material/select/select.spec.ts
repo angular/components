@@ -4799,7 +4799,7 @@ class SelectInitWithoutOptions {
 }
 
 @Component({
-  template: `<mat-form-field><mat-select></mat-select></mat-form-field>`,
+  template: `<mat-form-field><mat-select /></mat-form-field>`,
   selector: 'custom-select-accessor',
   providers: [
     {
@@ -4820,7 +4820,7 @@ class CustomSelectAccessor implements ControlValueAccessor {
 }
 
 @Component({
-  template: `<custom-select-accessor [formControl]="ctrl"></custom-select-accessor>`,
+  template: `<custom-select-accessor [formControl]="ctrl" />`,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -4850,9 +4850,9 @@ class ThrowsErrorOnInit implements OnInit {
 @Component({
   template: `
     <mat-form-field>
-      <mat-select [(ngModel)]="value"></mat-select>
+      <mat-select [(ngModel)]="value" />
     </mat-form-field>
-    <throws-error-on-init></throws-error-on-init>
+    <throws-error-on-init />
   `,
   imports: [ThrowsErrorOnInit, MatSelect, MatFormFieldModule, FormsModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -4964,7 +4964,7 @@ class MultiSelect {
 }
 
 @Component({
-  template: `<mat-form-field><mat-select tabindex="5"></mat-select></mat-form-field>`,
+  template: `<mat-form-field><mat-select tabindex="5" /></mat-form-field>`,
   imports: [MatSelect, MatFormFieldModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -4973,7 +4973,7 @@ class SelectWithPlainTabindex {}
 @Component({
   template: `
     <mat-form-field>
-      <mat-select #select="matSelect"></mat-select>
+      <mat-select #select="matSelect" />
     </mat-form-field>
     @if (select.selected) {
       <div></div>
@@ -5171,7 +5171,7 @@ class SelectWithGroupsAndNgContainer {
   template: `
     <form>
       <mat-form-field>
-        <mat-select [(ngModel)]="value"></mat-select>
+        <mat-select [(ngModel)]="value" />
       </mat-form-field>
     </form>
   `,

@@ -393,7 +393,7 @@ describe('MatYearView', () => {
 @Component({
   template: `
     <mat-year-view [(activeDate)]="date" [(selected)]="selected"
-                   (monthSelected)="selectedMonth=$event"></mat-year-view>`,
+                   (monthSelected)="selectedMonth=$event" />`,
   imports: [MatYearView],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -407,11 +407,10 @@ class StandardYearView {
 
 @Component({
   template: `
-    <mat-year-view
-      [activeDate]="activeDate"
+    <mat-year-view [activeDate]="activeDate"
       [dateFilter]="dateFilter"
       [minDate]="minDate"
-      [maxDate]="maxDate"></mat-year-view>`,
+      [maxDate]="maxDate" />`,
   imports: [MatYearView],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -431,7 +430,7 @@ class YearViewWithDateFilter {
 }
 
 @Component({
-  template: `<mat-year-view [activeDate]="activeDate" [dateClass]="dateClass"></mat-year-view>`,
+  template: `<mat-year-view [activeDate]="activeDate" [dateClass]="dateClass" />`,
   imports: [MatYearView],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

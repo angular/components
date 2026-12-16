@@ -1,10 +1,9 @@
-<ng-template [cdkPortalOutlet]="_calendarHeaderPortal"></ng-template>
+<ng-template [cdkPortalOutlet]="_calendarHeaderPortal" />
 
 <div class="mat-calendar-content" cdkMonitorSubtreeFocus tabindex="-1">
   @switch (currentView) {
     @case ('month') {
-        <mat-month-view
-            [(activeDate)]="activeDate"
+        <mat-month-view [(activeDate)]="activeDate"
             [selected]="selected"
             [dateFilter]="dateFilter"
             [maxDate]="maxDate"
@@ -17,31 +16,29 @@
             (_userSelection)="_dateSelected($event)"
             (dragStarted)="_dragStarted($event)"
             (dragEnded)="_dragEnded($event)"
-            [activeDrag]="_activeDrag"></mat-month-view>
+            [activeDrag]="_activeDrag" />
     }
 
     @case ('year') {
-        <mat-year-view
-            [(activeDate)]="activeDate"
+        <mat-year-view [(activeDate)]="activeDate"
             [selected]="selected"
             [dateFilter]="dateFilter"
             [maxDate]="maxDate"
             [minDate]="minDate"
             [dateClass]="dateClass"
             (monthSelected)="_monthSelectedInYearView($event)"
-            (selectedChange)="_goToDateInView($event, 'month')"></mat-year-view>
+            (selectedChange)="_goToDateInView($event, 'month')" />
     }
 
     @case ('multi-year') {
-        <mat-multi-year-view
-            [(activeDate)]="activeDate"
+        <mat-multi-year-view [(activeDate)]="activeDate"
             [selected]="selected"
             [dateFilter]="dateFilter"
             [maxDate]="maxDate"
             [minDate]="minDate"
             [dateClass]="dateClass"
             (yearSelected)="_yearSelectedInMultiYearView($event)"
-            (selectedChange)="_goToDateInView($event, 'year')"></mat-multi-year-view>
+            (selectedChange)="_goToDateInView($event, 'year')" />
     }
   }
 </div>

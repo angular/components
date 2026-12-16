@@ -134,7 +134,7 @@ describe('MatTabBody', () => {
 @Component({
   template: `
     <ng-template>Tab Body Content</ng-template>
-    <mat-tab-body [content]="content()!" [position]="position"></mat-tab-body>
+    <mat-tab-body [content]="content()!" [position]="position" />
   `,
   imports: [PortalModule, MatRippleModule, MatTabBody],
   changeDetection: ChangeDetectionStrategy.Eager,

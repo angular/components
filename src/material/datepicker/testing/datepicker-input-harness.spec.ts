@@ -211,7 +211,7 @@ describe('MatDatepickerInputHarness', () => {
         [disabled]="disabled"
         [required]="required"
         placeholder="Type a date">
-      <mat-datepicker #picker [touchUi]="touchUi"></mat-datepicker>
+      <mat-datepicker #picker [touchUi]="touchUi" />
     </mat-form-field>
 
     <input id="no-datepicker" [matDatepicker]="null!">

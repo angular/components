@@ -15,9 +15,8 @@
         ngOption
         #option="ngOption"
       >
-        <mat-pseudo-checkbox
-          [state]="option.selected() ? 'checked' : 'unchecked'"
-        ></mat-pseudo-checkbox>
+        <mat-pseudo-checkbox [state]="option.selected() ? 'checked' : 'unchecked'"
+         />
         <span>{{ fruit }}</span>
       </li>
     }

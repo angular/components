@@ -862,7 +862,7 @@ class MatTableWithWhenRowApp {
       <tr mat-footer-row *matFooterRowDef="columnsToRender"></tr>
     </table>
 
-    <mat-paginator [pageSize]="5"></mat-paginator>
+    <mat-paginator [pageSize]="5" />
   `,
   imports: [MatTableModule, MatPaginatorModule, MatSortModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -969,7 +969,7 @@ class MatTableWithSortApp implements OnInit {
       <tr mat-row *matRowDef="let row; columns: columnsToRender"></tr>
     </table>
 
-    <mat-paginator [pageSize]="5"></mat-paginator>
+    <mat-paginator [pageSize]="5" />
   `,
   imports: [MatTableModule, MatPaginatorModule, MatSortModule],
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -1047,10 +1047,10 @@ class TableWithNgContainerRow {
         <mat-cell *matCellDef="let row"> fourth_row </mat-cell>
       </ng-container>
 
-      <mat-header-row *matHeaderRowDef="columnsToRender"></mat-header-row>
-      <mat-row *matRowDef="let row; columns: columnsToRender"></mat-row>
+      <mat-header-row *matHeaderRowDef="columnsToRender" />
+      <mat-row *matRowDef="let row; columns: columnsToRender" />
       <div *matNoDataRow>No data</div>
-      <mat-footer-row *matFooterRowDef="columnsToRender"></mat-footer-row>
+      <mat-footer-row *matFooterRowDef="columnsToRender" />
     </mat-table>
   `,
   imports: [MatTableModule, MatPaginatorModule, MatSortModule],

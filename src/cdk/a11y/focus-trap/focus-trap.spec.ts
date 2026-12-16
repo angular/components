@@ -483,7 +483,7 @@ class FocusTrapWithoutFocusableElements {
 @Component({
   template: `
     <div class="portal-outlet">
-      <ng-template cdkPortalOutlet></ng-template>
+      <ng-template cdkPortalOutlet />
     </div>
 
     <ng-template #template>

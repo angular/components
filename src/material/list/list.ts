@@ -31,7 +31,7 @@ export const MAT_LIST = new InjectionToken<MatList>('MatList');
 @Component({
   selector: 'mat-list',
   exportAs: 'matList',
-  template: '<ng-content></ng-content>',
+  template: '<ng-content />',
   host: {
     'class': 'mat-mdc-list mat-mdc-list-base mdc-list',
   },

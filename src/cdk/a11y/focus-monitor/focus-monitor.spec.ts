@@ -910,7 +910,7 @@ class ComplexComponentWithMonitorSubtreeFocus {}
 class ComplexComponentWithMonitorSubtreeFocusAndMonitorElementFocus {}
 
 @Component({
-  template: `<ng-container cdkMonitorElementFocus></ng-container>`,
+  template: `<ng-container cdkMonitorElementFocus />`,
   imports: [A11yModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })

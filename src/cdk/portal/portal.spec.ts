@@ -865,7 +865,7 @@ class HighlightDirective {
 /** Simple component for testing ComponentPortal. */
 @Component({
   selector: 'pizza-msg',
-  template: '<p>Pizza</p><p>{{snack}}</p><ng-content></ng-content>',
+  template: '<p>Pizza</p><p>{{snack}}</p><ng-content />',
   imports: [PortalModule],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
@@ -918,15 +918,15 @@ class ArbitraryViewContainerRefComponent {
   selector: 'portal-test',
   template: `
   <div class="portal-container">
-    <ng-template [cdkPortalOutlet]="selectedPortal" (attached)="attachedSpy($event)"></ng-template>
+    <ng-template [cdkPortalOutlet]="selectedPortal" (attached)="attachedSpy($event)" />
   </div>
 
-  <ng-container #alternateContainer></ng-container>
+  <ng-container #alternateContainer />
 
   <ng-template cdkPortal>Cake</ng-template>
 
   <div *cdkPortal>Pie</div>
-  <ng-template cdkPortal let-data> {{fruit}} - {{ data?.status }}! <pizza-msg></pizza-msg></ng-template>
+  <ng-template cdkPortal let-data> {{fruit}} - {{ data?.status }}! <pizza-msg /></ng-template>
 
   <ng-template cdkPortal>
     <ul>
@@ -936,7 +936,7 @@ class ArbitraryViewContainerRefComponent {
     </ul>
   </ng-template>
 
-  <ng-template #templateRef let-data> {{fruit}} - {{ data?.status }}! <pizza-msg></pizza-msg></ng-template>
+  <ng-template #templateRef let-data> {{fruit}} - {{ data?.status }}! <pizza-msg /></ng-template>
 
   <div class="dom-portal-parent">
     <div #domPortalContent>
@@ -983,7 +983,7 @@ class PortalTestApp {
 @Component({
   template: `
     <div class="portal-container">
-      <ng-template cdkPortalOutlet></ng-template>
+      <ng-template cdkPortalOutlet />
     </div>
   `,
   imports: [CdkPortalOutlet],

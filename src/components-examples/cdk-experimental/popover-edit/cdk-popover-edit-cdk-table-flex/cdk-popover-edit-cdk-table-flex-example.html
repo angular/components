@@ -76,6 +76,6 @@
     <cdk-cell *cdkCellDef="let element"> {{element.symbol}} </cdk-cell>
   </ng-container>
 
-  <cdk-header-row *cdkHeaderRowDef="displayedColumns"></cdk-header-row>
-  <cdk-row *cdkRowDef="let row; columns: displayedColumns;"></cdk-row>
+  <cdk-header-row *cdkHeaderRowDef="displayedColumns" />
+  <cdk-row *cdkRowDef="let row; columns: displayedColumns;" />
 </cdk-table>

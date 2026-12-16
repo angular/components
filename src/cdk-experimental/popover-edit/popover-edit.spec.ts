@@ -1002,7 +1002,7 @@ class ElementDataSource extends DataSource<PeriodicElement> {
         </cdk-cell>
       </ng-container>
 
-      <cdk-row *cdkRowDef="let row; columns: displayedColumns;"></cdk-row>
+      <cdk-row *cdkRowDef="let row; columns: displayedColumns;" />
     </cdk-table>
   </div>
   `,

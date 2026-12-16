@@ -1,6 +1,6 @@
 Selected: {{selected}}
 <table class="example-table" mat-table [dataSource]="dataSource" matSelection [matSelectionMultiple]="true" (matSelectionChange)="selectionChanged($event)">
-    <mat-selection-column name="select"></mat-selection-column>
+    <mat-selection-column name="select" />
     <!-- Position Column -->
     <ng-container matColumnDef="position">
       <th mat-header-cell *matHeaderCellDef> No. </th>
