@@ -1,3 +1,17 @@
+<a name="22.3.4"></a>
+# 22.3.4 "terbium-throne" (2026-12-16)
+### aria
+| Commit | Type | Description |
+| -- | -- | -- |
+| [a762c6a5b](https://github.com/angular/components/commit/a762c6a5bd90f595af45b8ad48ad937d6e7ec0cf) | fix | **grid:** select composed cells when clicking child content ([#34075](https://github.com/angular/components/pull/34075)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [a5c616914](https://github.com/angular/components/commit/a5c61691432b5da6cc2d583aba934e131230c758) | fix | **expansion:** resolve safari 27.3 issue |
+| [eb15d23ca](https://github.com/angular/components/commit/eb15d23ca82ce9cddb6e8093401655c825256231) | fix | **stepper:** resolve safari 27.3 issue |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
 <a name="22.3.3"></a>
 # 22.3.3 "palladium-panda" (2026-12-10)
 ### aria
