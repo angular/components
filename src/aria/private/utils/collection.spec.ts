@@ -86,6 +86,82 @@ describe('SortedCollection with real directives', () => {
   });
 });
 
+describe('SortedCollection lazy sorting', () => {
+  it('should sort lazily once on read when registering many items', () => {
+    const collection = new SortedCollection<HasElement & {value: number}>();
+    const container = document.createElement('div');
+    const items = Array.from({length: 100}, (_, value) => ({
+      element: container.appendChild(document.createElement('div')),
+      value,
+    }));
+    const spy = spyOn(Node.prototype, 'compareDocumentPosition').and.callThrough();
+
+    for (const item of [...items].reverse()) {
+      collection.register(item);
+    }
+
+    expect(spy).not.toHaveBeenCalled();
+    expect(collection.orderedItems().map(item => item.value)).toEqual(
+      items.map(item => item.value),
+    );
+    expect(spy.calls.count()).toBeLessThan(1000);
+
+    // Subsequent reads should return the cached array without re-sorting.
+    const callCountAfterFirstRead = spy.calls.count();
+    expect(collection.orderedItems().length).toBe(100);
+    expect(spy.calls.count()).toBe(callCountAfterFirstRead);
+  });
+
+  it('should sort lazily without DOM comparisons when clearing all items', () => {
+    const collection = new SortedCollection<HasElement & {value: number}>();
+    const container = document.createElement('div');
+    const items = Array.from({length: 100}, (_, value) => ({
+      element: container.appendChild(document.createElement('div')),
+      value,
+    }));
+
+    for (const item of items) {
+      collection.register(item);
+    }
+    expect(collection.orderedItems().length).toBe(100);
+
+    const spy = spyOn(Node.prototype, 'compareDocumentPosition').and.callThrough();
+
+    for (const item of items) {
+      collection.unregister(item);
+    }
+
+    expect(collection.orderedItems()).toEqual([]);
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it('should stay ordered when DOM nodes are reordered before registering a new item', () => {
+    const collection = new SortedCollection<HasElement & {value: string}>();
+    const container = document.createElement('div');
+    const items = ['A', 'B', 'C'].map(value => ({
+      element: container.appendChild(document.createElement('div')),
+      value,
+    }));
+
+    for (const item of items) {
+      collection.register(item);
+    }
+    expect(collection.orderedItems().map(item => item.value)).toEqual(['A', 'B', 'C']);
+
+    // Reorder existing nodes synchronously before any MutationObserver callback runs,
+    // then register a new item.
+    container.appendChild(items[1].element);
+    container.appendChild(items[0].element);
+    const itemD = {
+      element: container.appendChild(document.createElement('div')),
+      value: 'D',
+    };
+    collection.register(itemD);
+
+    expect(collection.orderedItems().map(item => item.value)).toEqual(['C', 'B', 'A', 'D']);
+  });
+});
+
 @Component({
   selector: 'testCollection',
   template: '<ng-content />',

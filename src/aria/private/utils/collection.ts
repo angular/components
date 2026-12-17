@@ -6,7 +6,7 @@
  * found in the LICENSE file at https://angular.dev/license
  */
 
-import {signal, Signal} from '@angular/core';
+import {computed, signal, Signal} from '@angular/core';
 import {sortDirectives, HasElement} from './element';
 
 /**
@@ -18,22 +18,30 @@ import {sortDirectives, HasElement} from './element';
  */
 export class SortedCollection<T extends HasElement> {
   private readonly _items = new Set<T>();
-  private readonly _sortedItems = signal<T[]>([]);
+  private readonly _version = signal(0);
   private _observer?: MutationObserver;
 
-  readonly orderedItems: Signal<T[]> = this._sortedItems.asReadonly();
+  readonly orderedItems: Signal<T[]> = computed(
+    () => {
+      this._version();
+      return this._getSortedItems();
+    },
+    {
+      equal: (a, b) => a.length === b.length && a.every((item, i) => item === b[i]),
+    },
+  );
 
   register(item: T) {
     if (!this._items.has(item)) {
       this._items.add(item);
-      this._sortedItems.set(this._getSortedItems());
+      this._version.update(v => v + 1);
     }
   }
 
   unregister(item: T) {
     if (this._items.has(item)) {
       this._items.delete(item);
-      this._sortedItems.set(this._getSortedItems());
+      this._version.update(v => v + 1);
     }
   }
 
@@ -43,15 +51,7 @@ export class SortedCollection<T extends HasElement> {
       const hasStructuralChange = mutations.some(m => m.addedNodes.length || m.removedNodes.length);
 
       if (hasStructuralChange) {
-        const newItems = this._getSortedItems();
-        const currentItems = this._sortedItems();
-        const hasChanged =
-          newItems.length !== currentItems.length ||
-          newItems.some((item, index) => currentItems[index] !== item);
-
-        if (hasChanged) {
-          this._sortedItems.set(newItems);
-        }
+        this._version.update(v => v + 1);
       }
     });
 
