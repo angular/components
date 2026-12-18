@@ -126,7 +126,7 @@
     "postcss-scss": "^4.0.4",
     "prettier": "^3.5.3",
     "protractor": "^7.0.0",
-    "rollup": "^4.52.3",
+    "rollup": "^5.0.0",
     "rollup-plugin-dts": "6.5.1",
     "rollup-plugin-sourcemaps2": "0.5.10",
     "sass": "^1.99.0",
