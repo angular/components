@@ -144,6 +144,12 @@ export class MatListOption extends MatListItemBase implements ListOption, OnInit
     }
 
     this._value = newValue;
+
+    // Select the option if its new value is one that the list is expected to have selected.
+    // There's nothing to report to the model since it has the value already.
+    if (this._inputsInitialized && this._isInListValue()) {
+      this._setSelected(true);
+    }
   }
   private _value: any;
 
@@ -172,9 +178,7 @@ export class MatListOption extends MatListItemBase implements ListOption, OnInit
   private _inputsInitialized = false;
 
   ngOnInit() {
-    const list = this._selectionList;
-
-    if (list._value && list._value.some(value => list.compareWith(this._value, value))) {
+    if (this._isInListValue()) {
       this._setSelected(true);
     }
 
@@ -192,6 +196,12 @@ export class MatListOption extends MatListItemBase implements ListOption, OnInit
       }
     });
     this._inputsInitialized = true;
+  }
+
+  /** Whether the value of the option is part of the value of the selection list. */
+  private _isInListValue(): boolean {
+    const list = this._selectionList;
+    return !!list._value?.some(value => list.compareWith(this._value, value));
   }
 
   override ngOnDestroy(): void {
