@@ -1171,6 +1171,35 @@ describe('MatTooltip', () => {
         .withContext('Expected tooltip hidden when scrolled out of view, after throttle limit')
         .toBe(false);
     });
+
+    it('should not hide tooltip when message is updated inside a narrow scrollable container', async () => {
+      const narrowFixture = TestBed.createComponent(NarrowScrollableTooltipDemo);
+      narrowFixture.detectChanges();
+      const narrowButton = narrowFixture.debugElement.query(By.css('button'))!;
+      const narrowTooltip = narrowButton.injector.get<MatTooltip>(MatTooltip);
+      const hideSpy = spyOn(narrowTooltip, 'hide').and.callThrough();
+
+      assertTooltipInstance(narrowTooltip, false);
+
+      narrowTooltip.show();
+      narrowFixture.detectChanges();
+      await wait(0);
+
+      expect(narrowTooltip._isTooltipVisible())
+        .withContext('Expected tooltip to be initially visible')
+        .toBe(true);
+
+      narrowTooltip.message =
+        'updated tooltip message that is much longer and extends past the scrollable parent';
+      narrowFixture.detectChanges();
+      await wait(0);
+      await wait(0);
+
+      expect(hideSpy).not.toHaveBeenCalled();
+      expect(narrowTooltip._isTooltipVisible())
+        .withContext('Expected tooltip to remain visible after message update')
+        .toBe(true);
+    });
   });
 
   describe('with OnPush', () => {
@@ -1566,6 +1595,23 @@ class ScrollableTooltipDemo {
     // The notification should be picked up by the service.
     dispatchFakeEvent(scrollingContainerEl, 'scroll');
   }
+}
+
+@Component({
+  template: `
+    <div cdkScrollable style="width: 48px; height: 160px; overflow: auto;">
+      <button
+        style="display: block; margin: 8px auto; width: 32px;"
+        [matTooltip]="message"
+        [matTooltipPosition]="position"
+        [matTooltipHideDelay]="100000">B</button>
+    </div>`,
+  imports: [MatTooltipModule, OverlayModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class NarrowScrollableTooltipDemo {
+  position: TooltipPosition = 'below';
+  message: string = 'Ok';
 }
 
 @Component({
