@@ -300,6 +300,81 @@ export function defineCommonDropListTests(config: {
       ]);
     });
 
+    it('should restore the DOM in the change detection cycle that renders the drop', async () => {
+      const fixture = createComponent(DraggableInDropZone);
+      fixture.detectChanges();
+      const dragItems = fixture.componentInstance.dragItems;
+      const firstItem = dragItems.first;
+      const list = fixture.nativeElement.querySelector('.drop-list') as HTMLElement;
+      const thirdItemRect = dragItems.toArray()[2].element.nativeElement.getBoundingClientRect();
+      const stateWhenDropped: {placeholder?: Element | null; parent?: Node | null} = {};
+
+      fixture.componentInstance.droppedSpy.and.callFake((event: CdkDragDrop<any>) => {
+        // Capture the state of the DOM at the time the consumer's handler runs.
+        stateWhenDropped.placeholder = list.querySelector('.cdk-drag-placeholder');
+        stateWhenDropped.parent = firstItem.element.nativeElement.parentNode;
+        moveItemInArray(fixture.componentInstance.items, event.previousIndex, event.currentIndex);
+      });
+
+      dragElementViaMouse(
+        fixture,
+        firstItem.element.nativeElement,
+        thirdItemRect.left + 1,
+        thirdItemRect.top + 1,
+      );
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.droppedSpy).toHaveBeenCalledTimes(1);
+
+      // The DOM is still in its dragging state while the consumer handles the drop. It is
+      // restored in the same change detection cycle that renders the consumer's changes, so the
+      // dropped item never shows up at its old position in between.
+      expect(stateWhenDropped.placeholder).toBeTruthy();
+      expect(stateWhenDropped.parent).not.toBe(list);
+      expect(list.querySelector('.cdk-drag-placeholder')).toBeNull();
+      expect(firstItem.element.nativeElement.parentNode).toBe(list);
+      expect(firstItem.element.nativeElement.style.position).toBeFalsy();
+      expect(dragItems.map(drag => drag.element.nativeElement.textContent!.trim())).toEqual([
+        'One',
+        'Two',
+        'Zero',
+        'Three',
+      ]);
+    });
+
+    it('should apply the pending DOM changes if a new drag starts before change detection', async () => {
+      const fixture = createComponent(DraggableInDropZone);
+      fixture.detectChanges();
+      const dragItems = fixture.componentInstance.dragItems.toArray();
+      const list = fixture.nativeElement.querySelector('.drop-list') as HTMLElement;
+      const [firstItem, secondItem, thirdItem] = dragItems;
+      const thirdItemRect = thirdItem.element.nativeElement.getBoundingClientRect();
+
+      startDraggingViaMouse(fixture, firstItem.element.nativeElement);
+      dispatchMouseEvent(document, 'mousemove', thirdItemRect.left + 1, thirdItemRect.top + 1);
+      fixture.detectChanges();
+      dispatchMouseEvent(document, 'mouseup', thirdItemRect.left + 1, thirdItemRect.top + 1);
+
+      // Let the drop sequence finish without running change detection.
+      await Promise.resolve();
+
+      expect(fixture.componentInstance.droppedSpy).toHaveBeenCalledTimes(1);
+      expect(list.querySelector('.cdk-drag-placeholder')).toBeTruthy();
+
+      startDraggingViaMouse(fixture, secondItem.element.nativeElement);
+
+      // Starting a new drag has to revert the DOM changes of the previous one first.
+      expect(firstItem.element.nativeElement.parentNode).toBe(list);
+      expect(firstItem.element.nativeElement.style.position).toBeFalsy();
+      expect(list.querySelectorAll('.cdk-drag-placeholder').length).toBe(1);
+      expect(list.querySelector('.cdk-drag-placeholder')).toBe(secondItem.getPlaceholderElement());
+
+      dispatchMouseEvent(document, 'mouseup');
+      await fixture.whenStable();
+      fixture.detectChanges();
+    });
+
     it('should expose whether an item was dropped over a container', async () => {
       const fixture = createComponent(DraggableInDropZone);
       fixture.detectChanges();
@@ -1233,6 +1308,7 @@ export function defineCommonDropListTests(config: {
         .toBeTruthy();
 
       await wait(500);
+      await fixture.whenStable();
 
       expect(preview.parentNode)
         .withContext('Expected preview to be removed from the DOM if the transition timed out')
@@ -1374,6 +1450,7 @@ export function defineCommonDropListTests(config: {
         .toBeTruthy();
 
       await wait(1000);
+      await fixture.whenStable();
 
       expect(preview.parentNode)
         .withContext(

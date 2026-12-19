@@ -363,6 +363,8 @@ export class DragDropModule {
 
 // @public
 export class DragDropRegistry implements OnDestroy {
+    _addPendingTask(): () => void;
+    _flushBeforeRenderCallbacks(): void;
     getDragDirectiveForNode(node: Node): CdkDrag | null;
     isDragging(drag: DragRef): boolean;
     // (undocumented)
@@ -375,6 +377,7 @@ export class DragDropRegistry implements OnDestroy {
     removeDirectiveNode(node: Node): void;
     removeDragItem(drag: DragRef): void;
     removeDropContainer(drop: DropListRef): void;
+    _runBeforeNextRender(callback: () => void): () => void;
     scrolled(shadowRoot?: DocumentOrShadowRoot | null): Observable<Event>;
     startDragging(drag: DragRef, event: TouchEvent | MouseEvent): void;
     stopDragging(drag: DragRef): void;
