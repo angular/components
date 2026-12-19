@@ -541,7 +541,8 @@ export class CdkVirtualScrollViewport extends CdkVirtualScrollable implements On
       // bypassSecurityTrustStyle is banned in Google. However the value is safe, it's composed of
       // string literals, a variable that can only be 'X' or 'Y', and user input that is run through
       // the `Number` function first to coerce it to a numeric value.
-      this._contentWrapper.nativeElement.style.transform = this._renderedContentTransform!;
+      const transform = this._renderedContentTransform!;
+      this._contentWrapper.nativeElement.style.transform = transform;
       this._renderedContentOffsetSubject.next(this.getOffsetToRenderedContentStart());
 
       afterNextRender(
@@ -551,6 +552,12 @@ export class CdkVirtualScrollViewport extends CdkVirtualScrollable implements On
           this._runAfterChangeDetection = [];
           for (const fn of runAfterChangeDetection) {
             fn();
+          }
+
+          // The offset can be changed while we're still in the process of running change detection,
+          // in which case another pass isn't scheduled. Schedule one so it gets written to the DOM.
+          if (this._renderedContentTransform !== transform) {
+            this._markChangeDetectionNeeded();
           }
         },
         {injector: this._injector},
