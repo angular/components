@@ -46,7 +46,6 @@ minimumReleaseAgeExclude:
   - '@angular/*'
   - '@ngtools/webpack'
   - '@schematics/*'
-  - 'ng-packagr'
 overrides:
   typescript: 6.0.2
   protobufjs: 8.8.1
