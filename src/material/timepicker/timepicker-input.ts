@@ -271,12 +271,18 @@ export class MatTimepickerInput<D>
       return;
     }
 
-    const target = _getEventTarget(event) as Node | null;
-    const overlayHost = this.timepicker()._getOverlayHost();
+    const target = _getEventTarget(event) as HTMLElement | null;
 
-    if (!target || !overlayHost || !overlayHost.contains(target)) {
-      this.timepicker().open();
+    if (
+      target &&
+      (target.tagName === 'MAT-OPTION' ||
+        target.classList.contains('cdk-overlay-backdrop') ||
+        target.closest('.mat-timepicker-panel'))
+    ) {
+      return;
     }
+
+    this.timepicker().open();
   };
 
   /** Handles the `input` event. */
