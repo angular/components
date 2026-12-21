@@ -525,6 +525,11 @@ describe('NativeDateAdapter', () => {
     expect(adapter.getSeconds(result)).toBe(0);
   });
 
+  it('should distinguish midnight from noon', () => {
+    expect(adapter.getHours(adapter.parseTime('12:00 AM')!)).toBe(0);
+    expect(adapter.getHours(adapter.parseTime('12:00 PM')!)).toBe(12);
+  });
+
   it('should parse a 12-hour time string with seconds', () => {
     const result = adapter.parseTime('2:52:46 PM')!;
     expect(result).toBeTruthy();
@@ -582,6 +587,7 @@ describe('NativeDateAdapter', () => {
   it('should return an invalid date when parsing invalid time string', () => {
     expect(adapter.isValid(adapter.parseTime('abc')!)).toBe(false);
     expect(adapter.isValid(adapter.parseTime('123')!)).toBe(false);
+    expect(adapter.isValid(adapter.parseTime('14:52 AM')!)).toBe(false);
     expect(adapter.isValid(adapter.parseTime('14:52 PM')!)).toBe(false);
     expect(adapter.isValid(adapter.parseTime('24:05')!)).toBe(false);
     expect(adapter.isValid(adapter.parseTime('00:61:05')!)).toBe(false);
