@@ -1711,6 +1711,16 @@ describe('MatSelectionList with forms', () => {
       expect(component.control.value).toEqual([5]);
     });
 
+    it('should not throw if the value of the list is not an array', async () => {
+      const {component, render, options} = await setup();
+      component.control.setValue(new Set([5]) as any);
+      await render();
+      component.values[1] = 5;
+      await render();
+
+      expect(options()).toEqual([false, false]);
+    });
+
     it('should keep deselecting a selected option when its value changes', async () => {
       const {component, render, options} = await setup();
       component.control.setValue([1]);

@@ -201,7 +201,9 @@ export class MatListOption extends MatListItemBase implements ListOption, OnInit
   /** Whether the value of the option is part of the value of the selection list. */
   private _isInListValue(): boolean {
     const list = this._selectionList;
-    return !!list._value?.some(value => list.compareWith(this._value, value));
+    return (
+      Array.isArray(list._value) && list._value.some(value => list.compareWith(this._value, value))
+    );
   }
 
   override ngOnDestroy(): void {
