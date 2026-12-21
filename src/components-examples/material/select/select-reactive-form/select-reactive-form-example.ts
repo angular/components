@@ -1,15 +1,11 @@
 import {Component} from '@angular/core';
-import {FormControl, FormGroup, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatInputModule} from '@angular/material/input';
 import {MatSelectModule} from '@angular/material/select';
 import {MatFormFieldModule} from '@angular/material/form-field';
 
 interface Food {
-  value: string;
-  viewValue: string;
-}
-
-interface Car {
   value: string;
   viewValue: string;
 }
@@ -20,7 +16,13 @@ interface Car {
 @Component({
   selector: 'select-reactive-form-example',
   templateUrl: 'select-reactive-form-example.html',
-  imports: [FormsModule, ReactiveFormsModule, MatFormFieldModule, MatSelectModule, MatInputModule],
+  imports: [
+    ReactiveFormsModule,
+    MatCheckboxModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatInputModule,
+  ],
 })
 export class SelectReactiveFormExample {
   foods: Food[] = [
@@ -28,15 +30,9 @@ export class SelectReactiveFormExample {
     {value: 'pizza-1', viewValue: 'Pizza'},
     {value: 'tacos-2', viewValue: 'Tacos'},
   ];
-  cars: Car[] = [
-    {value: 'volvo', viewValue: 'Volvo'},
-    {value: 'saab', viewValue: 'Saab'},
-    {value: 'mercedes', viewValue: 'Mercedes'},
-  ];
-  foodControl = new FormControl(this.foods[2].value);
-  carControl = new FormControl(this.cars[1].value);
+  showSelection = new FormControl(false, {nonNullable: true});
   form = new FormGroup({
-    food: this.foodControl,
-    car: this.carControl,
+    food: new FormControl(this.foods[1].value),
+    nativeFood: new FormControl(this.foods[1].value),
   });
 }
