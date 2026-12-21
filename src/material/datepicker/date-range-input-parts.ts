@@ -158,7 +158,18 @@ abstract class MatDateRangeInputPartBase<D>
 
   /** Handles `input` events on the input element. */
   override _onInput(event: Event) {
+    const wasInvalid = this._model && !this._model.isValid();
     super._onInput(event);
+
+    // Typing can clear a range error on the other input. Revalidating an already valid
+    // control would emit an unnecessary valueChanges event.
+    if (wasInvalid && this._model?.isValid()) {
+      const opposite = this._getOppositeInput();
+      if (opposite && !opposite.ngControl?.valid) {
+        opposite._validatorOnChange();
+      }
+    }
+
     this._rangeInput._handleChildValueChange();
   }
 
@@ -192,13 +203,14 @@ abstract class MatDateRangeInputPartBase<D>
 
   protected override _assignValueProgrammatically(value: D | null, reformat: boolean) {
     super._assignValueProgrammatically(value, reformat);
-    const opposite = (
-      this === (this._rangeInput._startInput as MatDateRangeInputPartBase<D>)
-        ? this._rangeInput._endInput
-        : this._rangeInput._startInput
-    ) as MatDateRangeInputPartBase<D> | undefined;
-    opposite?._validatorOnChange();
+    this._getOppositeInput()?._validatorOnChange();
     this._rawValue.set(this._elementRef.nativeElement.value);
+  }
+
+  private _getOppositeInput(): MatDateRangeInputPartBase<D> | undefined {
+    return this === (this._rangeInput._startInput as MatDateRangeInputPartBase<D>)
+      ? this._rangeInput._endInput
+      : this._rangeInput._startInput;
   }
 
   protected override _formatValue(value: D | null) {
