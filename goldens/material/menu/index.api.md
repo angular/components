@@ -200,6 +200,7 @@ export class MatMenuItem implements FocusableOption, AfterViewInit, OnDestroy {
     ngOnDestroy(): void;
     // (undocumented)
     _parentMenu?: MatMenuPanel<MatMenuItem> | null | undefined;
+    _preventDisabledLink(event: Event): void;
     role: 'menuitem' | 'menuitemradio' | 'menuitemcheckbox';
     // (undocumented)
     _setHighlighted(isHighlighted: boolean): void;
