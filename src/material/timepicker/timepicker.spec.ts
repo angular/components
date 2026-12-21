@@ -1116,6 +1116,18 @@ describe('MatTimepicker', () => {
       expectSameTime(control.value, createTime(12, 10));
     });
 
+    it('should report a parse error for a 24-hour time with an AM suffix', () => {
+      const fixture = TestBed.createComponent(TimepickerWithForms);
+      const control = fixture.componentInstance.control;
+      const input = getInput(fixture);
+      fixture.detectChanges();
+
+      typeInElement(input, '14:52 AM');
+      fixture.detectChanges();
+
+      expect(control.errors?.['matTimepickerParse']?.text).toBe('14:52 AM');
+    });
+
     it('should set an error if the user enters a time earlier than the minimum', async () => {
       const fixture = TestBed.createComponent(TimepickerWithForms);
       const control = fixture.componentInstance.control;
