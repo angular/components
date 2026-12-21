@@ -999,6 +999,32 @@ describe('MatSelect', () => {
             .toBe(false);
         });
 
+        it('should expose the initial selection on first open and during navigation', async () => {
+          const fixture = createComponent(BasicSelectOnPushPreselected);
+          await fixture.whenRenderingDone();
+
+          select.focus();
+          dispatchKeyboardEvent(select, 'keydown', SPACE);
+          fixture.detectChanges();
+
+          const options = getOverlayHost(fixture)!.querySelectorAll('mat-option');
+          expect(select.getAttribute('aria-activedescendant')).toBe(options[1].id);
+          expect(options[1].getAttribute('aria-selected')).toBe('true');
+
+          dispatchKeyboardEvent(select, 'keydown', DOWN_ARROW);
+          fixture.detectChanges();
+
+          expect(select.getAttribute('aria-activedescendant')).toBe(options[2].id);
+          expect(options[2].getAttribute('aria-selected')).toBe('false');
+          expect(options[1].getAttribute('aria-selected')).toBe('true');
+
+          dispatchKeyboardEvent(select, 'keydown', UP_ARROW);
+          fixture.detectChanges();
+
+          expect(select.getAttribute('aria-activedescendant')).toBe(options[1].id);
+          expect(options[1].getAttribute('aria-selected')).toBe('true');
+        });
+
         it('should set aria-activedescendant based on the focused option', () => {
           const fixture = createComponent(BasicSelect);
           const host = fixture.debugElement.query(By.css('mat-select'))!.nativeElement;
