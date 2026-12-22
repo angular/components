@@ -41,6 +41,15 @@ describe('Material tree schematic', () => {
     expect(moduleContent).toContain('MatButtonModule');
   });
 
+  it('should generate an accessible expandable node', async () => {
+    const app = await createTestApp(runner);
+    const tree = await runner.runSchematic('tree', baseOptions, app);
+    const template = getFileContent(tree, '/projects/material/src/app/foo/foo.component.html');
+
+    expect(template).toMatch(/<mat-tree-node[^>]*\sisExpandable>/);
+    expect(template).toMatch(/<button[^>]*matTreeNodeToggle[^>]*tabindex="-1"/);
+  });
+
   it('should throw if no name has been specified', async () => {
     const appTree = await createTestApp(runner);
 
