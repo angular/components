@@ -141,18 +141,16 @@ export class DomPortalOutlet extends BasePortalOutlet {
    */
   override attachDomPortal = (portal: DomPortal) => {
     const element = portal.element;
+
     if (element.parentNode) {
       // Anchor used to save the element's previous position so
       // that we can restore it when the portal is detached.
       const anchorNode = this.outletElement.ownerDocument.createComment('dom-portal');
-  
-      element.parentNode!.insertBefore(anchorNode, element);
-  
+      element.parentNode.insertBefore(anchorNode, element);
+
       super.setDisposeFn(() => {
         // We can't use `replaceWith` here because IE doesn't support it.
-        if (anchorNode.parentNode) {
-          anchorNode.parentNode.replaceChild(element, anchorNode);
-        }
+        anchorNode.parentNode?.replaceChild(element, anchorNode);
       });
     }
 
