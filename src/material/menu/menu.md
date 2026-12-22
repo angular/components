@@ -49,6 +49,12 @@ that should trigger the sub-menu:
               "file": "menu-nested-example.html",
               "region": "sub-menu"}) -->
 
+If the structure of the menu comes from data, such as a configuration file or an API response, you
+can create a component that renders a `mat-menu` and uses itself recursively for each sub-menu:
+
+<!-- example({"example": "menu-dynamic-nested",
+              "file": "dynamic-menu.html"}) -->
+
 ### Context menu
 A context menu is a menu that is triggered by right-clicking in a specific area, rather than
 clicking on a trigger element. It is re-positioned if the user right-clicks somewhere else in the
