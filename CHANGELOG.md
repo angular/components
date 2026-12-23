@@ -1,3 +1,29 @@
+<a name="22.4.0-next.4"></a>
+# 22.4.0-next.4 "curium-corn" (2026-12-23)
+### aria
+| Commit | Type | Description |
+| -- | -- | -- |
+| [02119a028](https://github.com/angular/components/commit/02119a0287dc64a896450eb44633e230504a90d1) | fix | **grid:** do not restore focus after it left the grid ([#34289](https://github.com/angular/components/pull/34289)) |
+### cdk
+| Commit | Type | Description |
+| -- | -- | -- |
+| [e7271965c](https://github.com/angular/components/commit/e7271965c70eab6442bfc87d4a48acd2b9e5ca2e) | feat | **portal:** allow detached DOM nodes to be used in DomPortal ([#34024](https://github.com/angular/components/pull/34024)) |
+| [9f954909e](https://github.com/angular/components/commit/9f954909e2a9d78e5b9340f4132adeee3739cb0c) | fix | **table:** describe the full data set to screen readers when virtual scrolling ([#34225](https://github.com/angular/components/pull/34225)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [813b0572b](https://github.com/angular/components/commit/813b0572b6c2b4402413d07914948748c424e490) | fix | **core:** reject hours above 12 with an AM or PM suffix ([#34304](https://github.com/angular/components/pull/34304)) |
+| [12166c2e9](https://github.com/angular/components/commit/12166c2e95ccc6f9b855a3518ebeb53d13032cc6) | fix | **list:** option not selected when its value changes to a selected one ([#34273](https://github.com/angular/components/pull/34273)) |
+| [f83e5703c](https://github.com/angular/components/commit/f83e5703c80f638e70ae6ab9d191eabc904dc9ff) | fix | **list:** use theme spacing for leading icons in RTL ([#34080](https://github.com/angular/components/pull/34080)) |
+| [4ae679b53](https://github.com/angular/components/commit/4ae679b5378ad9a193ec769f85a779b06dab7fbf) | fix | **menu:** prevent link actions on disabled anchor items ([#34297](https://github.com/angular/components/pull/34297)) |
+| [35136553f](https://github.com/angular/components/commit/35136553f636c21232f29194c75a3e070438d68a) | fix | **timepicker:** panel not closing when clicking option while animations are disabled ([#34302](https://github.com/angular/components/pull/34302)) |
+### multiple
+| Commit | Type | Description |
+| -- | -- | -- |
+| [1c82c475f](https://github.com/angular/components/commit/1c82c475f0a0193f6abe5a01acc2f781c7d1751c) | perf | lazily sort items in aria SortedCollection ([#34296](https://github.com/angular/components/pull/34296)) |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
 <a name="22.3.5"></a>
 # 22.3.5 "curium-curry" (2026-12-23)
 ### aria
