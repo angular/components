@@ -1,3 +1,28 @@
+<a name="22.3.5"></a>
+# 22.3.5 "curium-curry" (2026-12-23)
+### aria
+| Commit | Type | Description |
+| -- | -- | -- |
+| [d5c3adefb](https://github.com/angular/components/commit/d5c3adefb344e09036de52033944d2c7daf4b964) | fix | **grid:** do not restore focus after it left the grid ([#34289](https://github.com/angular/components/pull/34289)) |
+### cdk
+| Commit | Type | Description |
+| -- | -- | -- |
+| [4dac2c11c](https://github.com/angular/components/commit/4dac2c11c3c0fc930075d2af44af7080acf5dbb8) | fix | **table:** describe the full data set to screen readers when virtual scrolling ([#34225](https://github.com/angular/components/pull/34225)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [14657674c](https://github.com/angular/components/commit/14657674c4c8466a3335a5f85d76f990be98faf1) | fix | **core:** reject hours above 12 with an AM or PM suffix ([#34304](https://github.com/angular/components/pull/34304)) |
+| [e8a0635dd](https://github.com/angular/components/commit/e8a0635dde80a98db19c7f4f2c335d17b3f07eee) | fix | **list:** option not selected when its value changes to a selected one ([#34273](https://github.com/angular/components/pull/34273)) |
+| [a72f0a25c](https://github.com/angular/components/commit/a72f0a25c5bd77e21fddc7e8b0062efac43067c4) | fix | **list:** use theme spacing for leading icons in RTL ([#34080](https://github.com/angular/components/pull/34080)) |
+| [24bdb5317](https://github.com/angular/components/commit/24bdb53172cfee460dbd7c224e4e026f7879ae78) | fix | **menu:** prevent link actions on disabled anchor items ([#34297](https://github.com/angular/components/pull/34297)) |
+| [ed3eb5f0a](https://github.com/angular/components/commit/ed3eb5f0a5ede5160ae34b47d7c235d86f3decbf) | fix | **timepicker:** panel not closing when clicking option while animations are disabled ([#34302](https://github.com/angular/components/pull/34302)) |
+### multiple
+| Commit | Type | Description |
+| -- | -- | -- |
+| [ac29d5e22](https://github.com/angular/components/commit/ac29d5e22aad1a6f4d40834364f7d373ecc3947c) | perf | lazily sort items in aria SortedCollection ([#34296](https://github.com/angular/components/pull/34296)) |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
 <a name="22.3.4"></a>
 # 22.3.4 "terbium-throne" (2026-12-16)
 ### aria
