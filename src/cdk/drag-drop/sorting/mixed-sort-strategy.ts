@@ -233,7 +233,7 @@ export class MixedSortStrategy implements DropListSortStrategy {
   /** Used to notify the strategy that the scroll position has changed. */
   updateOnScroll(): void {
     this._activeItems.forEach(item => {
-      if (this._dragDropRegistry.isDragging(item)) {
+      if (item.isDragging()) {
         // We need to re-sort the item manually, because the pointer move
         // events won't be dispatched while the user is scrolling.
         item._sortFromLastPointerPosition();
