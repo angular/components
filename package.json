@@ -129,7 +129,7 @@
     "rollup": "^5.0.0",
     "rollup-plugin-dts": "6.5.1",
     "rollup-plugin-sourcemaps2": "0.5.10",
-    "sass": "^1.99.0",
+    "sass": "^2.0.0",
     "selenium-webdriver": "^3.6.0",
     "semver": "^7.3.5",
     "shelljs": "^0.10.0",
