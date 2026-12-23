@@ -368,7 +368,8 @@ export abstract class MatMenuTriggerBase implements OnDestroy {
       )
         .withLockedPosition()
         .withGrowAfterOpen()
-        .withTransformOriginOn('.mat-menu-panel, .mat-mdc-menu-panel'),
+        .withTransformOriginOn('.mat-menu-panel, .mat-mdc-menu-panel')
+        .withPopoverLocation('inline'),
       backdropClass: menu.backdropClass || 'cdk-overlay-transparent-backdrop',
       panelClass: menu.overlayPanelClass,
       scrollStrategy: this._scrollStrategy(),

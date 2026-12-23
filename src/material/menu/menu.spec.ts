@@ -10,7 +10,7 @@ import {
   RIGHT_ARROW,
   TAB,
 } from '@angular/cdk/keycodes';
-import {createCloseScrollStrategy, OverlayContainer} from '@angular/cdk/overlay';
+import {createCloseScrollStrategy} from '@angular/cdk/overlay';
 import {ScrollDispatcher, ViewportRuler} from '@angular/cdk/scrolling';
 import {
   ChangeDetectionStrategy,
@@ -57,7 +57,20 @@ import {
 const MENU_PANEL_TOP_PADDING = 8;
 
 describe('MatMenu', () => {
-  let overlayContainerElement: HTMLElement;
+  function getOverlayHost(fixture: ComponentFixture<unknown>): HTMLElement | null {
+    const hosts: NodeListOf<HTMLElement> =
+      fixture.nativeElement.querySelectorAll('.cdk-overlay-popover');
+    return (
+      Array.from(hosts).find(host => host.querySelector('.cdk-overlay-pane')?.childElementCount) ||
+      null
+    );
+  }
+
+  function getBackdrop(fixture: ComponentFixture<unknown>): HTMLElement | null {
+    return (
+      fixture.nativeElement.querySelector('.cdk-overlay-popover .cdk-overlay-backdrop') || null
+    );
+  }
 
   function wait(milliseconds: number) {
     return new Promise(resolve => setTimeout(resolve, milliseconds));
@@ -68,7 +81,6 @@ describe('MatMenu', () => {
       providers: [{provide: MATERIAL_ANIMATIONS, useValue: {animationsDisabled: true}}],
     });
 
-    overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
     window.scroll(0, 0);
   });
 
@@ -103,14 +115,14 @@ describe('MatMenu', () => {
   it('should open the menu as an idempotent operation', () => {
     const fixture = TestBed.createComponent(SimpleMenu);
     fixture.detectChanges();
-    expect(overlayContainerElement.textContent).toBe('');
+    expect(getOverlayHost(fixture)?.textContent || '').toBe('');
     expect(() => {
       fixture.componentInstance.trigger.openMenu();
       fixture.componentInstance.trigger.openMenu();
       fixture.detectChanges();
 
-      expect(overlayContainerElement.textContent).toContain('Item');
-      expect(overlayContainerElement.textContent).toContain('Disabled');
+      expect(getOverlayHost(fixture)?.textContent || '').toContain('Item');
+      expect(getOverlayHost(fixture)?.textContent || '').toContain('Disabled');
     }).not.toThrowError();
   });
 
@@ -119,12 +131,12 @@ describe('MatMenu', () => {
     fixture.detectChanges();
     fixture.componentInstance.trigger.openMenu();
 
-    const backdrop = <HTMLElement>overlayContainerElement.querySelector('.cdk-overlay-backdrop');
+    const backdrop = <HTMLElement>getBackdrop(fixture);
     backdrop.click();
     fixture.detectChanges();
     await wait(200);
 
-    expect(overlayContainerElement.textContent).toBe('');
+    expect(getOverlayHost(fixture)?.textContent || '').toBe('');
   });
 
   it('should be able to remove the backdrop', () => {
@@ -135,7 +147,7 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    expect(overlayContainerElement.querySelector('.cdk-overlay-backdrop')).toBeFalsy();
+    expect(getBackdrop(fixture)).toBeFalsy();
   });
 
   it('should set the correct aria-haspopup value on the trigger element', () => {
@@ -155,7 +167,7 @@ describe('MatMenu', () => {
     await wait(200);
 
     // Start off with a backdrop.
-    expect(overlayContainerElement.querySelector('.cdk-overlay-backdrop')).toBeTruthy();
+    expect(getBackdrop(fixture)).toBeTruthy();
 
     fixture.componentInstance.trigger.closeMenu();
     fixture.detectChanges();
@@ -170,7 +182,7 @@ describe('MatMenu', () => {
     fixture.detectChanges();
     await wait(200);
 
-    expect(overlayContainerElement.querySelector('.cdk-overlay-backdrop')).toBeFalsy();
+    expect(getBackdrop(fixture)).toBeFalsy();
   });
 
   it('should restore focus to the trigger when the menu was opened by keyboard', () => {
@@ -182,7 +194,7 @@ describe('MatMenu', () => {
     triggerEl.click();
     fixture.detectChanges();
 
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
+    expect(getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
 
     fixture.componentInstance.trigger.closeMenu();
     fixture.detectChanges();
@@ -203,7 +215,7 @@ describe('MatMenu', () => {
     triggerEl.click();
     fixture.detectChanges();
 
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
+    expect(getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
 
     fixture.componentInstance.trigger.closeMenu();
     fixture.detectChanges();
@@ -241,7 +253,7 @@ describe('MatMenu', () => {
     triggerEl.click();
     fixture.detectChanges();
 
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
+    expect(getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
 
     fixture.componentInstance.trigger.closeMenu();
     fixture.detectChanges();
@@ -259,7 +271,7 @@ describe('MatMenu', () => {
     triggerEl.click();
     fixture.detectChanges();
 
-    const items = overlayContainerElement.querySelectorAll<HTMLElement>(
+    const items = getOverlayHost(fixture)!.querySelectorAll<HTMLElement>(
       '.mat-mdc-menu-panel .mat-mdc-menu-item',
     );
 
@@ -281,7 +293,7 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const backdrop = <HTMLElement>overlayContainerElement.querySelector('.cdk-overlay-backdrop');
+    const backdrop = <HTMLElement>getBackdrop(fixture);
 
     expect(backdrop.classList).toContain('custom-backdrop');
   });
@@ -295,14 +307,13 @@ describe('MatMenu', () => {
         },
       ],
     });
-    overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
     const fixture = TestBed.createComponent(SimpleMenu);
 
     fixture.detectChanges();
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const overlayPane = <HTMLElement>overlayContainerElement.querySelector('.cdk-overlay-pane');
+    const overlayPane = <HTMLElement>getOverlayHost(fixture)?.querySelector('.cdk-overlay-pane');
 
     expect(overlayPane.classList).toContain('custom-panel-class');
   });
@@ -316,13 +327,12 @@ describe('MatMenu', () => {
         },
       ],
     });
-    overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
     const fixture = TestBed.createComponent(SimpleMenu);
     fixture.detectChanges();
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const overlayPane = <HTMLElement>overlayContainerElement.querySelector('.cdk-overlay-pane');
+    const overlayPane = <HTMLElement>getOverlayHost(fixture)?.querySelector('.cdk-overlay-pane');
 
     expect(overlayPane.classList).toContain('custom-panel-class-1');
     expect(overlayPane.classList).toContain('custom-panel-class-2');
@@ -337,7 +347,7 @@ describe('MatMenu', () => {
     triggerEl.click();
     fixture.detectChanges();
 
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
+    expect(getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
 
     fixture.componentInstance.trigger.closeMenu();
     fixture.detectChanges();
@@ -354,7 +364,7 @@ describe('MatMenu', () => {
     triggerEl.click();
     fixture.detectChanges();
 
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
+    expect(getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
 
     fixture.componentInstance.trigger.closeMenu();
     fixture.detectChanges();
@@ -376,7 +386,7 @@ describe('MatMenu', () => {
     triggerEl.click();
     fixture.detectChanges();
 
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel')!.scrollTop).toBe(0);
+    expect(getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!.scrollTop).toBe(0);
   });
 
   it('should set the proper focus origin when restoring focus after opening by keyboard', () => {
@@ -464,13 +474,13 @@ describe('MatMenu', () => {
     fixture.detectChanges();
     fixture.componentInstance.trigger.openMenu();
 
-    const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+    const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
     const event = dispatchKeyboardEvent(panel, 'keydown', ESCAPE);
 
     fixture.detectChanges();
     await wait(200);
 
-    expect(overlayContainerElement.textContent).toBe('');
+    expect(getOverlayHost(fixture)?.textContent || '').toBe('');
     expect(event.defaultPrevented).toBe(true);
   });
 
@@ -479,42 +489,49 @@ describe('MatMenu', () => {
     fixture.detectChanges();
     fixture.componentInstance.trigger.openMenu();
 
-    const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+    const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
     const event = createKeyboardEvent('keydown', ESCAPE, undefined, {alt: true});
 
     dispatchEvent(panel, event);
     fixture.detectChanges();
 
-    expect(overlayContainerElement.textContent).toBeTruthy();
+    expect(getOverlayHost(fixture)?.textContent || '').toBeTruthy();
     expect(event.defaultPrevented).toBe(false);
   });
 
   it('should open a custom menu', () => {
     const fixture = TestBed.createComponent(CustomMenu);
     fixture.detectChanges();
-    expect(overlayContainerElement.textContent).toBe('');
+    expect(getOverlayHost(fixture)?.textContent || '').toBe('');
     expect(() => {
       fixture.componentInstance.trigger.openMenu();
       fixture.componentInstance.trigger.openMenu();
 
-      expect(overlayContainerElement.textContent).toContain('Custom Menu header');
-      expect(overlayContainerElement.textContent).toContain('Custom Content');
+      expect(getOverlayHost(fixture)?.textContent || '').toContain('Custom Menu header');
+      expect(getOverlayHost(fixture)?.textContent || '').toContain('Custom Content');
     }).not.toThrowError();
+  });
+
+  it('should render the overlay next to the trigger', () => {
+    const fixture = TestBed.createComponent(SimpleMenu);
+    fixture.detectChanges();
+    const trigger = fixture.componentInstance.triggerEl.nativeElement;
+    fixture.componentInstance.trigger.openMenu();
+    fixture.detectChanges();
+
+    expect(getOverlayHost(fixture)).toBe(trigger.nextElementSibling as HTMLElement | null);
   });
 
   it('should set the panel direction based on the trigger direction', () => {
     TestBed.resetTestingModule().configureTestingModule({
       providers: [provideFakeDirectionality('rtl')],
     });
-    overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
     const fixture = TestBed.createComponent(SimpleMenu);
     fixture.detectChanges();
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const boundingBox = overlayContainerElement.querySelector(
-      '.cdk-overlay-connected-position-bounding-box',
-    )!;
+    const boundingBox = getOverlayHost(fixture)!;
     expect(boundingBox.getAttribute('dir')).toEqual('rtl');
   });
 
@@ -524,15 +541,12 @@ describe('MatMenu', () => {
       providers: [provideFakeDirectionality(dir)],
     });
     const fixture = TestBed.createComponent(SimpleMenu);
-    overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
     fixture.detectChanges();
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
     await wait(200);
 
-    let boundingBox = overlayContainerElement.querySelector(
-      '.cdk-overlay-connected-position-bounding-box',
-    )!;
+    let boundingBox = getOverlayHost(fixture)!;
     expect(boundingBox.getAttribute('dir')).toEqual('rtl');
 
     fixture.componentInstance.trigger.closeMenu();
@@ -544,9 +558,7 @@ describe('MatMenu', () => {
     fixture.detectChanges();
     await wait(200);
 
-    boundingBox = overlayContainerElement.querySelector(
-      '.cdk-overlay-connected-position-bounding-box',
-    )!;
+    boundingBox = getOverlayHost(fixture)!;
     expect(boundingBox.getAttribute('dir')).toEqual('ltr');
   });
 
@@ -559,7 +571,7 @@ describe('MatMenu', () => {
     fixture.detectChanges();
 
     const menuEl = fixture.debugElement.query(By.css('mat-menu'))!.nativeElement;
-    const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+    const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
 
     expect(menuEl.classList).not.toContain('custom-one');
     expect(menuEl.classList).not.toContain('custom-two');
@@ -583,7 +595,7 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const menuPanel = overlayContainerElement.querySelector('.mat-mdc-menu-panel');
+    const menuPanel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel');
 
     expect(menuPanel).withContext('Expected to find a menu panel.').toBeTruthy();
 
@@ -598,7 +610,7 @@ describe('MatMenu', () => {
     instance.trigger.openMenu();
     fixture.detectChanges();
 
-    const menuPanel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+    const menuPanel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
     expect(menuPanel.hasAttribute('aria-label')).toBe(false);
     expect(menuPanel.hasAttribute('aria-labelledby')).toBe(false);
     expect(menuPanel.hasAttribute('aria-describedby')).toBe(false);
@@ -631,7 +643,7 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const items = Array.from(overlayContainerElement.querySelectorAll('.mat-mdc-menu-item'));
+    const items = Array.from(getOverlayHost(fixture)!.querySelectorAll('.mat-mdc-menu-item'));
 
     expect(items.length).toBeGreaterThan(0);
     expect(items.every(item => item.getAttribute('role') === 'menuitem')).toBe(true);
@@ -643,7 +655,7 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const items = Array.from(overlayContainerElement.querySelectorAll('.mat-mdc-menu-item'));
+    const items = Array.from(getOverlayHost(fixture)!.querySelectorAll('.mat-mdc-menu-item'));
 
     expect(items.length).toBeGreaterThan(0);
     expect(items.every(item => item.getAttribute('role') === 'menuitemcheckbox')).toBe(true);
@@ -748,7 +760,6 @@ describe('MatMenu', () => {
         },
       ],
     });
-    overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
 
     const fixture = TestBed.createComponent(SimpleMenu);
     fixture.detectChanges();
@@ -855,34 +866,34 @@ describe('MatMenu', () => {
   it('should be able to swap out a menu after the first time it is opened', async () => {
     const fixture = TestBed.createComponent(DynamicPanelMenu);
     fixture.detectChanges();
-    expect(overlayContainerElement.textContent).toBe('');
+    expect(getOverlayHost(fixture)?.textContent || '').toBe('');
 
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    expect(overlayContainerElement.textContent).toContain('One');
-    expect(overlayContainerElement.textContent).not.toContain('Two');
+    expect(getOverlayHost(fixture)?.textContent || '').toContain('One');
+    expect(getOverlayHost(fixture)?.textContent || '').not.toContain('Two');
 
     fixture.componentInstance.trigger.closeMenu();
     fixture.detectChanges();
     await wait(200);
     fixture.detectChanges();
 
-    expect(overlayContainerElement.textContent).toBe('');
+    expect(getOverlayHost(fixture)?.textContent || '').toBe('');
 
     fixture.componentInstance.trigger.menu = fixture.componentInstance.secondMenu;
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    expect(overlayContainerElement.textContent).not.toContain('One');
-    expect(overlayContainerElement.textContent).toContain('Two');
+    expect(getOverlayHost(fixture)?.textContent || '').not.toContain('One');
+    expect(getOverlayHost(fixture)?.textContent || '').toContain('Two');
 
     fixture.componentInstance.trigger.closeMenu();
     fixture.detectChanges();
     await wait(200);
     fixture.detectChanges();
 
-    expect(overlayContainerElement.textContent).toBe('');
+    expect(getOverlayHost(fixture)?.textContent || '').toBe('');
   });
 
   it('should focus the first item when pressing home', () => {
@@ -895,7 +906,7 @@ describe('MatMenu', () => {
     // Reset the automatic focus when the menu is opened.
     (document.activeElement as HTMLElement)?.blur();
 
-    const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+    const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
     const items = Array.from(panel.querySelectorAll('.mat-mdc-menu-item')) as HTMLElement[];
     items.forEach(patchElementFocus);
 
@@ -919,7 +930,7 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+    const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
     const items = Array.from(panel.querySelectorAll('.mat-mdc-menu-item')) as HTMLElement[];
     items.forEach(patchElementFocus);
 
@@ -945,7 +956,7 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+    const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
     const items = Array.from(panel.querySelectorAll('.mat-mdc-menu-item')) as HTMLElement[];
     items.forEach(patchElementFocus);
 
@@ -965,7 +976,7 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
 
-    const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+    const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
     const items = Array.from(panel.querySelectorAll('.mat-mdc-menu-item')) as HTMLElement[];
     items.forEach(patchElementFocus);
 
@@ -1049,7 +1060,7 @@ describe('MatMenu', () => {
     dispatchMouseEvent(fixture.componentInstance.menuItemWithSubmenu.nativeElement, 'mouseenter');
     fixture.detectChanges();
 
-    expect(overlayContainerElement.querySelectorAll('.mat-mdc-menu-item').length)
+    expect(getOverlayHost(fixture)!.querySelectorAll('.mat-mdc-menu-item').length)
       .withContext('Expected two open menus')
       .toBe(2);
   });
@@ -1062,7 +1073,7 @@ describe('MatMenu', () => {
     fixture.detectChanges();
 
     expect(document.activeElement).toBe(
-      overlayContainerElement.querySelector('.mat-mdc-menu-panel'),
+      getOverlayHost(fixture)!.querySelector('.mat-mdc-menu-panel'),
     );
   });
 
@@ -1074,7 +1085,7 @@ describe('MatMenu', () => {
     fixture.detectChanges();
 
     expect(document.activeElement).toBe(
-      overlayContainerElement.querySelector('.mat-mdc-menu-panel'),
+      getOverlayHost(fixture)!.querySelector('.mat-mdc-menu-panel'),
     );
   });
 
@@ -1119,7 +1130,7 @@ describe('MatMenu', () => {
     fixture.detectChanges();
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
-    const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel') as HTMLElement;
+    const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel') as HTMLElement;
 
     expect(panel.classList).toContain('mat-menu-below');
     expect(panel.classList).toContain('mat-menu-after');
@@ -1137,7 +1148,7 @@ describe('MatMenu', () => {
     triggerEl.click();
     fixture.detectChanges();
 
-    const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+    const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
     const viewportHeight = viewportRuler.getViewportSize().height;
     let panelRect = panel.getBoundingClientRect();
     expect(Math.floor(panelRect.bottom)).toBeLessThan(viewportHeight);
@@ -1155,12 +1166,12 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
     await wait(200);
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
+    expect(getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')).toBeTruthy();
 
     fixture.componentInstance.trigger.menu = null;
     fixture.changeDetectorRef.markForCheck();
     fixture.detectChanges();
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel')).toBeFalsy();
+    expect(getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')).toBeFalsy();
   });
 
   describe('lazy rendering', () => {
@@ -1170,7 +1181,7 @@ describe('MatMenu', () => {
       fixture.componentInstance.triggerEl.nativeElement.click();
       fixture.detectChanges();
 
-      const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel')!;
+      const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel')!;
 
       expect(panel).withContext('Expected panel to be defined').toBeTruthy();
       expect(panel.textContent)
@@ -1219,22 +1230,23 @@ describe('MatMenu', () => {
       expect(document.activeElement).withContext('Expected first item to be focused').toBe(item);
     });
 
-    it('should be able to open the same menu with a different context', () => {
+    it('should be able to open the same menu with a different context', async () => {
       const fixture = TestBed.createComponent(LazyMenuWithContext);
       fixture.detectChanges();
       fixture.componentInstance.triggerOne.openMenu();
       fixture.detectChanges();
 
-      let item = overlayContainerElement.querySelector('.mat-mdc-menu-panel [mat-menu-item]')!;
+      let item = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel [mat-menu-item]')!;
 
       expect(item.textContent!.trim()).toBe('one');
 
       fixture.componentInstance.triggerOne.closeMenu();
       fixture.detectChanges();
+      await wait(200);
 
       fixture.componentInstance.triggerTwo.openMenu();
       fixture.detectChanges();
-      item = overlayContainerElement.querySelector('.mat-mdc-menu-panel [mat-menu-item]')!;
+      item = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel [mat-menu-item]')!;
 
       expect(item.textContent!.trim()).toBe('two');
     });
@@ -1247,12 +1259,16 @@ describe('MatMenu', () => {
     const trigger = fixture.componentInstance.triggerEl.nativeElement;
     trigger.click();
     fixture.detectChanges();
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel [mat-menu-item]')).toBeNull();
+    expect(
+      getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel [mat-menu-item]'),
+    ).toBeFalsy();
 
     dispatchKeyboardEvent(trigger, 'keydown', ENTER);
     trigger.click();
     fixture.detectChanges();
-    expect(overlayContainerElement.querySelector('.mat-mdc-menu-panel [mat-menu-item]')).toBeNull();
+    expect(
+      getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel [mat-menu-item]'),
+    ).toBeFalsy();
   });
 
   describe('positions', () => {
@@ -1277,7 +1293,7 @@ describe('MatMenu', () => {
       fixture.componentInstance.trigger.openMenu();
       fixture.detectChanges();
 
-      const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel') as HTMLElement;
+      const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel') as HTMLElement;
 
       expect(panel.classList).toContain('mat-menu-before');
       expect(panel.classList).not.toContain('mat-menu-after');
@@ -1294,7 +1310,7 @@ describe('MatMenu', () => {
       fixture.componentInstance.trigger.openMenu();
       fixture.detectChanges();
 
-      const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel') as HTMLElement;
+      const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel') as HTMLElement;
 
       expect(panel.classList).toContain('mat-menu-above');
       expect(panel.classList).not.toContain('mat-menu-below');
@@ -1315,7 +1331,7 @@ describe('MatMenu', () => {
       fixture.detectChanges();
       await wait(200);
 
-      const panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel') as HTMLElement;
+      const panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel') as HTMLElement;
 
       expect(panel.classList).toContain('mat-menu-above');
       expect(panel.classList).not.toContain('mat-menu-below');
@@ -1342,7 +1358,7 @@ describe('MatMenu', () => {
       fixture.detectChanges();
       await wait(200);
 
-      let panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel') as HTMLElement;
+      let panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel') as HTMLElement;
 
       expect(Math.floor(panel.getBoundingClientRect().bottom))
         .withContext('Expected menu to open above')
@@ -1359,7 +1375,7 @@ describe('MatMenu', () => {
       fixture.componentInstance.trigger.openMenu();
       fixture.detectChanges();
       await wait(200);
-      panel = overlayContainerElement.querySelector('.mat-mdc-menu-panel') as HTMLElement;
+      panel = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel') as HTMLElement;
 
       expect(Math.floor(panel.getBoundingClientRect().top))
         .withContext('Expected menu to open below')
@@ -1385,7 +1401,7 @@ describe('MatMenu', () => {
 
       fixture.componentInstance.trigger.openMenu();
       fixture.detectChanges();
-      const overlayPane = getOverlayPane();
+      const overlayPane = getOverlayPane(fixture);
       const triggerRect = trigger.getBoundingClientRect();
       const overlayRect = overlayPane.getBoundingClientRect();
 
@@ -1417,7 +1433,7 @@ describe('MatMenu', () => {
 
       fixture.componentInstance.trigger.openMenu();
       fixture.detectChanges();
-      const overlayPane = getOverlayPane();
+      const overlayPane = getOverlayPane(fixture);
       const triggerRect = trigger.getBoundingClientRect();
       const overlayRect = overlayPane.getBoundingClientRect();
 
@@ -1445,7 +1461,7 @@ describe('MatMenu', () => {
 
       fixture.componentInstance.trigger.openMenu();
       fixture.detectChanges();
-      const overlayPane = getOverlayPane();
+      const overlayPane = getOverlayPane(fixture);
       const triggerRect = trigger.getBoundingClientRect();
       const overlayRect = overlayPane.getBoundingClientRect();
 
@@ -1467,7 +1483,7 @@ describe('MatMenu', () => {
 
       fixture.componentInstance.trigger.openMenu();
       fixture.detectChanges();
-      const overlayPane = getOverlayPane();
+      const overlayPane = getOverlayPane(fixture);
       const triggerRect = trigger.getBoundingClientRect();
       const overlayRect = overlayPane.getBoundingClientRect();
 
@@ -1488,8 +1504,8 @@ describe('MatMenu', () => {
         .toBe(Math.floor(triggerRect.bottom));
     });
 
-    function getOverlayPane(): HTMLElement {
-      return overlayContainerElement.querySelector('.cdk-overlay-pane') as HTMLElement;
+    function getOverlayPane(fixture: ComponentFixture<unknown>): HTMLElement {
+      return getOverlayHost(fixture)?.querySelector('.cdk-overlay-pane') as HTMLElement;
     }
   });
 
@@ -1531,11 +1547,11 @@ describe('MatMenu', () => {
       }
 
       get menuPanel() {
-        return overlayContainerElement.querySelector('.mat-mdc-menu-panel');
+        return getOverlayHost(this.fixture)?.querySelector('.mat-mdc-menu-panel');
       }
 
       private _getOverlayPane() {
-        return overlayContainerElement.querySelector('.cdk-overlay-pane') as HTMLElement;
+        return getOverlayHost(this.fixture)?.querySelector('.cdk-overlay-pane') as HTMLElement;
       }
     }
 
@@ -1693,7 +1709,7 @@ describe('MatMenu', () => {
     });
 
     it('should emit an event when a menu item is clicked', () => {
-      const menuItem = overlayContainerElement.querySelector('[mat-menu-item]') as HTMLElement;
+      const menuItem = getOverlayHost(fixture)?.querySelector('[mat-menu-item]') as HTMLElement;
 
       menuItem.click();
       fixture.detectChanges();
@@ -1703,9 +1719,7 @@ describe('MatMenu', () => {
     });
 
     it('should emit a close event when the backdrop is clicked', () => {
-      const backdrop = overlayContainerElement.querySelector(
-        '.cdk-overlay-backdrop',
-      ) as HTMLElement;
+      const backdrop = getBackdrop(fixture) as HTMLElement;
 
       backdrop.click();
       fixture.detectChanges();
@@ -1715,7 +1729,7 @@ describe('MatMenu', () => {
     });
 
     it('should emit an event when pressing ESCAPE', () => {
-      const menu = overlayContainerElement.querySelector('.mat-mdc-menu-panel') as HTMLElement;
+      const menu = getOverlayHost(fixture)?.querySelector('.mat-mdc-menu-panel') as HTMLElement;
 
       dispatchKeyboardEvent(menu, 'keydown', ESCAPE);
       fixture.detectChanges();
@@ -1754,11 +1768,10 @@ describe('MatMenu', () => {
           },
         ],
       });
-      overlayContainerElement = TestBed.inject(OverlayContainer).getContainerElement();
       fixture = TestBed.createComponent(NestedMenu);
       fixture.detectChanges();
       instance = fixture.componentInstance;
-      overlay = overlayContainerElement;
+      overlay = fixture.nativeElement;
     });
 
     it('should set the `triggersSubmenu` flags on the triggers', () => {
@@ -2260,6 +2273,9 @@ describe('MatMenu', () => {
     });
 
     it('should not change focus origin if origin not specified for trigger', () => {
+      instance.rootTrigger.openMenu();
+      fixture.detectChanges();
+
       instance.levelOneTrigger.openMenu();
       fixture.detectChanges();
       instance.levelOneTrigger.focus('mouse');
@@ -2338,7 +2354,7 @@ describe('MatMenu', () => {
 
     it('should handle the items being rendered in a repeater', () => {
       const repeaterFixture = TestBed.createComponent(NestedMenuRepeater);
-      overlay = overlayContainerElement;
+      overlay = repeaterFixture.nativeElement;
 
       expect(() => repeaterFixture.detectChanges()).not.toThrow();
 
@@ -2357,7 +2373,7 @@ describe('MatMenu', () => {
 
     it('should be able to trigger the same nested menu from different triggers', () => {
       const repeaterFixture = TestBed.createComponent(NestedMenuRepeater);
-      overlay = overlayContainerElement;
+      overlay = repeaterFixture.nativeElement;
 
       repeaterFixture.detectChanges();
       repeaterFixture.componentInstance.rootTriggerEl.nativeElement.click();
@@ -2384,7 +2400,7 @@ describe('MatMenu', () => {
 
     it('should close the initial menu if the user moves away while animating', () => {
       const repeaterFixture = TestBed.createComponent(NestedMenuRepeater);
-      overlay = overlayContainerElement;
+      overlay = repeaterFixture.nativeElement;
 
       repeaterFixture.detectChanges();
       repeaterFixture.componentInstance.rootTriggerEl.nativeElement.click();
@@ -2410,7 +2426,7 @@ describe('MatMenu', () => {
         'of the panel',
       () => {
         const nestedFixture = TestBed.createComponent(SubmenuDeclaredInsideParentMenu);
-        overlay = overlayContainerElement;
+        overlay = nestedFixture.nativeElement;
 
         nestedFixture.detectChanges();
         nestedFixture.componentInstance.rootTriggerEl.nativeElement.click();
@@ -2433,7 +2449,7 @@ describe('MatMenu', () => {
         'inside the root menu',
       () => {
         const nestedFixture = TestBed.createComponent(SubmenuDeclaredInsideParentMenu);
-        overlay = overlayContainerElement;
+        overlay = nestedFixture.nativeElement;
 
         nestedFixture.detectChanges();
         nestedFixture.componentInstance.rootTriggerEl.nativeElement.click();
@@ -2488,7 +2504,7 @@ describe('MatMenu', () => {
     fixture.componentInstance.trigger.openMenu();
     fixture.detectChanges();
     const menuItemNativeElements = Array.from(
-      overlayContainerElement.querySelectorAll('.mat-mdc-menu-item'),
+      getOverlayHost(fixture)!.querySelectorAll('.mat-mdc-menu-item'),
     );
 
     expect(
