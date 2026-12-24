@@ -697,18 +697,18 @@ export class CdkTable<T>
   ngOnDestroy() {
     this._stickyStyler?.destroy();
 
+    // Note that we don't clear the row outlets here. Angular has already destroyed their views by
+    // the time this hook runs, so clearing them would only remove the rows from the DOM, which
+    // leaves an empty table behind while the table or one of its parents is animating out.
     [
-      this._rowOutlet?.viewContainer,
-      this._headerRowOutlet?.viewContainer,
-      this._footerRowOutlet?.viewContainer,
       this._cachedRenderRowsMap,
       this._customColumnDefs,
       this._customRowDefs,
       this._customHeaderRowDefs,
       this._customFooterRowDefs,
       this._columnDefsByName,
-    ].forEach((def: ViewContainerRef | Set<unknown> | Map<unknown, unknown> | undefined) => {
-      def?.clear();
+    ].forEach((def: Set<unknown> | Map<unknown, unknown>) => {
+      def.clear();
     });
 
     this._headerRowDefs = [];
@@ -1566,6 +1566,10 @@ export class CdkTable<T>
       dataStream: this._dataStream,
       measureRangeSize: (range, orientation) => this._measureRangeSize(range, orientation),
     });
+
+    // The viewport holds a reference to the table through the object above. If we don't detach from
+    // it, a viewport that outlives the table would keep the table and its rows in memory.
+    this._onDestroy.subscribe(() => viewport.detach());
 
     // The `StyickyStyler` sticks elements by applying a `top` or `bottom` position offset to
     // them. However, the virtual scroll viewport applies a `translateY` offset to a container

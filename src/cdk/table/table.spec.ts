@@ -3,6 +3,7 @@ import {CollectionViewer, DataSource} from '../collections';
 import {
   AfterContentInit,
   AfterViewInit,
+  AnimationCallbackEvent,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
@@ -222,18 +223,19 @@ describe('CdkTable', () => {
       });
     });
 
-    it('should clear the row view containers on destroy', () => {
+    it('should destroy the views of all rows on destroy', () => {
       const fixture = createComponent();
-      const rowOutlet = fixture.componentInstance.table._rowOutlet.viewContainer;
-      const headerPlaceholder = fixture.componentInstance.table._headerRowOutlet.viewContainer;
+      const rowViews = [table._headerRowOutlet, table._rowOutlet, table._footerRowOutlet].flatMap(
+        ({viewContainer}) =>
+          Array.from({length: viewContainer.length}, (_, index) => viewContainer.get(index)!),
+      );
 
-      spyOn(rowOutlet, 'clear').and.callThrough();
-      spyOn(headerPlaceholder, 'clear').and.callThrough();
+      // One header row, three data rows and one footer row.
+      expect(rowViews.map(view => view.destroyed)).toEqual([false, false, false, false, false]);
 
       fixture.destroy();
 
-      expect(rowOutlet.clear).toHaveBeenCalled();
-      expect(headerPlaceholder.clear).toHaveBeenCalled();
+      expect(rowViews.map(view => view.destroyed)).toEqual([true, true, true, true, true]);
     });
 
     it('should match the right table content with dynamic data', () => {
@@ -390,6 +392,22 @@ describe('CdkTable', () => {
     const table = fixture.debugElement.query(By.directive(CdkTable))
       .componentInstance as CdkTable<unknown>;
     expect(() => table.renderRows()).not.toThrow();
+  });
+
+  it('should keep the rows in the DOM while a parent element is animating out', () => {
+    TestBed.configureTestingModule({animationsEnabled: true});
+    const fixture = setupTableTestApp(TableInsideLeaveAnimationApp);
+    const expectedContent = [['Column A'], ['a_1'], ['a_2'], ['a_3'], ['Footer A']];
+    expectTableToMatchContent(tableElement, expectedContent);
+
+    fixture.componentInstance.showTable.set(false);
+    fixture.detectChanges();
+
+    // The parent element stays in the DOM until its animation is done.
+    expect(tableElement.isConnected).toBe(true);
+    expectTableToMatchContent(tableElement, expectedContent);
+
+    fixture.componentInstance.leaveEvent!.animationComplete();
   });
 
   describe('with different data inputs other than data source', () => {
@@ -2232,6 +2250,18 @@ describe('CdkTable', () => {
         /Conditional row definitions via the `when` input are not supported when virtual scrolling is enabled/,
       );
     });
+
+    it('should detach from the viewport on destroy', async () => {
+      const {fixture} = await createVirtualScroll(ConditionalTableWithVirtualScroll);
+      const showTable = fixture.componentInstance.showTable;
+
+      showTable.set(false);
+      fixture.detectChanges();
+      showTable.set(true);
+
+      // The viewport throws if a new table attaches to it while it's still attached to the old one.
+      expect(() => fixture.detectChanges()).not.toThrow();
+    });
   });
 });
 
@@ -3269,6 +3299,34 @@ class NativeHtmlTableApp {
 
 @Component({
   template: `
+    @if (showTable()) {
+      <div (animate.leave)="leaveEvent = $event">
+        <table cdk-table [dataSource]="dataSource">
+          <ng-container cdkColumnDef="column_a">
+            <th cdk-header-cell *cdkHeaderCellDef> Column A</th>
+            <td cdk-cell *cdkCellDef="let row"> {{row.a}}</td>
+            <td cdk-footer-cell *cdkFooterCellDef> Footer A</td>
+          </ng-container>
+
+          <tr cdk-header-row *cdkHeaderRowDef="columnsToRender"></tr>
+          <tr cdk-row *cdkRowDef="let row; columns: columnsToRender"></tr>
+          <tr cdk-footer-row *cdkFooterRowDef="columnsToRender"></tr>
+        </table>
+      </div>
+    }
+  `,
+  imports: [CdkTableModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class TableInsideLeaveAnimationApp {
+  dataSource = new FakeDataSource();
+  columnsToRender = ['column_a'];
+  showTable = signal(true);
+  leaveEvent?: AnimationCallbackEvent;
+}
+
+@Component({
+  template: `
     <table cdk-table [dataSource]="dataSource">
       <ng-container cdkColumnDef="column_a">
         <th cdk-header-cell *cdkHeaderCellDef> Column A</th>
@@ -3534,6 +3592,27 @@ class TableWithVirtualScroll {
 })
 class TableWithVirtualScrollAndMultipleDefinitions extends TableWithVirtualScroll {
   predicate = () => true;
+}
+
+@Component({
+  template: `
+    <cdk-virtual-scroll-viewport [itemSize]="52">
+      @if (showTable()) {
+        <table cdk-table [dataSource]="dataSource">
+          <ng-container cdkColumnDef="column_a">
+            <td cdk-cell *cdkCellDef="let row"> {{row.a}}</td>
+          </ng-container>
+
+          <tr cdk-row *cdkRowDef="let row; columns: ['column_a']"></tr>
+        </table>
+      }
+    </cdk-virtual-scroll-viewport>
+  `,
+  imports: [CdkTableModule, ScrollingModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class ConditionalTableWithVirtualScroll extends TableWithVirtualScroll {
+  showTable = signal(true);
 }
 
 @Component({
