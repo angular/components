@@ -797,6 +797,42 @@ export function defineCommonDropListTests(config: {
       scrollTo(0, 0);
     });
 
+    it('should not sort an item that is pressed, but not dragged, if the list is scrolled while another item is animating', async () => {
+      const fixture = createComponent(DraggableInScrollableVerticalDropZone, {dragDistance: 5});
+      fixture.detectChanges();
+      const [firstItem, secondItem] = fixture.componentInstance.dragItems.toArray();
+      const list = fixture.componentInstance.dropInstance.element.nativeElement;
+      const sortSpy = spyOn(secondItem._dragRef, '_sortFromLastPointerPosition').and.callThrough();
+
+      startDraggingViaMouse(fixture, firstItem.element.nativeElement);
+      dispatchMouseEvent(document, 'mousemove', 50, 50);
+      fixture.detectChanges();
+
+      // Add a duration since the tests won't include one.
+      const preview = document.querySelector('.cdk-drag-preview') as HTMLElement;
+      preview.style.transitionDuration = '500ms';
+      dispatchMouseEvent(document, 'mousemove', 50, 60);
+      fixture.detectChanges();
+
+      dispatchMouseEvent(document, 'mouseup', 50, 60);
+      fixture.detectChanges();
+
+      // The list keeps dragging until the preview of the first item is done animating.
+      dispatchMouseEvent(secondItem.element.nativeElement, 'mousedown');
+      fixture.detectChanges();
+      expect(list.classList).toContain('cdk-drop-list-dragging');
+
+      list.scrollTop = ITEM_HEIGHT;
+      dispatchFakeEvent(list, 'scroll');
+      fixture.detectChanges();
+      expect(sortSpy).not.toHaveBeenCalled();
+
+      dispatchMouseEvent(document, 'mouseup');
+      fixture.detectChanges();
+      await wait(800);
+      expect(fixture.componentInstance.droppedSpy).toHaveBeenCalledTimes(1);
+    });
+
     it('should remove the anchor node once dragging stops', async () => {
       const fixture = createComponent(DraggableInDropZone);
       fixture.detectChanges();
