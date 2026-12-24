@@ -102,6 +102,7 @@ ng_project(
     ),
     deps = [
         ":menu",
+        "//:node_modules/@angular/common",
         "//:node_modules/@angular/core",
         "//:node_modules/@angular/platform-browser",
         "//:node_modules/rxjs",

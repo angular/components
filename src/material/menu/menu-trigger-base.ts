@@ -419,8 +419,10 @@ export abstract class MatMenuTriggerBase implements OnDestroy {
 
       if (this._parentMaterialMenu) {
         if (this._parentInnerPadding == null) {
-          const firstItem = this._parentMaterialMenu.items.first;
-          this._parentInnerPadding = firstItem ? firstItem._getHostElement().offsetTop : 0;
+          // Items rendered via ngTemplateOutlet may precede the first item in the content query.
+          const content = this._element.nativeElement.closest('.mat-mdc-menu-content');
+          const padding = content && getComputedStyle(content).paddingTop;
+          this._parentInnerPadding = padding ? parseFloat(padding) : 0;
         }
 
         offsetY = overlayY === 'bottom' ? this._parentInnerPadding : -this._parentInnerPadding;

@@ -12,6 +12,7 @@ import {
 } from '@angular/cdk/keycodes';
 import {createCloseScrollStrategy, OverlayContainer} from '@angular/cdk/overlay';
 import {ScrollDispatcher, ViewportRuler} from '@angular/cdk/scrolling';
+import {NgTemplateOutlet} from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -2195,6 +2196,22 @@ describe('MatMenu', () => {
       expect(Math.round(triggerRect.top)).toBe(Math.round(panelRect.top) + 15);
     });
 
+    it('should align the sub-menu when previous items use ngTemplateOutlet', () => {
+      instance.showTemplateItem = true;
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      instance.rootTrigger.openMenu();
+      fixture.detectChanges();
+
+      instance.levelOneTrigger.openMenu();
+      fixture.detectChanges();
+
+      const triggerRect = overlay.querySelector('#level-one-trigger')!.getBoundingClientRect();
+      const panelRect = overlay.querySelectorAll('.mat-mdc-menu-panel')[1].getBoundingClientRect();
+
+      expect(Math.round(triggerRect.top)).toBe(Math.round(panelRect.top) + MENU_PANEL_TOP_PADDING);
+    });
+
     it('should close all of the menus when an item is clicked', async () => {
       instance.rootTriggerEl.nativeElement.click();
       fixture.detectChanges();
@@ -2719,7 +2736,11 @@ class CustomMenu {
       [matMenuTriggerFor]="levelTwo"
       #alternateTrigger="matMenuTrigger">Toggle alternate menu</button>
 
+    <ng-template #otherItem><button mat-menu-item>Other</button></ng-template>
     <mat-menu #root="matMenu" (closed)="rootCloseCallback($event)">
+      @if (showTemplateItem) {
+        <ng-container [ngTemplateOutlet]="otherItem" />
+      }
       <button mat-menu-item
         id="level-one-trigger"
         [matMenuTriggerFor]="levelOne"
@@ -2755,7 +2776,7 @@ class CustomMenu {
       <button mat-menu-item>Twelve</button>
     </mat-menu>
   `,
-  imports: [MatMenuTrigger, MatMenu, MatMenuItem],
+  imports: [MatMenuTrigger, MatMenu, MatMenuItem, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class NestedMenu {
@@ -2776,6 +2797,7 @@ class NestedMenu {
   @ViewChild('lazy') lazyMenu!: MatMenu;
   @ViewChild('lazyTrigger') lazyTrigger!: MatMenuTrigger;
   showLazy = false;
+  showTemplateItem = false;
 
   firstItemDisabled = false;
   secondItemDisabled = false;
