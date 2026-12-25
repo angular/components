@@ -453,7 +453,8 @@ export class MatSliderThumb implements _MatSliderThumb, OnDestroy, ControlValueA
 
     const impreciseValue =
       fixedPercentage * (this._slider.max - this._slider.min) + this._slider.min;
-    const value = Math.round(impreciseValue / step) * step;
+    // Steps are counted from the min, like the native range input does.
+    const value = Math.round((impreciseValue - this._slider.min) / step) * step + this._slider.min;
     const prevValue = this.value;
 
     if (value === prevValue) {
