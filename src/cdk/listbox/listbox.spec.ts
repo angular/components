@@ -513,6 +513,45 @@ describe('CdkOption and CdkListbox', () => {
 
       expect(listbox.value).toEqual(['apple', 'banana', 'peach']);
     });
+
+    it('should deselect all options with CONTROL + A when all enabled options are selected', () => {
+      const {testComponent, fixture, listbox, listboxEl} = setupComponent(ListboxWithOptions);
+      testComponent.isMultiselectable = true;
+      testComponent.isOrangeDisabled = true;
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+
+      listbox.focus();
+      dispatchKeyboardEvent(listboxEl, 'keydown', A, undefined, {control: true});
+      fixture.detectChanges();
+
+      expect(listbox.value).toEqual(['apple', 'banana', 'peach']);
+
+      dispatchKeyboardEvent(listboxEl, 'keydown', A, undefined, {control: true});
+      fixture.detectChanges();
+
+      expect(listbox.value).toEqual([]);
+    });
+
+    it('should not deselect selected disabled options with CONTROL + A', () => {
+      const {testComponent, fixture, listbox, listboxEl} = setupComponent(ListboxWithOptions);
+      testComponent.isMultiselectable = true;
+      testComponent.isOrangeDisabled = true;
+      testComponent.selectedValue = ['orange'];
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+
+      listbox.focus();
+      dispatchKeyboardEvent(listboxEl, 'keydown', A, undefined, {control: true});
+      fixture.detectChanges();
+
+      expect(listbox.value).toEqual(['apple', 'orange', 'banana', 'peach']);
+
+      dispatchKeyboardEvent(listboxEl, 'keydown', A, undefined, {control: true});
+      fixture.detectChanges();
+
+      expect(listbox.value).toEqual(['orange']);
+    });
   });
 
   describe('compare with', () => {
