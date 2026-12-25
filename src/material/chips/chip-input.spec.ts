@@ -1,4 +1,4 @@
-import {COMMA, ENTER, TAB} from '@angular/cdk/keycodes';
+import {COMMA, ENTER, SPACE, TAB} from '@angular/cdk/keycodes';
 import {
   createKeyboardEvent,
   dispatchEvent,
@@ -199,6 +199,74 @@ describe('MatChipInput', () => {
   });
 
   describe('[separatorKeyCodes]', () => {
+    it('emits for a space inserted by a virtual keyboard', () => {
+      spyOn(testChipInput, 'add');
+      chipInputDirective.separatorKeyCodes = [SPACE];
+      inputNativeElement.value = 'hello';
+      const event = new InputEvent('beforeinput', {
+        inputType: 'insertText',
+        data: ' ',
+        bubbles: true,
+        cancelable: true,
+      });
+      inputNativeElement.dispatchEvent(event);
+      expect(event.defaultPrevented).toBeTrue();
+      expect(testChipInput.add).toHaveBeenCalledTimes(1);
+      expect(testChipInput.add).toHaveBeenCalledWith(jasmine.objectContaining({value: 'hello'}));
+    });
+
+    it('handles a non-cancelable space insertion without including the separator', () => {
+      spyOn(testChipInput, 'add');
+      chipInputDirective.separatorKeyCodes = new Set([SPACE]);
+      inputNativeElement.value = 'hello';
+      inputNativeElement.setSelectionRange(5, 5);
+      inputNativeElement.dispatchEvent(
+        new InputEvent('beforeinput', {
+          inputType: 'insertText',
+          data: ' ',
+          bubbles: true,
+        }),
+      );
+      inputNativeElement.value = 'hello ';
+      inputNativeElement.dispatchEvent(
+        new InputEvent('input', {
+          inputType: 'insertText',
+          data: ' ',
+          bubbles: true,
+        }),
+      );
+      expect(inputNativeElement.value).toBe('hello');
+      expect(testChipInput.add).toHaveBeenCalledTimes(1);
+      expect(testChipInput.add).toHaveBeenCalledWith(jasmine.objectContaining({value: 'hello'}));
+    });
+
+    it('does not treat composition, paste or unconfigured spaces as separators', () => {
+      spyOn(testChipInput, 'add');
+      chipInputDirective.separatorKeyCodes = [{keyCode: SPACE, modifiers: ['ctrlKey']}];
+      inputNativeElement.dispatchEvent(
+        new InputEvent('beforeinput', {
+          inputType: 'insertText',
+          data: ' ',
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      chipInputDirective.separatorKeyCodes = [SPACE];
+      for (const options of [
+        {inputType: 'insertCompositionText', data: ' ', isComposing: true},
+        {inputType: 'insertFromPaste', data: ' '},
+      ]) {
+        inputNativeElement.dispatchEvent(
+          new InputEvent('beforeinput', {
+            ...options,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      }
+      expect(testChipInput.add).not.toHaveBeenCalled();
+    });
+
     it('does not emit (chipEnd) when a non-separator key is pressed', () => {
       spyOn(testChipInput, 'add');
 
