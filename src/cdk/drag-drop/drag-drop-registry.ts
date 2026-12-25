@@ -9,12 +9,16 @@
 import {
   Component,
   Service,
+  EffectRef,
+  Injector,
   ListenerOptions,
   NgZone,
   OnDestroy,
+  PendingTasks,
   RendererFactory2,
   ViewEncapsulation,
   WritableSignal,
+  effect,
   inject,
   signal,
   DOCUMENT,
@@ -88,6 +92,18 @@ export class DragDropRegistry implements OnDestroy {
    */
   private _domNodesToDirectives: WeakMap<Node, CdkDrag> | null = null;
 
+  private _injector = inject(Injector);
+  private _pendingTasks = inject(PendingTasks);
+
+  /** Callbacks that should run at the start of the next change detection cycle. */
+  private _beforeRenderCallbacks: (() => void)[] = [];
+
+  /** Signal used to schedule `_beforeRenderEffect` when there are pending callbacks. */
+  private _beforeRenderVersion = signal(0);
+
+  /** Root effect that runs the pending callbacks before any view is refreshed. */
+  private _beforeRenderEffect: EffectRef | null = null;
+
   /**
    * Emits the `touchmove` or `mousemove` events that are dispatched
    * while the user is dragging a drag item instance.
@@ -150,6 +166,10 @@ export class DragDropRegistry implements OnDestroy {
    * @param event Event that initiated the dragging.
    */
   startDragging(drag: DragRef, event: TouchEvent | MouseEvent) {
+    // Apply any DOM changes that are still pending from a previous drag sequence,
+    // because the new sequence expects the DOM to be in its resting state.
+    this._flushBeforeRenderCallbacks();
+
     // Do not process the same drag twice to avoid memory leaks and redundant listeners
     if (this._activeDragInstances().indexOf(drag) > -1) {
       return;
@@ -290,7 +310,67 @@ export class DragDropRegistry implements OnDestroy {
     return this._domNodesToDirectives?.get(node) || null;
   }
 
+  /**
+   * Marks the application as unstable until the returned function is called. Used while a drop
+   * sequence is being finished, so that `ApplicationRef.whenStable` waits for it to complete.
+   * @docs-private
+   */
+  _addPendingTask(): () => void {
+    return this._pendingTasks.add();
+  }
+
+  /**
+   * Schedules a callback to run at the start of the next change detection cycle, before any view
+   * is refreshed. DOM changes made inside the callback end up in the same task as the
+   * application's re-render, which prevents the browser from painting an intermediate state
+   * when change detection is scheduled asynchronously (e.g. in zoneless apps).
+   * @param callback Callback to run before the next render.
+   * @returns Function that runs the callback immediately, if it hasn't run yet.
+   * @docs-private
+   */
+  _runBeforeNextRender(callback: () => void): () => void {
+    this._beforeRenderCallbacks.push(callback);
+
+    // Use a root effect, because root effects run before any application views are refreshed.
+    // `afterNextRender` can't be used here, because the callbacks have to restore the DOM
+    // before the consumer's template is re-rendered.
+    this._beforeRenderEffect ??= effect(
+      () => {
+        this._beforeRenderVersion();
+        this._flushBeforeRenderCallbacks();
+      },
+      {injector: this._injector},
+    );
+
+    this._beforeRenderVersion.update(version => version + 1);
+
+    return () => {
+      const index = this._beforeRenderCallbacks.indexOf(callback);
+
+      if (index > -1) {
+        this._beforeRenderCallbacks.splice(index, 1);
+        callback();
+      }
+    };
+  }
+
+  /**
+   * Runs the callbacks scheduled through `_runBeforeNextRender` synchronously.
+   * @docs-private
+   */
+  _flushBeforeRenderCallbacks(): void {
+    const callbacks = this._beforeRenderCallbacks;
+    this._beforeRenderCallbacks = [];
+
+    for (const callback of callbacks) {
+      callback();
+    }
+  }
+
   ngOnDestroy() {
+    this._flushBeforeRenderCallbacks();
+    this._beforeRenderEffect?.destroy();
+    this._beforeRenderEffect = null;
     this._dragInstances.forEach(instance => this.removeDragItem(instance));
     this._dropInstances.forEach(instance => this.removeDropContainer(instance));
     this._domNodesToDirectives = null;
