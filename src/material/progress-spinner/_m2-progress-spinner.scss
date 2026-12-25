@@ -5,8 +5,8 @@
 @function get-tokens($theme) {
   @return (
     base: (
-      progress-spinner-active-indicator-width: 4px,
-      progress-spinner-size: 48px,
+      progress-spinner-active-indicator-width: null,
+      progress-spinner-size: null,
     ),
     color: private-get-color-palette-color-tokens($theme, primary),
     typography: (),
