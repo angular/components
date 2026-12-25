@@ -961,6 +961,25 @@ describe('MatTimepicker', () => {
       expect(control.dirty).toBe(true);
     });
 
+    it('should propagate to the form control when the value is cleared by pressing escape', () => {
+      const fixture = TestBed.createComponent(TimepickerWithForms);
+      const input = getInput(fixture);
+      const control = fixture.componentInstance.control;
+      control.setValue(createTime(13, 37));
+      fixture.detectChanges();
+      expect(input.value).toBe('1:37 PM');
+      expect(control.valid).toBe(true);
+      expect(control.dirty).toBe(false);
+
+      dispatchKeyboardEvent(input, 'keydown', ESCAPE);
+      fixture.detectChanges();
+
+      expect(input.value).toBe('');
+      expect(control.value).toBe(null);
+      expect(control.errors?.['required']).toBeTruthy();
+      expect(control.dirty).toBe(true);
+    });
+
     it('should format values assigned to the input through the form control', () => {
       const fixture = TestBed.createComponent(TimepickerWithForms);
       const input = getInput(fixture);
@@ -1114,6 +1133,26 @@ describe('MatTimepicker', () => {
       fixture.detectChanges();
       expect(control.errors?.['matTimepickerParse']).toBeFalsy();
       expectSameTime(control.value, createTime(12, 10));
+    });
+
+    it('should clear the parse error when an invalid value is cleared by pressing escape', () => {
+      const fixture = TestBed.createComponent(TimepickerWithForms);
+      const control = fixture.componentInstance.control;
+      const input = getInput(fixture);
+      fixture.detectChanges();
+
+      typeInElement(input, 'not a valid date');
+      fixture.detectChanges();
+      expect(control.errors?.['matTimepickerParse']).toBeTruthy();
+      expect(control.value).toBeTruthy();
+
+      dispatchKeyboardEvent(input, 'keydown', ESCAPE);
+      fixture.detectChanges();
+
+      expect(input.value).toBe('');
+      expect(control.value).toBe(null);
+      expect(control.errors?.['matTimepickerParse']).toBeFalsy();
+      expect(control.errors?.['required']).toBeTruthy();
     });
 
     it('should report a parse error for a 24-hour time with an AM suffix', () => {
