@@ -77,6 +77,13 @@ export interface MatPaginatorDefaultOptions {
   /** Whether to hide the page size selection UI from the user. */
   hidePageSize?: boolean;
 
+  /**
+   * Whether to hide the paginator when the data doesn't need to be paginated. Has no effect if the
+   * page size select is visible, because it would allow users to lock themselves out of the
+   * paginator. It's recommended to be used together with `hidePageSize: true`.
+   */
+  hideWhenEmpty?: boolean;
+
   /** Whether to show the first/last buttons UI to the user. */
   showFirstLastButtons?: boolean;
 
@@ -102,6 +109,8 @@ export const MAT_PAGINATOR_DEFAULT_OPTIONS = new InjectionToken<MatPaginatorDefa
   host: {
     'class': 'mat-mdc-paginator',
     'role': 'group',
+    '[class.mat-paginator-hidden]':
+      'hideWhenEmpty && getNumberOfPages() < 2 && (hidePageSize || _displayedPageSizeOptions.length < 2)',
   },
   encapsulation: ViewEncapsulation.None,
   imports: [MatFormField, MatSelect, MatOption, MatIconButton, MatTooltip],
@@ -177,6 +186,14 @@ export class MatPaginator implements OnInit, OnDestroy {
   @Input({transform: booleanAttribute})
   hidePageSize: boolean = false;
 
+  /**
+   * Whether to hide the paginator when the data doesn't need to be paginated. Has no effect if the
+   * page size select is visible, because it would allow users to lock themselves out of the
+   * paginator. It's recommended to be used together with `hidePageSize: true`.
+   */
+  @Input({transform: booleanAttribute})
+  hideWhenEmpty: boolean = false;
+
   /** Whether to show the first/last buttons UI to the user. */
   @Input({transform: booleanAttribute})
   showFirstLastButtons: boolean = false;
@@ -192,12 +209,11 @@ export class MatPaginator implements OnInit, OnDestroy {
   @Output() readonly page: EventEmitter<PageEvent> = new EventEmitter<PageEvent>();
 
   /** Displayed set of page size options. Will be sorted and include current page size. */
-  _displayedPageSizeOptions!: number[];
+  _displayedPageSizeOptions: number[] = [];
 
   /** Emits when the paginator is initialized. */
   initialized: Observable<void> = this._initializedStream;
 
-  /** Inserted by Angular inject() migration for backwards compatibility */
   constructor() {
     const _intl = this._intl;
     const defaults = inject<MatPaginatorDefaultOptions>(MAT_PAGINATOR_DEFAULT_OPTIONS, {
@@ -207,7 +223,8 @@ export class MatPaginator implements OnInit, OnDestroy {
     this._intlChanges = _intl.changes.subscribe(() => this._changeDetectorRef.markForCheck());
 
     if (defaults) {
-      const {pageSize, pageSizeOptions, hidePageSize, showFirstLastButtons} = defaults;
+      const {pageSize, pageSizeOptions, hidePageSize, showFirstLastButtons, hideWhenEmpty} =
+        defaults;
 
       if (pageSize != null) {
         this._pageSize = pageSize;
@@ -223,6 +240,10 @@ export class MatPaginator implements OnInit, OnDestroy {
 
       if (showFirstLastButtons != null) {
         this.showFirstLastButtons = showFirstLastButtons;
+      }
+
+      if (hideWhenEmpty != null) {
+        this.hideWhenEmpty = hideWhenEmpty;
       }
     }
 

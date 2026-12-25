@@ -22,6 +22,7 @@
 
   <div class="demo-toggles">
     <mat-slide-toggle [(ngModel)]="hidePageSize">Hide page size</mat-slide-toggle>
+    <mat-slide-toggle [(ngModel)]="hideWhenEmpty">Hide when empty</mat-slide-toggle>
     <mat-slide-toggle [(ngModel)]="showPageSizeOptions">Show multiple page size options</mat-slide-toggle>
     <mat-slide-toggle [(ngModel)]="showFirstLastButtons">Show first/last buttons</mat-slide-toggle>
     <mat-slide-toggle [(ngModel)]="disabled">Disabled</mat-slide-toggle>
@@ -37,6 +38,7 @@
                [showFirstLastButtons]="showFirstLastButtons()"
                [pageSizeOptions]="showPageSizeOptions() ? pageSizeOptions() : []"
                [hidePageSize]="hidePageSize()"
+               [hideWhenEmpty]="hideWhenEmpty()"
                [pageIndex]="pageIndex()"
                aria-label="Select page" />
 

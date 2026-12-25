@@ -29,6 +29,7 @@ export class MatPaginator implements OnInit, OnDestroy {
     hasNextPage(): boolean;
     hasPreviousPage(): boolean;
     hidePageSize: boolean;
+    hideWhenEmpty: boolean;
     initialized: Observable<void>;
     // (undocumented)
     _intl: MatPaginatorIntl;
@@ -41,6 +42,8 @@ export class MatPaginator implements OnInit, OnDestroy {
     static ngAcceptInputType_disabled: unknown;
     // (undocumented)
     static ngAcceptInputType_hidePageSize: unknown;
+    // (undocumented)
+    static ngAcceptInputType_hideWhenEmpty: unknown;
     // (undocumented)
     static ngAcceptInputType_length: unknown;
     // (undocumented)
@@ -66,7 +69,7 @@ export class MatPaginator implements OnInit, OnDestroy {
     selectConfig: MatPaginatorSelectConfig;
     showFirstLastButtons: boolean;
     // (undocumented)
-    static ɵcmp: i0.ɵɵComponentDeclaration<MatPaginator, "mat-paginator", ["matPaginator"], { "color": { "alias": "color"; "required": false; }; "pageIndex": { "alias": "pageIndex"; "required": false; }; "length": { "alias": "length"; "required": false; }; "pageSize": { "alias": "pageSize"; "required": false; }; "pageSizeOptions": { "alias": "pageSizeOptions"; "required": false; }; "hidePageSize": { "alias": "hidePageSize"; "required": false; }; "showFirstLastButtons": { "alias": "showFirstLastButtons"; "required": false; }; "selectConfig": { "alias": "selectConfig"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; }, { "page": "page"; }, never, never, true, never>;
+    static ɵcmp: i0.ɵɵComponentDeclaration<MatPaginator, "mat-paginator", ["matPaginator"], { "color": { "alias": "color"; "required": false; }; "pageIndex": { "alias": "pageIndex"; "required": false; }; "length": { "alias": "length"; "required": false; }; "pageSize": { "alias": "pageSize"; "required": false; }; "pageSizeOptions": { "alias": "pageSizeOptions"; "required": false; }; "hidePageSize": { "alias": "hidePageSize"; "required": false; }; "hideWhenEmpty": { "alias": "hideWhenEmpty"; "required": false; }; "showFirstLastButtons": { "alias": "showFirstLastButtons"; "required": false; }; "selectConfig": { "alias": "selectConfig"; "required": false; }; "disabled": { "alias": "disabled"; "required": false; }; }, { "page": "page"; }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<MatPaginator, never>;
 }
@@ -75,6 +78,7 @@ export class MatPaginator implements OnInit, OnDestroy {
 export interface MatPaginatorDefaultOptions {
     formFieldAppearance?: MatFormFieldAppearance;
     hidePageSize?: boolean;
+    hideWhenEmpty?: boolean;
     pageSize?: number;
     pageSizeOptions?: number[];
     showFirstLastButtons?: boolean;
