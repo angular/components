@@ -575,6 +575,45 @@ describe('NativeDateAdapter', () => {
     expect(adapter.getSeconds(result)).toBe(0);
   });
 
+  it('should parse a time string that uses the AM and PM names of the locale', () => {
+    const times = [
+      {locale: 'ko-KR', am: '오전 12:05', pm: '오후 2:52'},
+      {locale: 'zh-TW', am: '上午12:05', pm: '下午2:52'},
+      {locale: 'el-GR', am: '12:05 π.μ.', pm: '2:52 μ.μ.'},
+    ];
+
+    for (const {locale, am, pm} of times) {
+      adapter.setLocale(locale);
+
+      const amResult = adapter.parseTime(am)!;
+      expect(adapter.getHours(amResult)).withContext(am).toBe(0);
+      expect(adapter.getMinutes(amResult)).withContext(am).toBe(5);
+
+      const pmResult = adapter.parseTime(pm)!;
+      expect(adapter.getHours(pmResult)).withContext(pm).toBe(14);
+      expect(adapter.getMinutes(pmResult)).withContext(pm).toBe(52);
+    }
+  });
+
+  it('should ignore missing dots and spaces in the AM and PM names of the locale', () => {
+    adapter.setLocale('el-GR');
+    expect(adapter.getHours(adapter.parseTime('2:52 μμ')!)).toBe(14);
+    expect(adapter.getHours(adapter.parseTime('2:52μ.μ.')!)).toBe(14);
+  });
+
+  it('should parse the time strings that it formats', () => {
+    for (const locale of ['en-US', 'bg-BG', 'es-MX', 'ko-KR', 'zh-TW', 'el-GR', 'ms-MY']) {
+      adapter.setLocale(locale);
+
+      for (let hours = 0; hours < 24; hours++) {
+        const date = new Date(2024, JAN, 1, hours, 30);
+        const formatted = adapter.format(date, {hour: 'numeric', minute: 'numeric'});
+        const result = adapter.parseTime(formatted)!;
+        expect(adapter.compareTime(result, date)).withContext(`${formatted} (${locale})`).toBe(0);
+      }
+    }
+  });
+
   it('should parse a 12-hour time string using a dot separator', () => {
     const result = adapter.parseTime('2.52.46 PM')!;
     expect(result).toBeTruthy();
@@ -593,6 +632,10 @@ describe('NativeDateAdapter', () => {
     expect(adapter.isValid(adapter.parseTime('00:61:05')!)).toBe(false);
     expect(adapter.isValid(adapter.parseTime('14:52:78')!)).toBe(false);
     expect(adapter.isValid(adapter.parseTime('12:10 PM11:10 PM')!)).toBe(false);
+
+    adapter.setLocale('ko-KR');
+    expect(adapter.isValid(adapter.parseTime('오전 14:52')!)).toBe(false);
+    expect(adapter.isValid(adapter.parseTime('오후 14:52')!)).toBe(false);
   });
 
   it('should return null when parsing unsupported time values', () => {

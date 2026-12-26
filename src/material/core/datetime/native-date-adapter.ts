@@ -278,7 +278,7 @@ export class NativeDateAdapter extends DateAdapter<Date> {
       return userValue instanceof Date ? new Date(userValue.getTime()) : null;
     }
 
-    const value = userValue.trim();
+    const value = this._normalizeDayPeriod(userValue.trim());
 
     if (value.length === 0) {
       return null;
@@ -341,6 +341,36 @@ export class NativeDateAdapter extends DateAdapter<Date> {
     d.setUTCFullYear(date.getFullYear(), date.getMonth(), date.getDate());
     d.setUTCHours(date.getHours(), date.getMinutes(), date.getSeconds(), date.getMilliseconds());
     return dtf.format(d);
+  }
+
+  /**
+   * Replaces the current locale's names for AM and PM, which can also be in front of the time
+   * (e.g. `오후 2:30` in ko-KR), with an `AM` or `PM` at the end of the string.
+   * @param value Time string to normalize.
+   */
+  private _normalizeDayPeriod(value: string): string {
+    // Only compare the letters, because users may leave out the dots and spaces around them.
+    const getLetters = (str: string) => str.replace(/[^\p{L}\p{M}]/gu, '').toUpperCase();
+    const letters = getLetters(value);
+
+    if (letters.length > 0) {
+      const dtf = new Intl.DateTimeFormat(this.locale, {
+        hour: 'numeric',
+        hour12: true,
+        timeZone: 'utc',
+      });
+
+      for (const amPm of ['AM', 'PM']) {
+        const date = Date.UTC(2017, 0, 1, amPm === 'AM' ? 1 : 13);
+        const dayPeriod = dtf.formatToParts(date).find(part => part.type === 'dayPeriod');
+
+        if (dayPeriod && getLetters(dayPeriod.value) === letters) {
+          return value.replace(/^\D+|\D+$/g, '') + amPm;
+        }
+      }
+    }
+
+    return value;
   }
 
   /**

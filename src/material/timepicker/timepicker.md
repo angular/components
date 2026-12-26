@@ -237,11 +237,11 @@ The easiest way to ensure this is to import one of the provided date adapters:
 </table>
 
 **Note**: `provideNativeDateAdapter` implements time parsing using a regex which means that it
-only supports AM/PM time (e.g. `1:45 PM`) or 24-hour time (e.g. `22:45` or `22.45`). As such
-it won't work on locales with different formatting. We recommend using one of the provided date
-adapters mentioned above or creating your own adapter by extending the `DateAdapter` class from
-`@angular/material/core`. For example, if you want to use the `date-fns` adapter, you can update
-your `bootstrapApplication` format to the following:
+only supports AM/PM time (e.g. `1:45 PM`, or `오후 1:45` in Korean) or 24-hour time (e.g. `22:45` or
+`22.45`). As such it won't work on locales with different formatting. We recommend using one of the
+provided date adapters mentioned above or creating your own adapter by extending the `DateAdapter`
+class from `@angular/material/core`. For example, if you want to use the `date-fns` adapter, you can
+update your `bootstrapApplication` format to the following:
 
 ```ts
 import {provideDateFnsAdapter} from '@angular/material-date-fns-adapter';
