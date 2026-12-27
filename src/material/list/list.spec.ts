@@ -398,6 +398,66 @@ describe('MatList', () => {
 
     expect(buttonItem.hasAttribute('disabled')).toBe(false);
   });
+
+  it('should not activate a disabled link item on click', () => {
+    const fixture = TestBed.createComponent(NavListWithDisabledItem);
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('[mat-list-item]');
+    fixture.componentInstance.disableItem = true;
+    fixture.detectChanges();
+
+    expect(dispatchMouseEvent(link, 'click').defaultPrevented).toBe(true);
+    expect(fixture.componentInstance.clicked).not.toHaveBeenCalled();
+  });
+
+  it('should not activate a link item on click if the entire list is disabled', () => {
+    const fixture = TestBed.createComponent(NavListWithDisabledItem);
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('[mat-list-item]');
+    fixture.componentInstance.disableList = true;
+    fixture.detectChanges();
+
+    expect(dispatchMouseEvent(link, 'click').defaultPrevented).toBe(true);
+    expect(fixture.componentInstance.clicked).not.toHaveBeenCalled();
+  });
+
+  it('should only prevent the other default link actions while a link item is disabled', () => {
+    const fixture = TestBed.createComponent(NavListWithDisabledItem);
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('[mat-list-item]');
+    fixture.detectChanges();
+
+    for (const type of ['auxclick', 'contextmenu', 'dragstart']) {
+      expect(dispatchFakeEvent(link, type).defaultPrevented)
+        .withContext(`${type} on the enabled link`)
+        .toBe(false);
+    }
+
+    fixture.componentInstance.disableItem = true;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+
+    for (const type of ['auxclick', 'contextmenu', 'dragstart']) {
+      expect(dispatchFakeEvent(link, type).defaultPrevented)
+        .withContext(`${type} on the disabled link`)
+        .toBe(true);
+    }
+  });
+
+  it('should activate an enabled link item on click', () => {
+    const fixture = TestBed.createComponent(NavListWithDisabledItem);
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('[mat-list-item]');
+    fixture.detectChanges();
+
+    dispatchMouseEvent(link, 'click');
+    expect(fixture.componentInstance.clicked).toHaveBeenCalledTimes(1);
+  });
+
+  it('should not prevent clicks on a link inside of a disabled item that is not a link', () => {
+    const fixture = TestBed.createComponent(DisabledItemWithLinkInside);
+    const link: HTMLAnchorElement = fixture.nativeElement.querySelector('a');
+    fixture.detectChanges();
+
+    dispatchMouseEvent(link, 'click');
+    expect(fixture.componentInstance.preventedByItem).toBe(false);
+  });
 });
 
 class BaseTestList {
@@ -520,6 +580,42 @@ class ActionListWithDisabledList extends BaseTestList {
 class ActionListWithDisabledItem extends BaseTestList {
   @ViewChild(MatListItem) buttonItem!: MatListItem;
   disableItem = true;
+}
+
+@Component({
+  template: `
+  <mat-nav-list [disabled]="disableList">
+    <a mat-list-item href="#" [disabled]="disableItem" (click)="clicked($event)">
+      Paprika
+    </a>
+  </mat-nav-list>`,
+  imports: [MatListModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class NavListWithDisabledItem {
+  disableItem = false;
+  disableList = false;
+
+  // Prevents the default action so that an enabled link doesn't navigate the test page.
+  clicked = jasmine.createSpy('clicked').and.callFake((event: Event) => event.preventDefault());
+}
+
+@Component({
+  template: `
+  <mat-list (click)="listClicked($event)">
+    <mat-list-item [disabled]="true"><a href="#">Paprika</a></mat-list-item>
+  </mat-list>`,
+  imports: [MatListModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class DisabledItemWithLinkInside {
+  preventedByItem: boolean | undefined;
+
+  listClicked(event: Event) {
+    this.preventedByItem = event.defaultPrevented;
+    // Keeps the test page from navigating.
+    event.preventDefault();
+  }
 }
 
 @Component({

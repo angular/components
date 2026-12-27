@@ -18,6 +18,7 @@ import {
   NgZone,
   OnDestroy,
   QueryList,
+  Renderer2,
   Injector,
   signal,
 } from '@angular/core';
@@ -88,6 +89,8 @@ export abstract class MatListItemBase implements AfterViewInit, OnDestroy, Rippl
   protected _ngZone = inject(NgZone);
   private _listBase = inject(MatListBase, {optional: true});
   private _platform = inject(Platform);
+  private _renderer = inject(Renderer2);
+  private _cleanupLinkListeners: (() => void)[] | undefined;
 
   /** Query list matching list-item line elements. */
   abstract _lines: QueryList<MatListItemLine> | undefined;
@@ -196,6 +199,10 @@ export abstract class MatListItemBase implements AfterViewInit, OnDestroy, Rippl
     if (this._isButtonElement && !this._hostElement.hasAttribute('type')) {
       this._hostElement.setAttribute('type', 'button');
     }
+
+    if (this._hostElement.nodeName.toLowerCase() === 'a') {
+      this._setupAsAnchor();
+    }
   }
 
   ngAfterViewInit() {
@@ -205,6 +212,7 @@ export abstract class MatListItemBase implements AfterViewInit, OnDestroy, Rippl
 
   ngOnDestroy() {
     this._subscriptions.unsubscribe();
+    this._cleanupLinkListeners?.forEach(cleanup => cleanup());
     if (this._rippleRenderer !== null) {
       this._rippleRenderer._removeTriggerEvents();
     }
@@ -225,6 +233,29 @@ export abstract class MatListItemBase implements AfterViewInit, OnDestroy, Rippl
       inject(Injector),
     );
     this._rippleRenderer.setupTriggerEvents(this._hostElement);
+  }
+
+  /**
+   * Prevents users from following the link while the list item is disabled, because
+   * anchors don't support the native `disabled` attribute.
+   */
+  private _setupAsAnchor() {
+    // `auxclick`, `contextmenu` and `dragstart` are the ways of following a link that don't go
+    // through `click`: middle-click, the browser's link context menu and dragging the link.
+    this._cleanupLinkListeners = this._ngZone.runOutsideAngular(() =>
+      ['click', 'auxclick', 'contextmenu', 'dragstart'].map(type =>
+        this._renderer.listen(this._hostElement, type, (event: Event) => {
+          if (this.disabled) {
+            event.preventDefault();
+
+            // Also skip the other `click` listeners on the host, e.g. the one of `routerLink`.
+            if (type === 'click') {
+              event.stopImmediatePropagation();
+            }
+          }
+        }),
+      ),
+    );
   }
 
   /**
