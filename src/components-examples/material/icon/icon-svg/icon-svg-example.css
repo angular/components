@@ -1,0 +1,19 @@
+.example-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.example-large-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.example-heart-icon {
+  color: var(--mat-sys-error);
+}
+
+.example-star-icon {
+  color: var(--mat-sys-tertiary);
+}
