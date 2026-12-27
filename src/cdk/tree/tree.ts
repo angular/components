@@ -43,6 +43,7 @@ import {
   TrackByFunction,
   ViewChild,
   ViewContainerRef,
+  ViewRef,
   ViewEncapsulation,
   numberAttribute,
   inject,
@@ -253,6 +254,9 @@ export class CdkTree<T, K = T>
   private _nodes: BehaviorSubject<Map<K, CdkTreeNode<T, K>>> = new BehaviorSubject(
     new Map<K, CdkTreeNode<T, K>>(),
   );
+
+  /** The mapping between the view that was created for a node and the node itself. */
+  private _viewNodes = new WeakMap<ViewRef, CdkTreeNode<T, K>>();
 
   /**
    * Synchronous cache of nodes for the `TreeKeyManager`. This is separate
@@ -547,14 +551,20 @@ export class CdkTree<T, K = T>
     );
 
     // If the data itself changes, but keeps the same trackBy, we need to update the templates'
-    // context to reflect the new object.
+    // context and the nodes to reflect the new object.
+    let hasNewKeys = false;
     changes?.forEachIdentityChange((record: IterableChangeRecord<T>) => {
       const newData = record.item;
       if (record.currentIndex != undefined) {
-        const view = viewContainer.get(record.currentIndex);
+        const view = viewContainer.get(record.currentIndex)!;
         (view as EmbeddedViewRef<any>).context.$implicit = newData;
+        hasNewKeys = this._updateNodeData(view, newData) || hasNewKeys;
       }
     });
+
+    if (hasNewKeys) {
+      this._nodes.next(this._nodes.value);
+    }
 
     // Note: we only `detectChanges` from a top-level call, otherwise we risk overflowing
     // the call stack since this method is called recursively (see #29733.)
@@ -616,13 +626,14 @@ export class CdkTree<T, K = T>
 
     // Use default tree nodeOutlet, or nested node's nodeOutlet
     const container = viewContainer ? viewContainer : this._nodeOutlet.viewContainer;
-    container.createEmbeddedView(node.template, context, index);
+    const view = container.createEmbeddedView(node.template, context, index);
 
     // Set the data to just created `CdkTreeNode`.
     // The `CdkTreeNode` created from `createEmbeddedView` will be saved in static variable
     //     `mostRecentTreeNode`. We get it from static variable and pass the node data to it.
     if (CdkTreeNode.mostRecentTreeNode) {
       CdkTreeNode.mostRecentTreeNode.data = nodeData;
+      this._viewNodes.set(view, CdkTreeNode.mostRecentTreeNode);
     }
   }
 
@@ -829,6 +840,34 @@ export class CdkTree<T, K = T>
   _unregisterNode(node: CdkTreeNode<T, K>) {
     this._nodes.value.delete(this._getExpansionKey(node.data));
     this._nodes.next(this._nodes.value);
+  }
+
+  /**
+   * Updates the data of the node in a view that is reused for a new data object.
+   * Returns whether the node is now registered under a different key.
+   */
+  private _updateNodeData(view: ViewRef, data: T): boolean {
+    const node = this._viewNodes.get(view);
+
+    if (!node) {
+      return false;
+    }
+
+    const nodes = this._nodes.value;
+    const previousKey = this._getExpansionKey(node.data);
+    const key = this._getExpansionKey(data);
+    const isNewKey = key !== previousKey;
+
+    if (isNewKey) {
+      // If nodes exchange their data, the previous key might already belong to a different node.
+      if (nodes.get(previousKey) === node) {
+        nodes.delete(previousKey);
+      }
+      nodes.set(key, node);
+    }
+
+    node.data = data;
+    return isNewKey;
   }
 
   /**

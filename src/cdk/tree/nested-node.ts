@@ -15,7 +15,7 @@ import {
   QueryList,
   inject,
 } from '@angular/core';
-import {takeUntil} from 'rxjs/operators';
+import {startWith, switchMap, takeUntil} from 'rxjs/operators';
 
 import {CDK_TREE_NODE_OUTLET_NODE, CdkTreeNodeOutlet} from './outlet';
 import {CdkTreeNode} from './tree';
@@ -60,9 +60,12 @@ export class CdkNestedTreeNode<T, K = T>
 
   ngAfterContentInit() {
     this._dataDiffer = this._differs.find([]).create(this._tree.trackBy);
-    this._tree
-      ._getDirectChildren(this.data)
-      .pipe(takeUntil(this._destroyed))
+    this._dataChanges
+      .pipe(
+        startWith(undefined),
+        switchMap(() => this._tree._getDirectChildren(this.data)),
+        takeUntil(this._destroyed),
+      )
       .subscribe(result => this.updateChildrenNodes(result));
     this.nodeOutlet.changes
       .pipe(takeUntil(this._destroyed))

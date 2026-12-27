@@ -8,6 +8,7 @@
 import {
   ChangeDetectorRef,
   Component,
+  Directive,
   ElementRef,
   ErrorHandler,
   QueryList,
@@ -1203,6 +1204,142 @@ describe('CdkTree', () => {
     });
   });
 
+  describe('data updates of nodes with the same trackBy value', () => {
+    function getNode(fixture: ComponentFixture<TrackedTreeTestBase>, id: string): HTMLElement {
+      return getNodes(fixture.nativeElement).find(
+        node => node.querySelector('.tracked-node-id')!.textContent === id,
+      ) as HTMLElement;
+    }
+
+    function toggle(fixture: ComponentFixture<TrackedTreeTestBase>, id: string) {
+      getNode(fixture, id).querySelector<HTMLElement>('.tracked-node-id')!.click();
+      fixture.detectChanges();
+    }
+
+    /** Gets the IDs of the nodes that are visible to the user, in the order they're displayed. */
+    function getVisibleIds(fixture: ComponentFixture<TrackedTreeTestBase>): string[] {
+      return getNodes(fixture.nativeElement)
+        .filter(node => !node.parentElement!.closest('[hidden]'))
+        .map(node => node.querySelector('.tracked-node-id')!.textContent!);
+    }
+
+    function setData(fixture: ComponentFixture<TrackedTreeTestBase>, data: TrackedTestData[]) {
+      fixture.componentInstance.data.set(data);
+      fixture.detectChanges();
+    }
+
+    function createData(): TrackedTestData[] {
+      return [
+        {id: 'a', children: [{id: 'a1', children: [{id: 'a11', children: []}]}]},
+        {id: 'b', children: [{id: 'b1', children: []}]},
+        {id: 'c', children: []},
+      ];
+    }
+
+    for (const type of ['flat', 'nested'] as const) {
+      describe(`in a ${type} tree`, () => {
+        let fixture: ComponentFixture<TrackedTreeTestBase>;
+        let component: TrackedTreeTestBase;
+
+        beforeEach(() => {
+          fixture = TestBed.createComponent<TrackedTreeTestBase>(
+            type === 'flat' ? FlatTrackedTree : NestedTrackedTree,
+          );
+          component = fixture.componentInstance;
+          component.data.set(createData());
+        });
+
+        it('should be able to toggle a node after its data was replaced', () => {
+          fixture.detectChanges();
+          const node = getNode(fixture, 'a');
+          toggle(fixture, 'a');
+          expect(getVisibleIds(fixture)).toEqual(['a', 'a1', 'b', 'c']);
+
+          setData(fixture, createData());
+          expect(getNode(fixture, 'a')).withContext('Expected node to be reused').toBe(node);
+          expect(getVisibleIds(fixture)).toEqual(['a', 'b', 'c']);
+          expect(node.getAttribute('aria-expanded')).toBe('false');
+
+          toggle(fixture, 'a');
+          expect(getVisibleIds(fixture)).toEqual(['a', 'a1', 'b', 'c']);
+          expect(node.getAttribute('aria-expanded')).toBe('true');
+
+          toggle(fixture, 'a1');
+          expect(getVisibleIds(fixture)).toEqual(['a', 'a1', 'a11', 'b', 'c']);
+
+          toggle(fixture, 'a');
+          expect(getVisibleIds(fixture)).toEqual(['a', 'b', 'c']);
+        });
+
+        it('should keep nodes expanded and update their children when using an expansionKey', () => {
+          component.expansionKey = node => node.id;
+          fixture.detectChanges();
+          toggle(fixture, 'a');
+
+          const data = createData();
+          data[0].children.push({id: 'a2', children: []});
+          setData(fixture, data);
+          expect(getVisibleIds(fixture)).toEqual(['a', 'a1', 'a2', 'b', 'c']);
+
+          toggle(fixture, 'a');
+          expect(getVisibleIds(fixture)).toEqual(['a', 'b', 'c']);
+        });
+
+        it('should toggle the correct node after nodes with replaced data have moved', () => {
+          fixture.detectChanges();
+          const nodeB = getNode(fixture, 'b');
+
+          setData(fixture, createData().reverse());
+          expect(getVisibleIds(fixture)).toEqual(['c', 'b', 'a']);
+          expect(getNode(fixture, 'b')).withContext('Expected node to be reused').toBe(nodeB);
+
+          toggle(fixture, 'b');
+          expect(getVisibleIds(fixture)).toEqual(['c', 'b', 'b1', 'a']);
+        });
+
+        it('should update the ARIA attributes after the data was replaced', () => {
+          fixture.detectChanges();
+          setData(fixture, [...createData(), {id: 'd', children: []}].reverse());
+
+          const node = getNode(fixture, 'a');
+          expect(node.getAttribute('aria-level')).toBe('1');
+          expect(node.getAttribute('aria-posinset')).toBe('4');
+          expect(node.getAttribute('aria-setsize')).toBe('4');
+        });
+
+        it('should support keyboard navigation after the data was replaced', () => {
+          fixture.detectChanges();
+          setData(fixture, createData());
+
+          const nodeA = getNode(fixture, 'a');
+          nodeA.focus();
+          nodeA.dispatchEvent(createKeyboardEvent('keydown', undefined, 'ArrowRight'));
+          fixture.detectChanges();
+          expect(getVisibleIds(fixture)).toEqual(['a', 'a1', 'b', 'c']);
+
+          nodeA.dispatchEvent(createKeyboardEvent('keydown', undefined, 'ArrowDown'));
+          fixture.detectChanges();
+          expect(document.activeElement).toBe(getNode(fixture, 'a1'));
+        });
+
+        it('should emit expandedChange from the correct node if nodes exchange their data', () => {
+          component.trackBy = index => index;
+          component.expansionKey = node => node.id;
+          fixture.detectChanges();
+
+          const [a, b, c] = createData();
+          setData(fixture, [b, a, c]);
+          expect(getVisibleIds(fixture)).toEqual(['b', 'a', 'c']);
+
+          component.tree.expand(a);
+          component.tree.expand(b);
+          fixture.detectChanges();
+          expect(component.expandedChanges).toEqual(['a', 'b']);
+        });
+      });
+    }
+  });
+
   describe('with depth', () => {
     let fixture: ComponentFixture<DepthNestedCdkTreeApp>;
     let component: DepthNestedCdkTreeApp;
@@ -2249,3 +2386,63 @@ class IsExpandableOrderingTest {
     this.dataSource = data;
   }
 }
+
+interface TrackedTestData {
+  id: string;
+  children: TrackedTestData[];
+}
+
+@Directive()
+abstract class TrackedTreeTestBase {
+  readonly data = signal<TrackedTestData[]>([]);
+  readonly expandedChanges: string[] = [];
+  expansionKey: ((node: TrackedTestData) => string) | undefined;
+  trackBy: TrackByFunction<TrackedTestData> = (_index, node) => node.id;
+  getChildren = (node: TrackedTestData) => node.children;
+
+  @ViewChild(CdkTree) tree!: CdkTree<TrackedTestData, any>;
+}
+
+@Component({
+  template: `
+    <cdk-tree
+        [dataSource]="data()"
+        [childrenAccessor]="getChildren"
+        [trackBy]="trackBy"
+        [expansionKey]="expansionKey">
+      <cdk-tree-node
+          *cdkTreeNodeDef="let node"
+          [isExpandable]="node.children.length > 0"
+          (expandedChange)="expandedChanges.push(node.id)">
+        <span class="tracked-node-id" cdkTreeNodeToggle>{{node.id}}</span>
+      </cdk-tree-node>
+    </cdk-tree>
+  `,
+  imports: [CdkTreeModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class FlatTrackedTree extends TrackedTreeTestBase {}
+
+@Component({
+  template: `
+    <cdk-tree
+        #tree
+        [dataSource]="data()"
+        [childrenAccessor]="getChildren"
+        [trackBy]="trackBy"
+        [expansionKey]="expansionKey">
+      <cdk-nested-tree-node
+          *cdkTreeNodeDef="let node"
+          [isExpandable]="node.children.length > 0"
+          (expandedChange)="expandedChanges.push(node.id)">
+        <span class="tracked-node-id" cdkTreeNodeToggle>{{node.id}}</span>
+        <div [hidden]="!tree.isExpanded(node)">
+          <ng-container cdkTreeNodeOutlet />
+        </div>
+      </cdk-nested-tree-node>
+    </cdk-tree>
+  `,
+  imports: [CdkTreeModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class NestedTrackedTree extends TrackedTreeTestBase {}
