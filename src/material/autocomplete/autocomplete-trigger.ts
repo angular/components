@@ -514,7 +514,7 @@ export class MatAutocompleteTrigger
 
       if (!value) {
         this._clearPreviousSelectedOption(null, false);
-      } else if (this.panelOpen && !this.autocomplete.requireSelection) {
+      } else if (this.autocomplete && !this.autocomplete.requireSelection) {
         // Note that we don't reset this when `requireSelection` is enabled,
         // because the option will be reset when the panel is closed.
         const selectedOption = this.autocomplete.options?.find(option => option.selected);
