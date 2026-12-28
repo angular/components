@@ -404,15 +404,14 @@ export class MatTimepicker<D> implements OnDestroy, MatOptionParentComponent {
     const options = this.options();
 
     if (options !== null) {
+      this._optionsCacheKey = null;
       this._timeOptions = options;
     } else {
       const input = this._input();
       const adapter = this._dateAdapter;
-      const timeFormat = this._dateFormats.display.timeInput;
       const min = input?.min() || adapter.setTime(adapter.today(), 0, 0, 0);
       const max = input?.max() || adapter.setTime(adapter.today(), 23, 59, 0);
-      const cacheKey =
-        interval + '/' + adapter.format(min, timeFormat) + '/' + adapter.format(max, timeFormat);
+      const cacheKey = `${interval}/${this._getCacheKey(min)}/${this._getCacheKey(max)}`;
 
       // Don't re-generate the options if the inputs haven't changed.
       if (cacheKey !== this._optionsCacheKey) {
@@ -420,6 +419,23 @@ export class MatTimepicker<D> implements OnDestroy, MatOptionParentComponent {
         this._timeOptions = generateOptions(adapter, this._dateFormats, min, max, interval);
       }
     }
+  }
+
+  /**
+   * Gets a key that identifies a date and its time. The display format can't be used for this,
+   * because it usually leaves out the date and the seconds, which are a part of the option values.
+   * The ISO string isn't enough either, because some adapters only include the UTC date in it.
+   */
+  private _getCacheKey(value: D): string {
+    const adapter = this._dateAdapter;
+
+    return [
+      adapter.toIso8601(value),
+      adapter.getDate(value),
+      adapter.getHours(value),
+      adapter.getMinutes(value),
+      adapter.getSeconds(value),
+    ].join('/');
   }
 
   /**

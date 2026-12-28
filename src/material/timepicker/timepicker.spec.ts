@@ -604,6 +604,70 @@ describe('MatTimepicker', () => {
       ]);
     });
 
+    it('should update the options if only the seconds of the min value have changed', () => {
+      const fixture = TestBed.createComponent(StandaloneTimepicker);
+      fixture.componentInstance.min.set(createTime(9, 0));
+      fixture.detectChanges();
+      getInput(fixture).click();
+      fixture.detectChanges();
+      fixture.componentInstance.timepicker.close();
+      fixture.detectChanges();
+
+      const newMin = adapter.addSeconds(createTime(9, 0), 30);
+      fixture.componentInstance.min.set(newMin);
+      fixture.detectChanges();
+      getInput(fixture).click();
+      fixture.detectChanges();
+      getOptions()[0].click();
+      fixture.detectChanges();
+
+      expectSameTime(fixture.componentInstance.input.value(), newMin);
+    });
+
+    it('should use the current day if it has changed since the panel was last opened', () => {
+      const todaySpy = spyOn(adapter, 'today').and.callFake(() => new Date(2024, 0, 1));
+      const fixture = TestBed.createComponent(StandaloneTimepicker);
+      fixture.detectChanges();
+      getInput(fixture).click();
+      fixture.detectChanges();
+      fixture.componentInstance.timepicker.close();
+      fixture.detectChanges();
+
+      todaySpy.and.callFake(() => new Date(2024, 0, 2));
+      getInput(fixture).click();
+      fixture.detectChanges();
+      getOptions()[0].click();
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.input.value()).toEqual(new Date(2024, 0, 2));
+    });
+
+    it('should go back to the generated options when the custom options are removed', () => {
+      const fixture = TestBed.createComponent(StandaloneTimepicker);
+      fixture.componentInstance.min.set(createTime(9, 0));
+      fixture.componentInstance.max.set(createTime(10, 0));
+      fixture.detectChanges();
+      getInput(fixture).click();
+      fixture.detectChanges();
+      const generatedOptions = getOptions().map(o => o.textContent.trim());
+      fixture.componentInstance.timepicker.close();
+      fixture.detectChanges();
+
+      fixture.componentInstance.customOptions.set([{label: 'Noon', value: createTime(12, 0)}]);
+      fixture.detectChanges();
+      getInput(fixture).click();
+      fixture.detectChanges();
+      expect(getOptions().map(o => o.textContent.trim())).toEqual(['Noon']);
+      fixture.componentInstance.timepicker.close();
+      fixture.detectChanges();
+
+      fixture.componentInstance.customOptions.set(null);
+      fixture.detectChanges();
+      getInput(fixture).click();
+      fixture.detectChanges();
+      expect(getOptions().map(o => o.textContent.trim())).toEqual(generatedOptions);
+    });
+
     it('should take the interval into account when generating the options', () => {
       const fixture = TestBed.createComponent(StandaloneTimepicker);
       fixture.componentInstance.interval.set('3.5h');
