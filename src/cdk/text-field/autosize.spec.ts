@@ -63,6 +63,24 @@ describe('CdkTextareaAutosize', () => {
       .toBe(textarea.scrollHeight);
   });
 
+  it('should emit when the height changes', () => {
+    const heights: number[] = [];
+    const subscription = autosize.heightChanged.subscribe(height => heights.push(height));
+
+    textarea.value = 'Line\nLine\nLine\nLine\nLine';
+    fixture.detectChanges();
+    autosize.resizeToFitContent();
+
+    expect(heights.length).toBe(1);
+    expect(heights[0]).toBe(textarea.clientHeight);
+
+    // Resizing again without a height change should not emit again.
+    autosize.resizeToFitContent(true);
+    expect(heights.length).toBe(1);
+
+    subscription.unsubscribe();
+  });
+
   it('should keep the placeholder size if the value is shorter than the placeholder', () => {
     fixture = TestBed.createComponent(AutosizeTextAreaWithContent);
 

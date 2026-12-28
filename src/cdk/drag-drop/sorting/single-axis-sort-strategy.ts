@@ -286,7 +286,7 @@ export class SingleAxisSortStrategy implements DropListSortStrategy {
     // We need two loops for this, because we want all of the cached
     // positions to be up-to-date before we re-sort the item.
     this._itemPositions.forEach(({drag}) => {
-      if (this._dragDropRegistry.isDragging(drag)) {
+      if (drag.isDragging()) {
         // We need to re-sort the item manually, because the pointer move
         // events won't be dispatched while the user is scrolling.
         drag._sortFromLastPointerPosition();

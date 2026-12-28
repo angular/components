@@ -17,7 +17,7 @@
                  (expandedChange)="node.isExpanded = $event"
                  class="example-tree-node"
                  tabindex="0">
-    <button matIconButton cdkTreeNodeToggle
+    <button matIconButton cdkTreeNodeToggle tabindex="-1"
             [attr.aria-label]="'Toggle ' + node.name"
             [style.visibility]="node.expandable ? 'visible' : 'hidden'">
       <mat-icon class="mat-icon-rtl-mirror">

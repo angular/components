@@ -1656,6 +1656,30 @@ describe('MatMenu', () => {
       expect(disabledInteractiveItem.classList).toContain('mat-mdc-menu-item-disabled');
       expect(disabledInteractiveItem.classList).toContain('mat-mdc-menu-item-disabled-interactive');
     });
+
+    it('should prevent the default link actions on a disabled anchor item', () => {
+      const fixture = TestBed.createComponent(DisabledAnchorMenu);
+      fixture.detectChanges();
+
+      fixture.componentInstance.trigger.openMenu();
+      fixture.detectChanges();
+
+      const [disabledAnchor, enabledAnchor, disabledButton] = fixture.debugElement
+        .queryAll(By.css('.mat-mdc-menu-item'))
+        .map(item => item.nativeElement);
+
+      for (const type of ['auxclick', 'contextmenu', 'dragstart']) {
+        expect(dispatchFakeEvent(disabledAnchor, type).defaultPrevented)
+          .withContext(`${type} on the disabled anchor`)
+          .toBe(true);
+        expect(dispatchFakeEvent(enabledAnchor, type).defaultPrevented)
+          .withContext(`${type} on the enabled anchor`)
+          .toBe(false);
+        expect(dispatchFakeEvent(disabledButton, type).defaultPrevented)
+          .withContext(`${type} on the disabled button`)
+          .toBe(false);
+      }
+    });
   });
 
   describe('close event', () => {
@@ -2590,6 +2614,22 @@ class DisabledMenu {
 class DisabledInteractiveMenuItem {
   @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
   @ViewChild('triggerEl', {read: ElementRef}) triggerEl!: ElementRef<HTMLElement>;
+}
+
+@Component({
+  template: `
+    <button [matMenuTriggerFor]="menu">Toggle menu</button>
+    <mat-menu #menu="matMenu">
+      <a mat-menu-item href="#" disabled>Disabled link</a>
+      <a mat-menu-item href="#">Link</a>
+      <button mat-menu-item disabled>Disabled button</button>
+    </mat-menu>
+  `,
+  imports: [MatMenuTrigger, MatMenu, MatMenuItem],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class DisabledAnchorMenu {
+  @ViewChild(MatMenuTrigger) trigger!: MatMenuTrigger;
 }
 
 @Component({

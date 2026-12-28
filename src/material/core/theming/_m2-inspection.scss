@@ -1,6 +1,7 @@
 @use 'sass:list';
 @use 'sass:map';
 @use 'sass:meta';
+@use 'sass:string';
 @use './theming';
 @use '../m2/theming' as m2-theming;
 @use '../m2/typography-utils' as m2-typography-utils;
@@ -154,7 +155,7 @@ $_typography-properties: (font, font-family, line-height, font-size, letter-spac
     $font-size: m2-typography-utils.font-size($typography, $typescale);
     $line-height: m2-typography-utils.line-height($typography, $typescale);
     $font-family: m2-typography-utils.font-family($typography, $typescale);
-    @return ($font-weight list.slash($font-size, $line-height) $font-family);
+    @return string.unquote('#{$font-weight} #{$font-size}/#{$line-height} #{$font-family}');
   }
   @else if $property == font-family {
     $result: m2-typography-utils.font-family($typography, $typescale);

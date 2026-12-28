@@ -45,7 +45,7 @@ abstract class MatDateRangeInputPartBase<D>
   extends MatDatepickerInputBase<DateRange<D>>
   implements OnInit, AfterContentInit, DoCheck
 {
-  _rangeInput = inject<MatDateRangeInput<D>>(MatDateRangeInput);
+  _rangeInput: MatDateRangeInput<D> = inject<MatDateRangeInput<D>>(MatDateRangeInput);
   override _elementRef = inject<ElementRef<HTMLInputElement>>(ElementRef);
   _defaultErrorStateMatcher = inject(ErrorStateMatcher);
   private _injector = inject(Injector);

@@ -10,7 +10,9 @@ import {NumberInput, coerceNumberProperty} from '../coercion';
 import {
   Directive,
   ElementRef,
+  EventEmitter,
   Input,
+  Output,
   AfterViewInit,
   DoCheck,
   OnDestroy,
@@ -55,6 +57,11 @@ export class CdkTextareaAutosize implements AfterViewInit, DoCheck, OnDestroy {
   private _minRows!: number;
   private _maxRows!: number;
   private _enabled: boolean = true;
+  private _previousHeight?: number;
+
+  /** Emits the new height in pixels whenever the textarea height changes. */
+  @Output('cdkAutosizeHeightChanged')
+  readonly heightChanged = new EventEmitter<number>();
 
   /**
    * Value of minRows as of last resize. If the minRows has decreased, the
@@ -328,6 +335,11 @@ export class CdkTextareaAutosize implements AfterViewInit, DoCheck, OnDestroy {
 
     // Use the scrollHeight to know how large the textarea *would* be if fit its entire value.
     textarea.style.height = `${height}px`;
+
+    if (height !== this._previousHeight) {
+      this._previousHeight = height;
+      this.heightChanged.emit(height);
+    }
 
     this._ngZone.runOutsideAngular(() => {
       if (typeof requestAnimationFrame !== 'undefined') {

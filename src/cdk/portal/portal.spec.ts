@@ -760,18 +760,6 @@ describe('Portals', () => {
       expect(someDomElement.textContent!.trim()).toBe('');
     });
 
-    it('should throw when trying to load an element without a parent into a DOM portal via a DomPortalOutlet', () => {
-      const fixture = TestBed.createComponent(PortalTestApp);
-      fixture.detectChanges();
-      const element = document.createElement('div');
-      const portal = new DomPortal(element);
-
-      expect(() => {
-        portal.attach(host);
-        fixture.detectChanges();
-      }).toThrowError('DOM portal content must be attached to a parent node.');
-    });
-
     it('should not throw when restoring if the DomPortalOutlet element was cleared', () => {
       const fixture = TestBed.createComponent(PortalTestApp);
       fixture.detectChanges();

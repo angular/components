@@ -52,6 +52,7 @@ export class CdkTextareaAutosize implements AfterViewInit, DoCheck, OnDestroy {
     protected _document: Document;
     get enabled(): boolean;
     set enabled(value: boolean);
+    readonly heightChanged: EventEmitter<number>;
     get maxRows(): number;
     set maxRows(value: NumberInput);
     get minRows(): number;
@@ -74,7 +75,7 @@ export class CdkTextareaAutosize implements AfterViewInit, DoCheck, OnDestroy {
     _setMaxHeight(): void;
     _setMinHeight(): void;
     // (undocumented)
-    static ɵdir: i0.ɵɵDirectiveDeclaration<CdkTextareaAutosize, "textarea[cdkTextareaAutosize]", ["cdkTextareaAutosize"], { "minRows": { "alias": "cdkAutosizeMinRows"; "required": false; }; "maxRows": { "alias": "cdkAutosizeMaxRows"; "required": false; }; "enabled": { "alias": "cdkTextareaAutosize"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; }, {}, never, never, true, never>;
+    static ɵdir: i0.ɵɵDirectiveDeclaration<CdkTextareaAutosize, "textarea[cdkTextareaAutosize]", ["cdkTextareaAutosize"], { "minRows": { "alias": "cdkAutosizeMinRows"; "required": false; }; "maxRows": { "alias": "cdkAutosizeMaxRows"; "required": false; }; "enabled": { "alias": "cdkTextareaAutosize"; "required": false; }; "placeholder": { "alias": "placeholder"; "required": false; }; }, { "heightChanged": "cdkAutosizeHeightChanged"; }, never, never, true, never>;
     // (undocumented)
     static ɵfac: i0.ɵɵFactoryDeclaration<CdkTextareaAutosize, never>;
 }

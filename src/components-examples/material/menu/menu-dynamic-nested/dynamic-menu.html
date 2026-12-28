@@ -1,0 +1,12 @@
+<mat-menu>
+  @for (node of nodes(); track node) {
+    @if (node.children) {
+      <button mat-menu-item [disabled]="node.disabled" [matMenuTriggerFor]="subMenu.menu()">
+        {{node.label}}
+      </button>
+      <dynamic-menu #subMenu [nodes]="node.children" />
+    } @else {
+      <button mat-menu-item [disabled]="node.disabled">{{node.label}}</button>
+    }
+  }
+</mat-menu>

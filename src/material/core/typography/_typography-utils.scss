@@ -1,4 +1,4 @@
-@use 'sass:list';
+@use 'sass:string';
 
 /// Outputs the shorthand `font` CSS property, based on a set of typography values. Falls back to
 /// the individual properties if a value that isn't allowed in the shorthand is passed in.
@@ -26,6 +26,6 @@
   }
   @else {
     // Otherwise use the shorthand `font`, because it's the least amount of bytes.
-    font: $font-weight list.slash($font-size, $line-height) $font-family;
+    font: string.unquote('#{$font-weight} #{$font-size}/#{$line-height} #{$font-family}');
   }
 }

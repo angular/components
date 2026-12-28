@@ -277,12 +277,13 @@ export class GridPattern {
 
   /** Resets the active state of the grid if it is empty or stale. */
   resetStateEffect(): void {
+    const maybeDeletion = this._maybeDeletion();
     const hasReset = this.gridBehavior.resetState();
 
     if (hasReset) {
       // If the active state has been reset right after a focusout event, then
       // we know it's caused by a row/cell deletion.
-      if (this._maybeDeletion()) {
+      if (maybeDeletion) {
         this._deletion.set(true);
       } else {
         this._stateStale.set(true);

@@ -30,8 +30,12 @@ describe('BreakpointObserver', () => {
     mediaMatcher.clear();
   });
 
-  function wait(milliseconds: number) {
-    return new Promise(resolve => setTimeout(resolve, milliseconds));
+  async function waitForDebounce(): Promise<void> {
+    // First wait for the `setTimeout(..., 0)` calls scheduled by `FakeMediaQueryList.setMatches`
+    // to fire so that `BreakpointObserver`'s `debounceTime(0)` timer is scheduled.
+    await new Promise(resolve => setTimeout(resolve));
+    // Then wait for the `debounceTime(0)` timer to flush.
+    await new Promise(resolve => setTimeout(resolve, debounceTime));
   }
 
   it('retrieves the whether a query is currently matched', () => {
@@ -89,10 +93,10 @@ describe('BreakpointObserver', () => {
       queryMatchState = state.matches;
     });
 
-    await wait(debounceTime);
+    await waitForDebounce();
     expect(queryMatchState).toBeTruthy();
     mediaMatcher.setMatchesQuery(query, false);
-    await wait(debounceTime);
+    await waitForDebounce();
     expect(queryMatchState).toBeFalsy();
   });
 
@@ -107,12 +111,12 @@ describe('BreakpointObserver', () => {
 
     mediaMatcher.setMatchesQuery(queryOne, false);
     mediaMatcher.setMatchesQuery(queryTwo, false);
-    await wait(debounceTime);
+    await waitForDebounce();
     expect(state.breakpoints).toEqual({[queryOne]: false, [queryTwo]: false});
 
     mediaMatcher.setMatchesQuery(queryOne, true);
     mediaMatcher.setMatchesQuery(queryTwo, false);
-    await wait(debounceTime);
+    await waitForDebounce();
     expect(state.breakpoints).toEqual({[queryOne]: true, [queryTwo]: false});
   });
 
@@ -127,7 +131,7 @@ describe('BreakpointObserver', () => {
     const query = '(width: 999px)';
     breakpointObserver.observe(query).subscribe();
     mediaMatcher.setMatchesQuery(query, false);
-    await wait(debounceTime);
+    await waitForDebounce();
     expect(breakpointObserver.isMatched(query)).toBeFalsy();
   });
 
@@ -140,7 +144,7 @@ describe('BreakpointObserver', () => {
     mediaMatcher.setMatchesQuery(queryOne, false);
     mediaMatcher.setMatchesQuery(queryTwo, false);
 
-    await wait(debounceTime);
+    await waitForDebounce();
     expect(observer).toHaveBeenCalledTimes(1);
   });
 
@@ -158,14 +162,14 @@ describe('BreakpointObserver', () => {
 
     mediaMatcher.setMatchesQuery(queryOne, true);
     mediaMatcher.setMatchesQuery(queryTwo, false);
-    await wait(debounceTime);
+    await waitForDebounce();
 
     expect(emittedValues).toEqual([1, 2, 3, 4]);
     emittedValues = [];
 
     mediaMatcher.setMatchesQuery(queryOne, false);
     mediaMatcher.setMatchesQuery(queryTwo, true);
-    await wait(debounceTime);
+    await waitForDebounce();
 
     expect(emittedValues).toEqual([1, 3, 4]);
 

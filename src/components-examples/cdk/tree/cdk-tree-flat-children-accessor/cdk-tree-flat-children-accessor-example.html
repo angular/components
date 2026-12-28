@@ -16,7 +16,8 @@
                  [isDisabled]="!shouldRender(node)"
                  [isExpandable]="true"
                  class="example-tree-node">
-    <button matIconButton cdkTreeNodeToggle [attr.aria-label]="'Toggle ' + node.name">
+    <button matIconButton cdkTreeNodeToggle tabindex="-1"
+            [attr.aria-label]="'Toggle ' + node.name">
       <mat-icon class="mat-icon-rtl-mirror">
         {{tree.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
       </mat-icon>

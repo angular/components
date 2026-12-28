@@ -591,6 +591,23 @@ describe('Grid directives', () => {
         expect(rowPatternsAfter.length).toBe(3);
         expect(rowPatternsAfter[0].inputs.cells()[0].element()?.id).toBe('c1-0');
       });
+
+      it('should not refocus the active cell on row changes after focus has left the grid', async () => {
+        await setupGrid();
+        const cell = gridElement.querySelector('#c1-0') as HTMLElement;
+        cell.focus();
+        await fixture.whenStable();
+        expect(document.activeElement).toBe(cell);
+
+        cell.blur();
+        await fixture.whenStable();
+        expect(document.activeElement).toBe(document.body);
+
+        fixture.componentInstance.gridData.set(fixture.componentInstance.gridData().slice(1));
+        await fixture.whenStable();
+
+        expect(document.activeElement).toBe(document.body);
+      });
     });
   });
 

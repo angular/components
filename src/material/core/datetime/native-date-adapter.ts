@@ -363,6 +363,10 @@ export class NativeDateAdapter extends DateAdapter<Date> {
       let seconds: number | undefined = parsed[3] == null ? undefined : parseInt(parsed[3]);
       const amPm = parsed[4] as 'AM' | 'PM' | undefined;
 
+      if (amPm && hours > 12) {
+        return null;
+      }
+
       if (hours === 12) {
         hours = amPm === 'AM' ? 0 : hours;
       } else if (amPm === 'PM') {

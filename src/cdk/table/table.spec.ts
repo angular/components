@@ -2170,6 +2170,50 @@ describe('CdkTable', () => {
       assertStickyOffsets(884);
     });
 
+    it('should describe the full data set to assistive technology', async () => {
+      const {fixture, table} = await createVirtualScroll(TableWithVirtualScroll);
+      const dataLength = fixture.componentInstance.dataSource.data.length;
+      const getRowIndexes = (rows: Element[]) => rows.map(row => row.getAttribute('aria-rowindex'));
+
+      // One header row, every data row and one footer row.
+      expect(table.getAttribute('aria-rowcount')).toBe(`${dataLength + 2}`);
+      expect(getRowIndexes(getHeaderRows(table))).toEqual(['1']);
+      expect(getRowIndexes(getRows(table))).toEqual(Array.from({length: 10}, (_, i) => `${i + 2}`));
+      expect(getRowIndexes(getFooterRows(table))).toEqual([`${dataLength + 2}`]);
+
+      await triggerScroll(fixture, 1000);
+
+      // The first rendered row is now the 18th data row.
+      const rows = getRows(table);
+      expect(rows[0].textContent).toContain('a_18');
+      expect(getRowIndexes(rows)).toEqual(Array.from({length: rows.length}, (_, i) => `${i + 19}`));
+      expect(getRowIndexes(getHeaderRows(table))).toEqual(['1']);
+      expect(getRowIndexes(getFooterRows(table))).toEqual([`${dataLength + 2}`]);
+    });
+
+    it('should update aria-rowcount when data is added outside the rendered range', async () => {
+      const {fixture, table} = await createVirtualScroll(TableWithVirtualScroll);
+      const dataSource = fixture.componentInstance.dataSource;
+      const initialLength = dataSource.data.length;
+
+      dataSource.addData(5);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(dataSource.data.length).toBe(initialLength + 5);
+      expect(table.getAttribute('aria-rowcount')).toBe(`${initialLength + 7}`);
+      expect(getFooterRows(table)[0].getAttribute('aria-rowindex')).toBe(`${initialLength + 7}`);
+    });
+
+    it('should not set aria row attributes on tables without virtual scrolling', () => {
+      const fixture = TestBed.createComponent(NativeHtmlTableApp);
+      fixture.detectChanges();
+      const table = fixture.nativeElement.querySelector('table');
+
+      expect(table.hasAttribute('aria-rowcount')).toBe(false);
+      expect(getRows(table).some(row => row.hasAttribute('aria-rowindex'))).toBe(false);
+    });
+
     it('should force tables with virtual scrolling to have a fixed layout', async () => {
       const {fixture, table} = await createVirtualScroll(TableWithVirtualScroll);
       expect(fixture.componentInstance.isFixedLayout()).toBe(true);

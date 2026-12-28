@@ -16,7 +16,7 @@
                  [isDisabled]="!shouldRender(node)"
                  [isExpandable]="node.expandable"
                  class="example-tree-node">
-    <button matIconButton cdkTreeNodeToggle
+    <button matIconButton cdkTreeNodeToggle tabindex="-1"
             [attr.aria-label]="'Toggle ' + node.name"
             [style.visibility]="node.expandable ? 'visible' : 'hidden'">
       <mat-icon class="mat-icon-rtl-mirror">

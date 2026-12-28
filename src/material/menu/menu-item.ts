@@ -42,6 +42,9 @@ import {_CdkPrivateStyleLoader} from '@angular/cdk/private';
     '[class.mat-mdc-menu-item-disabled]': 'disabled',
     '[class.mat-mdc-menu-item-disabled-interactive]': 'disabledInteractive',
     '(click)': '_checkDisabled($event)',
+    '(auxclick)': '_preventDisabledLink($event)',
+    '(contextmenu)': '_preventDisabledLink($event)',
+    '(dragstart)': '_preventDisabledLink($event)',
     '(mouseenter)': '_handleMouseEnter()',
   },
   encapsulation: ViewEncapsulation.None,
@@ -152,6 +155,16 @@ export class MatMenuItem implements FocusableOption, AfterViewInit, OnDestroy {
     if (this.disabled) {
       event.preventDefault();
       event.stopPropagation();
+    }
+  }
+
+  /**
+   * Prevents the ways of following a disabled link that don't go through `click`:
+   * middle-click, the browser's link context menu and dragging the link.
+   */
+  _preventDisabledLink(event: Event): void {
+    if (this._isAnchor && this.disabled) {
+      event.preventDefault();
     }
   }
 

@@ -738,6 +738,8 @@ export class CdkTable<T>
     this._renderRows = this._getAllRenderRows();
     const changes = this._dataDiffer.diff(this._renderRows);
     if (!changes) {
+      // The rendered rows may be the same while the total amount of data changed.
+      this._updateAriaRowAttributes();
       this._updateNoDataRow();
       this.contentChanged.next();
       return;
@@ -781,6 +783,7 @@ export class CdkTable<T>
 
     // Update the meta context of a row's context data (index, count, first, last, ...)
     this._updateRowIndexContext();
+    this._updateAriaRowAttributes();
 
     this._updateNoDataRow();
 
@@ -1284,6 +1287,7 @@ export class CdkTable<T>
     }
 
     this._headerRowDefs.forEach((def, i) => this._renderRow(this._headerRowOutlet, def, i));
+    this._updateAriaRowAttributes();
     this.updateStickyHeaderRowStyles();
   }
 
@@ -1298,6 +1302,7 @@ export class CdkTable<T>
     }
 
     this._footerRowDefs.forEach((def, i) => this._renderRow(this._footerRowOutlet, def, i));
+    this._updateAriaRowAttributes();
     this.updateStickyFooterRowStyles();
   }
 
@@ -1423,6 +1428,39 @@ export class CdkTable<T>
         context.index = this._renderRows[renderIndex].dataIndex;
       }
     }
+  }
+
+  /**
+   * Sets `aria-rowcount` on the table and `aria-rowindex` on each rendered row when virtual
+   * scrolling is enabled. Only part of the data is in the DOM at a time, so without these
+   * assistive technology reports the number and position of the rendered rows instead of the
+   * rows in the whole table.
+   */
+  private _updateAriaRowAttributes() {
+    if (!this._virtualScrollEnabled()) {
+      return;
+    }
+
+    const headerRows = this._getRenderedRows(this._headerRowOutlet);
+    const dataRows = this._getRenderedRows(this._rowOutlet);
+    const footerRows = this._getRenderedRows(this._footerRowOutlet);
+    const dataLength = Array.isArray(this._data) ? this._data.length : 0;
+    // Conditional row definitions aren't supported with virtual scrolling,
+    // so each data object renders the same number of rows.
+    const rowsPerDataObject = this.multiTemplateDataRows ? this._rowDefs.length : 1;
+    const totalDataRows = dataLength * rowsPerDataObject;
+    const firstDataRowIndex =
+      headerRows.length + (this._renderedRange?.start ?? 0) * rowsPerDataObject + 1;
+
+    this._elementRef.nativeElement.setAttribute(
+      'aria-rowcount',
+      `${headerRows.length + totalDataRows + footerRows.length}`,
+    );
+    headerRows.forEach((row, i) => row.setAttribute('aria-rowindex', `${i + 1}`));
+    dataRows.forEach((row, i) => row.setAttribute('aria-rowindex', `${firstDataRowIndex + i}`));
+    footerRows.forEach((row, i) =>
+      row.setAttribute('aria-rowindex', `${headerRows.length + totalDataRows + i + 1}`),
+    );
   }
 
   /** Gets the column definitions for the provided row def. */

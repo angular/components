@@ -110,7 +110,7 @@ describe('theming inspection api', () => {
           letter-spacing: mat.get-theme-typography($theme, headline-1, letter-spacing);
         }
       `);
-      expect(css).toMatch('font: 300 96px / 96px Roboto, sans-serif;');
+      expect(css).toMatch('font: 300 96px/96px Roboto, sans-serif;');
       expect(css).toMatch('font-family: Roboto, sans-serif;');
       expect(css).toMatch('font-size: 96px;');
       expect(css).toMatch('font-weight: 300;');
