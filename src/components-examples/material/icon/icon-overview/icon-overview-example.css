@@ -1,0 +1,18 @@
+.example-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.example-small-icon {
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+}
+
+.example-large-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 48px;
+}
