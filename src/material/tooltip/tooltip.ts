@@ -505,6 +505,7 @@ export class MatTooltip implements OnDestroy, AfterViewInit {
       }
 
       this._detach();
+      this._overlayRef.dispose();
     }
 
     const scrollableAncestors = this._injector
