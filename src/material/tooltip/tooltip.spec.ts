@@ -314,6 +314,30 @@ describe('MatTooltip', () => {
       expect(tooltipDirective._overlayRef!.overlayElement.offsetTop).toBe(triggerRect.top + 100);
     });
 
+    it('should dispose previous overlay when showing with positionAtOrigin', async () => {
+      tooltipDirective.positionAtOrigin = true;
+
+      tooltipDirective.show(0, {x: 10, y: 20});
+      fixture.detectChanges();
+      await wait(0);
+
+      const firstOverlayRef = tooltipDirective._overlayRef!;
+      expect(firstOverlayRef).toBeTruthy();
+      const disposeSpy = spyOn(firstOverlayRef, 'dispose').and.callThrough();
+
+      tooltipDirective.hide(0);
+      fixture.detectChanges();
+      await wait(0);
+      finishCurrentTooltipAnimation(overlayContainerElement, false);
+
+      tooltipDirective.show(0, {x: 30, y: 40});
+      fixture.detectChanges();
+      await wait(0);
+
+      expect(disposeSpy).toHaveBeenCalledTimes(1);
+      expect(tooltipDirective._overlayRef).not.toBe(firstOverlayRef);
+    });
+
     it('should be able to disable tooltip interactivity', async () => {
       TestBed.resetTestingModule().configureTestingModule({
         providers: [
