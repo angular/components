@@ -159,6 +159,11 @@ export class MixedSortStrategy implements DropListSortStrategy {
     // with anything. In that case we find the item that's closest to the pointer.
     if (enterIndex === -1) {
       enterIndex = this._getClosestItemIndexToPointer(item, pointerX, pointerY);
+
+      // The closest index may not be allowed, in which case the item goes at the end of the list.
+      if (enterIndex > -1 && !this._sortPredicate(enterIndex, item)) {
+        enterIndex = -1;
+      }
     }
 
     const targetItem = this._activeItems[enterIndex] as DragRef | undefined;

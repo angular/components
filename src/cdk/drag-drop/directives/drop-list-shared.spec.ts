@@ -3587,6 +3587,43 @@ export function defineCommonDropListTests(config: {
       dispatchMouseEvent(document, 'mouseup');
     });
 
+    it('should not enter as first child if the sort predicate does not allow it', async () => {
+      const fixture = createComponent(ConnectedDropZones);
+
+      // Make sure there's only one item in the first list.
+      fixture.componentInstance.todo = ['things'];
+      fixture.detectChanges();
+
+      const item = fixture.componentInstance.groupedDragItems[0][0];
+      const targetInstance = fixture.componentInstance.dropInstances.get(1)!;
+      const targetZone = targetInstance.element.nativeElement;
+      const spy = jasmine
+        .createSpy('sort predicate spy')
+        .and.callFake((index: number) => index > 0);
+      targetInstance.sortPredicate = spy;
+
+      // Add some initial padding as the target drop zone
+      targetZone.style.paddingTop = '10px';
+
+      const targetRect = targetZone.getBoundingClientRect();
+
+      startDraggingViaMouse(fixture, item.element.nativeElement);
+      dispatchMouseEvent(document, 'mousemove', targetRect.left, targetRect.top);
+      fixture.detectChanges();
+
+      expect(spy).toHaveBeenCalledWith(0, item, targetInstance);
+      expect(Array.from(targetZone.children).map(child => child.textContent!.trim())).toEqual([
+        'Four',
+        'Five',
+        'Six',
+        'things',
+      ]);
+
+      dispatchMouseEvent(document, 'mouseup');
+      fixture.detectChanges();
+      await fixture.whenStable();
+    });
+
     it('should not throw when entering from the top with an intermediate sibling present', async () => {
       const fixture = createComponent(ConnectedDropZonesWithIntermediateSibling);
 
