@@ -589,6 +589,7 @@ describe('Listbox Pattern', () => {
         target: options[index].element(),
         shiftKey: mods?.shift,
         ctrlKey: mods?.control,
+        metaKey: mods?.meta,
         detail: 1,
         pointerType: 'mouse',
         clientX: 1,
@@ -709,6 +710,19 @@ describe('Listbox Pattern', () => {
         expect(listbox.inputs.value()).toEqual(['Apple']);
         listbox.onClick(click(options, 0, {control: true}));
         expect(listbox.inputs.value()).toEqual([]);
+      });
+
+      it('should toggle an option on meta + click', () => {
+        const {listbox, options} = getDefaultPatterns({
+          multi: signal(true),
+          selectionMode: signal('follow'),
+        });
+        listbox.onClick(click(options, 0));
+        expect(listbox.inputs.value()).toEqual(['Apple']);
+        listbox.onClick(click(options, 1, {meta: true}));
+        expect(listbox.inputs.value()).toEqual(['Apple', 'Apricot']);
+        listbox.onClick(click(options, 0, {meta: true}));
+        expect(listbox.inputs.value()).toEqual(['Apricot']);
       });
 
       it('should select a range of options on shift + click', () => {

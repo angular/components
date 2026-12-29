@@ -303,7 +303,7 @@ export class TreePattern<V> implements TreeInputs<V> {
     if (this.multi() && this.followFocus()) {
       return manager
         .on((e: PointerEvent) => this.goto(e, {selectOne: true}))
-        .on(Modifier.Ctrl, (e: PointerEvent) => this.goto(e, {toggle: true}));
+        .on([Modifier.Ctrl, Modifier.Meta], (e: PointerEvent) => this.goto(e, {toggle: true}));
     }
 
     if (this.multi() && !this.followFocus()) {

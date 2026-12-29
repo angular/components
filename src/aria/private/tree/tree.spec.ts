@@ -1118,6 +1118,18 @@ describe('Tree Pattern', () => {
         expect(tree.inputs.value()).toEqual(['Item 1']);
       });
 
+      it('should navigate and toggle selection on meta + click', () => {
+        const {tree, items} = createTree(treeExample, treeInputs);
+        const item0 = getItemByValue(items(), 'Item 0');
+        const item1 = getItemByValue(items(), 'Item 1');
+
+        tree.onClick(createClickEvent(item0.element()!)); // Select and expand Item 0
+        tree.onClick(createClickEvent(item1.element()!, {meta: true}));
+        expect(tree.inputs.value()).toEqual(['Item 0', 'Item 1']);
+        tree.onClick(createClickEvent(item0.element()!, {meta: true}));
+        expect(tree.inputs.value()).toEqual(['Item 1']);
+      });
+
       it('should navigate and select range from anchor on shift + click in follows focus & multi select mode', () => {
         const {tree, items} = createTree(treeExample, treeInputs);
         const item0 = getItemByValue(items(), 'Item 0');
