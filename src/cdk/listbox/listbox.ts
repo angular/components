@@ -724,13 +724,11 @@ export class CdkListbox<T = unknown> implements AfterContentInit, OnDestroy, Con
     const ctrlKeys = ['ctrlKey', 'metaKey'] as const;
 
     if (this.multiple && keyCode === A && hasModifierKey(event, ...ctrlKeys)) {
-      // Toggle all options off if they're all selected, otherwise toggle them all on.
-      this.triggerRange(
-        null,
-        0,
-        this.options.length - 1,
-        this.options.length !== this.value.length,
+      // Toggle all enabled options off if they're all selected, otherwise toggle them all on.
+      const hasDeselectedOptions = this.options.some(
+        option => !option.disabled && !option.isSelected(),
       );
+      this.triggerRange(null, 0, this.options.length - 1, hasDeselectedOptions);
       event.preventDefault();
       return;
     }
