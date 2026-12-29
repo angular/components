@@ -204,6 +204,9 @@ export abstract class CdkMenuBase
 
     if (this.orientation === 'horizontal') {
       this.keyManager.withHorizontalOrientation(this.dir?.value || 'ltr');
+      this.dir?.change
+        .pipe(takeUntil(this.destroyed))
+        .subscribe(direction => this.keyManager.withHorizontalOrientation(direction));
     } else {
       this.keyManager.withVerticalOrientation();
     }
