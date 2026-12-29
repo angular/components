@@ -673,6 +673,22 @@ describe('MatSelect', () => {
             .toBe(options[1].value);
         });
 
+        it('should search after the selected option when the typeahead interval changes', async () => {
+          const fixture = createComponent(BasicSelect);
+          const {control} = fixture.componentInstance;
+          control.setValue('eggs-5');
+          await fixture.whenStable();
+
+          fixture.componentInstance.typeaheadDebounceInterval = 10;
+          fixture.changeDetectorRef.markForCheck();
+          fixture.detectChanges();
+
+          dispatchEvent(select, createKeyboardEvent('keydown', 80, 'p'));
+          await wait(DEFAULT_TYPEAHEAD_DEBOUNCE_INTERVAL);
+
+          expect(control.value).toBe('pasta-6');
+        });
+
         it('should cancel the typeahead selection on blur', async () => {
           const fixture = createComponent(BasicSelect);
           const formControl = fixture.componentInstance.control;

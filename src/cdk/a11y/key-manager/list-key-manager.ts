@@ -18,7 +18,16 @@ import {
   UP_ARROW,
   hasModifierKey,
 } from '../../keycodes';
-import {EffectRef, Injector, QueryList, Signal, effect, isSignal, signal} from '@angular/core';
+import {
+  EffectRef,
+  Injector,
+  QueryList,
+  Signal,
+  effect,
+  isSignal,
+  signal,
+  untracked,
+} from '@angular/core';
 import {Subject, Subscription} from 'rxjs';
 import {Typeahead} from './typeahead';
 
@@ -156,6 +165,12 @@ export class ListKeyManager<T extends ListKeyManagerOption> {
       debounceInterval: typeof debounceInterval === 'number' ? debounceInterval : undefined,
       skipPredicate: item => this._skipPredicateFn(item),
     });
+
+    // Start searching after the active item even if it was set before typeahead was configured.
+    const activeIndex = untracked(this._activeItemIndex);
+    if (items[activeIndex] === untracked(this._activeItem)) {
+      this._typeahead.setCurrentSelectedItemIndex(activeIndex);
+    }
 
     this._typeaheadSubscription = this._typeahead.selectedItem.subscribe(item => {
       this.setActiveItem(item);

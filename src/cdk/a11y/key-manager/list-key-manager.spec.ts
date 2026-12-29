@@ -949,6 +949,16 @@ describe('Key managers', () => {
         expect(keyManager.activeItem).toBe(itemList.toArray()[3]);
       });
 
+      it('should start after the active item when the typeahead interval changes', async () => {
+        const newInterval = 10;
+        keyManager.setActiveItem(1); // "two"
+        keyManager.withTypeAhead(newInterval);
+        keyManager.onKeydown(createKeyboardEvent('keydown', 84, 't'));
+        await wait(newInterval + 100);
+
+        expect(keyManager.activeItem).toBe(itemList.toArray()[2]); // "three"
+      });
+
       it('should wrap back around if there were no matches after the active item', async () => {
         itemList.reset([
           new FakeFocusable('Bilbo'),
