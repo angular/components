@@ -260,9 +260,22 @@ export class CdkVirtualForOf<T>
       }
     }
 
-    return firstNode && lastNode
-      ? getOffset(orientation, 'end', lastNode) - getOffset(orientation, 'start', firstNode)
-      : 0;
+    if (!firstNode || !lastNode) {
+      return 0;
+    }
+
+    // In a horizontal RTL list the last node is to the left of the first one,
+    // so the outer edges have to be determined by looking at both nodes.
+    const start = Math.min(
+      getOffset(orientation, 'start', firstNode),
+      getOffset(orientation, 'start', lastNode),
+    );
+    const end = Math.max(
+      getOffset(orientation, 'end', firstNode),
+      getOffset(orientation, 'end', lastNode),
+    );
+
+    return end - start;
   }
 
   ngDoCheck() {
