@@ -200,7 +200,8 @@ export class SingleAxisSortStrategy implements DropListSortStrategy {
     if (
       !newPositionReference &&
       (newIndex == null || newIndex === -1 || newIndex < activeDraggables.length - 1) &&
-      this._shouldEnterAsFirstChild(pointerX, pointerY)
+      this._shouldEnterAsFirstChild(pointerX, pointerY) &&
+      this._sortPredicate(0, item)
     ) {
       newPositionReference = activeDraggables[0];
     }
