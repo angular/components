@@ -552,6 +552,75 @@ describe('MatPaginator', () => {
       .toBeNull();
   });
 
+  it('should be able to hide the paginator when there are less than two pages', () => {
+    const fixture = createComponent(MatPaginatorApp);
+    const component = fixture.componentInstance;
+    const hostElement: HTMLElement = fixture.nativeElement.querySelector('mat-paginator');
+
+    component.hidePageSize = true;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).not.toContain('mat-paginator-hidden');
+
+    component.length = 0;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).not.toContain('mat-paginator-hidden');
+
+    component.hideWhenEmpty = true;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).toContain('mat-paginator-hidden');
+
+    component.length = 10;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).toContain('mat-paginator-hidden');
+
+    component.length = 11;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).not.toContain('mat-paginator-hidden');
+
+    component.pageSize = 25;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).toContain('mat-paginator-hidden');
+
+    component.hideWhenEmpty = false;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).not.toContain('mat-paginator-hidden');
+  });
+
+  it('should not hide the paginator when hideWhenEmpty is true if the page size select is visible', () => {
+    const fixture = createComponent(MatPaginatorApp);
+    const component = fixture.componentInstance;
+    const hostElement: HTMLElement = fixture.nativeElement.querySelector('mat-paginator');
+
+    component.length = 5;
+    component.pageSize = 10;
+    component.hideWhenEmpty = true;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).not.toContain('mat-paginator-hidden');
+
+    component.pageSizeOptions = [];
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).toContain('mat-paginator-hidden');
+
+    component.pageSizeOptions = [5, 10, 25];
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).not.toContain('mat-paginator-hidden');
+
+    component.hidePageSize = true;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(hostElement.classList).toContain('mat-paginator-hidden');
+  });
+
   it('should be able to disable all the controls in the paginator via the binding', () => {
     const fixture = createComponent(MatPaginatorApp);
     const select: MatSelect = fixture.debugElement.query(
@@ -596,6 +665,7 @@ describe('MatPaginator', () => {
           pageSize: 7,
           pageSizeOptions: [7, 14, 21],
           hidePageSize: true,
+          hideWhenEmpty: true,
           showFirstLastButtons: true,
         } as MatPaginatorDefaultOptions,
       },
@@ -605,6 +675,7 @@ describe('MatPaginator', () => {
     expect(paginator.pageSize).toBe(7);
     expect(paginator.pageSizeOptions).toEqual([7, 14, 21]);
     expect(paginator.hidePageSize).toBe(true);
+    expect(paginator.hideWhenEmpty).toBe(true);
     expect(paginator.showFirstLastButtons).toBe(true);
   });
 
@@ -644,6 +715,7 @@ function getLastButton(fixture: ComponentFixture<any>): HTMLButtonElement {
                    [pageSize]="pageSize"
                    [pageSizeOptions]="pageSizeOptions"
                    [hidePageSize]="hidePageSize"
+                   [hideWhenEmpty]="hideWhenEmpty"
                    [selectConfig]="selectConfig"
                    [showFirstLastButtons]="showFirstLastButtons"
                    [length]="length"
@@ -659,6 +731,7 @@ class MatPaginatorApp {
   pageSize = 10;
   pageSizeOptions = [5, 10, 25, 100];
   hidePageSize = false;
+  hideWhenEmpty = false;
   showFirstLastButtons = false;
   length = 100;
   disabled = false;

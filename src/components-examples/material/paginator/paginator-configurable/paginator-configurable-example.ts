@@ -29,6 +29,7 @@ export class PaginatorConfigurableExample {
   pageSizeOptions = signal([5, 10, 25]);
 
   hidePageSize = signal(false);
+  hideWhenEmpty = signal(false);
   showPageSizeOptions = signal(true);
   showFirstLastButtons = signal(true);
   disabled = signal(false);

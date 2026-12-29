@@ -49,6 +49,10 @@ $fallbacks: m3-paginator.get-tokens();
   }
 }
 
+.mat-paginator-hidden {
+  visibility: hidden;
+}
+
 // Note: this wrapper element is only used to get the flexbox vertical centering to work
 // with the `min-height` on IE11. It can be removed if we drop support for IE.
 .mat-mdc-paginator-outer-container {
