@@ -297,6 +297,79 @@ describe('MatDateRangeInput', () => {
     expect(end.errors?.['matEndDateInvalid']).toBeFalsy();
   });
 
+  it('should clear an end date error when typing an earlier start date', () => {
+    const fixture = createComponent(StandardRangePicker);
+    fixture.detectChanges();
+    const {start, end, range} = fixture.componentInstance;
+    range.setValue({start: new Date(2020, 8, 9), end: new Date(2020, 8, 9)});
+
+    end.nativeElement.value = '9/8/2020';
+    dispatchFakeEvent(end.nativeElement, 'input');
+    fixture.detectChanges();
+    expect(range.controls.end.hasError('matEndDateInvalid')).toBe(true);
+
+    start.nativeElement.value = '9/7/2020';
+    dispatchFakeEvent(start.nativeElement, 'input');
+    fixture.detectChanges();
+    expect(range.controls.end.hasError('matEndDateInvalid')).toBe(false);
+    expect(range.valid).toBe(true);
+  });
+
+  it('should clear a start date error when typing a later end date', () => {
+    const fixture = createComponent(StandardRangePicker);
+    fixture.detectChanges();
+    const {start, end, range} = fixture.componentInstance;
+    range.setValue({start: new Date(2020, 8, 9), end: new Date(2020, 8, 9)});
+
+    start.nativeElement.value = '9/10/2020';
+    dispatchFakeEvent(start.nativeElement, 'input');
+    fixture.detectChanges();
+    expect(range.controls.start.hasError('matStartDateInvalid')).toBe(true);
+
+    end.nativeElement.value = '9/11/2020';
+    dispatchFakeEvent(end.nativeElement, 'input');
+    fixture.detectChanges();
+    expect(range.controls.start.hasError('matStartDateInvalid')).toBe(false);
+    expect(range.valid).toBe(true);
+  });
+
+  it('should keep the other input pristine and untouched when correcting a range', () => {
+    const fixture = createComponent(StandardRangePicker);
+    fixture.detectChanges();
+    const {start, range} = fixture.componentInstance;
+    range.setValue({start: new Date(2020, 8, 9), end: new Date(2020, 8, 8)});
+    expect(range.controls.end.hasError('matEndDateInvalid')).toBe(true);
+
+    start.nativeElement.value = '9/8/2020';
+    dispatchFakeEvent(start.nativeElement, 'input');
+    fixture.detectChanges();
+
+    expect(range.valid).toBe(true);
+    expect(range.controls.end.pristine).toBe(true);
+    expect(range.controls.end.untouched).toBe(true);
+  });
+
+  it('should not emit a change on a valid end date when correcting the start date', () => {
+    const fixture = createComponent(StandardRangePicker);
+    fixture.detectChanges();
+    const {start, range} = fixture.componentInstance;
+    range.setValue({start: new Date(2020, 8, 9), end: new Date(2020, 8, 9)});
+    const spy = jasmine.createSpy('end change');
+    const subscription = range.controls.end.valueChanges.subscribe(spy);
+
+    start.nativeElement.value = '9/10/2020';
+    dispatchFakeEvent(start.nativeElement, 'input');
+    fixture.detectChanges();
+    expect(range.controls.start.hasError('matStartDateInvalid')).toBe(true);
+
+    start.nativeElement.value = '9/9/2020';
+    dispatchFakeEvent(start.nativeElement, 'input');
+    fixture.detectChanges();
+    expect(range.valid).toBe(true);
+    expect(spy).not.toHaveBeenCalled();
+    subscription.unsubscribe();
+  });
+
   it('should pass the minimum date from the range input to the inner inputs', () => {
     const fixture = createComponent(StandardRangePicker);
     fixture.componentInstance.minDate = new Date(2020, 3, 2);
