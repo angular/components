@@ -848,6 +848,31 @@ describe('MatSlider', () => {
     });
   });
 
+  describe('slider with a step that does not divide the min', () => {
+    let fixture: ComponentFixture<SliderWithMinAndStep>;
+    let slider: MatSlider;
+    let input: MatSliderThumb;
+
+    beforeEach(() => {
+      fixture = createComponent(SliderWithMinAndStep);
+      fixture.detectChanges();
+      const sliderDebugElement = fixture.debugElement.query(By.directive(MatSlider));
+      slider = sliderDebugElement.componentInstance;
+      input = slider._getInput(_MatThumb.END) as MatSliderThumb;
+    });
+
+    it('should count the steps from the min when clicking', async () => {
+      await setValueByClick(slider, input, 5.5);
+      expect(input.value).toBe(5.5);
+
+      await setValueByClick(slider, input, 2.5);
+      expect(input.value).toBe(2.5);
+
+      await setValueByClick(slider, input, 9.5);
+      expect(input.value).toBe(9.5);
+    });
+  });
+
   describe('range slider with set step', () => {
     let fixture: ComponentFixture<RangeSliderWithStep>;
     let slider: MatSlider;
@@ -1877,6 +1902,18 @@ class RangeSliderWithValue {}
 class SliderWithStep {
   step = 25;
 }
+
+@Component({
+  template: `
+  <mat-slider min="0.5" max="10.5" step="1">
+    <input matSliderThumb>
+  </mat-slider>
+  `,
+  styles: SLIDER_STYLES,
+  imports: [MatSliderModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class SliderWithMinAndStep {}
 
 @Component({
   template: `
