@@ -399,6 +399,9 @@ export abstract class MatDatepickerBase<
   /** The view that the calendar should start in. */
   @Input() startView: 'month' | 'year' | 'multi-year' = 'month';
 
+  /** Whether to fill incomplete weeks with dates from the previous and next months. */
+  @Input({transform: booleanAttribute}) showAdjacentMonthDates: boolean = false;
+
   /**
    * Theme color of the datepicker's calendar. This API is supported in M2 themes only, it
    * has no effect in M3 themes. For color customization in M3, see https://material.angular.dev/components/datepicker/styling.

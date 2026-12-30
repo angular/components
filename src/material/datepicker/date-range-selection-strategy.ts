@@ -100,33 +100,41 @@ export class DefaultMatCalendarRangeStrategy<D> implements MatDateRangeSelection
     const adapter = this._dateAdapter;
 
     const isRange = adapter.compareDate(start, end) !== 0;
-    const diffYears = adapter.getYear(newDate) - adapter.getYear(dragOrigin);
-    const diffMonths = adapter.getMonth(newDate) - adapter.getMonth(dragOrigin);
-    const diffDays = adapter.getDate(newDate) - adapter.getDate(dragOrigin);
+    const diffDays = this._getDayDifference(dragOrigin, newDate);
 
     if (isRange && adapter.sameDate(dragOrigin, originalRange.start)) {
       start = newDate;
       if (adapter.compareDate(newDate, end) > 0) {
-        end = adapter.addCalendarYears(end, diffYears);
-        end = adapter.addCalendarMonths(end, diffMonths);
         end = adapter.addCalendarDays(end, diffDays);
       }
     } else if (isRange && adapter.sameDate(dragOrigin, originalRange.end)) {
       end = newDate;
       if (adapter.compareDate(newDate, start) < 0) {
-        start = adapter.addCalendarYears(start, diffYears);
-        start = adapter.addCalendarMonths(start, diffMonths);
         start = adapter.addCalendarDays(start, diffDays);
       }
     } else {
-      start = adapter.addCalendarYears(start, diffYears);
-      start = adapter.addCalendarMonths(start, diffMonths);
       start = adapter.addCalendarDays(start, diffDays);
-      end = adapter.addCalendarYears(end, diffYears);
-      end = adapter.addCalendarMonths(end, diffMonths);
       end = adapter.addCalendarDays(end, diffDays);
     }
 
     return new DateRange<D>(start, end);
+  }
+
+  /** Counts days across month boundaries without clamping dates in shorter months. */
+  private _getDayDifference(origin: D, target: D): number {
+    const adapter = this._dateAdapter;
+    const backwards = adapter.compareDate(origin, target) > 0;
+    let first = backwards ? target : origin;
+    const last = backwards ? origin : target;
+    const lastMonthStart = adapter.addCalendarDays(last, 1 - adapter.getDate(last));
+    let days = adapter.getDate(last) - adapter.getDate(first);
+
+    // Count each intervening month's days once, even across a year or daylight saving change.
+    while (adapter.compareDate(first, lastMonthStart) < 0) {
+      days += adapter.getNumDaysInMonth(first);
+      first = adapter.addCalendarMonths(first, 1);
+    }
+
+    return backwards ? -days : days;
   }
 }

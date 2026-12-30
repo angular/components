@@ -56,6 +56,7 @@ export class MatCalendarCell<D = any> {
     cssClasses?: MatCalendarCellCssClasses,
     public compareValue = value,
     public rawValue?: D,
+    readonly isAdjacentMonth?: boolean,
   ) {
     this.cssClasses = cssClasses instanceof Set ? Array.from(cssClasses) : cssClasses;
   }
@@ -604,7 +605,7 @@ export class MatCalendarBody<D = any> implements OnChanges, OnDestroy, AfterView
   };
 
   /** Finds the MatCalendarCell that corresponds to a DOM node. */
-  private _getCellFromElement(element: HTMLElement): MatCalendarCell | null {
+  _getCellFromElement(element: HTMLElement): MatCalendarCell | null {
     const cell = getCellElement(element);
 
     if (cell) {

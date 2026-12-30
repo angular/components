@@ -21,8 +21,9 @@
          [previewStart]="_previewStart()"
          [previewEnd]="_previewEnd()"
          [isRange]="_isRange()"
-         [labelMinRequiredCells]="3"
-         [activeCell]="_dateAdapter.getDate(activeDate) - 1"
+         [labelMinRequiredCells]="showAdjacentMonthDates ? 0 : 3"
+         [activeCell]="_dateAdapter.getDate(activeDate) - 1 +
+                       (showAdjacentMonthDates ? _firstWeekOffset() : 0)"
          [startDateAccessibleName]="startDateAccessibleName"
          [endDateAccessibleName]="endDateAccessibleName"
          (selectedValueChange)="_dateSelected($event)"

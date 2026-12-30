@@ -23,7 +23,7 @@ import {
 import {Component, signal, WritableSignal, ChangeDetectionStrategy} from '@angular/core';
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {By} from '@angular/platform-browser';
-import {MAT_DATE_FORMATS, provideNativeDateAdapter} from '../core';
+import {DateAdapter, MAT_DATE_FORMATS, provideNativeDateAdapter} from '../core';
 import {DEC, FEB, JAN, MAR, NOV} from '../testing';
 import {MatCalendarCellClassFunction, MatCalendarUserEvent} from './calendar-body';
 import {
@@ -722,6 +722,136 @@ describe('MatMonthView', () => {
             expect(focusSpy).not.toHaveBeenCalled();
           });
         });
+      });
+    });
+
+    describe('dates from adjacent months', () => {
+      let fixture: ComponentFixture<MatMonthView<Date>>;
+      let element: HTMLElement;
+
+      function getDates() {
+        return Array.from(element.querySelectorAll<HTMLButtonElement>('.mat-calendar-body-cell'));
+      }
+
+      beforeEach(() => {
+        fixture = TestBed.createComponent(MatMonthView<Date>);
+        element = fixture.nativeElement;
+        fixture.componentRef.setInput('activeDate', new Date(2024, JAN, 1));
+        fixture.componentRef.setInput('showAdjacentMonthDates', true);
+      });
+
+      it('should fill only the incomplete weeks and preserve focus when toggled', async () => {
+        fixture.detectChanges();
+        const dates = getDates();
+        expect(dates.length).toBe(35);
+        expect(dates[0].getAttribute('aria-label')).toBe('December 31, 2023');
+        expect(dates[34].getAttribute('aria-label')).toBe('February 3, 2024');
+        expect(element.querySelector('.mat-calendar-body-label')).toBeNull();
+        expect(element.querySelectorAll('.mat-calendar-body-adjacent-month').length).toBe(4);
+        expect(dates.filter(date => date.tabIndex === 0)).toEqual([dates[1]]);
+
+        dates[1].focus();
+        fixture.componentRef.setInput('showAdjacentMonthDates', false);
+        fixture.detectChanges();
+        await new Promise(resolve => setTimeout(resolve));
+        expect(document.activeElement).toBe(getDates()[0]);
+        expect(getDates().length).toBe(31);
+        expect(getDates()[0].tabIndex).toBe(0);
+        expect(element.querySelector('.mat-calendar-body-label')).not.toBeNull();
+      });
+
+      it('should keep four complete weeks and handle a six-week month after leap day', () => {
+        fixture.componentRef.setInput('activeDate', new Date(2015, FEB, 1));
+        fixture.detectChanges();
+        expect(getDates().length).toBe(28);
+        expect(element.querySelector('.mat-calendar-body-adjacent-month')).toBeNull();
+
+        fixture.componentRef.setInput('activeDate', new Date(2024, MAR, 1));
+        fixture.detectChanges();
+        const dates = getDates();
+        expect(dates.length).toBe(42);
+        expect(dates[4].getAttribute('aria-label')).toBe('February 29, 2024');
+        expect(dates[5].getAttribute('aria-label')).toBe('March 1, 2024');
+      });
+
+      it('should identify today and the ends of ranges across month boundaries', () => {
+        const previous = new Date(2023, DEC, 31);
+        const next = new Date(2024, FEB, 1);
+        spyOn(TestBed.inject(DateAdapter), 'today').and.returnValue(previous);
+        fixture.componentRef.setInput('selected', new DateRange(previous, new Date(2024, JAN, 2)));
+        fixture.componentRef.setInput('comparisonStart', new Date(2024, JAN, 30));
+        fixture.componentRef.setInput('comparisonEnd', next);
+        fixture.detectChanges();
+
+        const dates = getDates();
+        expect(dates[0].getAttribute('aria-current')).toBe('date');
+        expect(dates[0].getAttribute('aria-pressed')).toBe('true');
+        expect(dates[0].classList).toContain('mat-calendar-body-range-start');
+        expect(dates[32].classList).toContain('mat-calendar-body-comparison-end');
+        expect(dates[31].getAttribute('aria-pressed')).toBe('false');
+      });
+
+      it('should use the first weekday and date names from the adapter', () => {
+        const adapter = TestBed.inject(DateAdapter);
+        spyOn(adapter, 'getFirstDayOfWeek').and.returnValue(1);
+        spyOn(adapter, 'getDateNames').and.returnValue(
+          Array.from({length: 31}, (_, i) => 'day ' + (i + 1)),
+        );
+        fixture.detectChanges();
+        const dates = getDates();
+        expect(dates[0].textContent!.trim()).toBe('day 1');
+        expect(dates[34].textContent!.trim()).toBe('day 4');
+        expect(dates[34].getAttribute('aria-label')).toBe('February 4, 2024');
+      });
+
+      it('should respect date limits, filters and custom classes on adjacent dates', () => {
+        const select = jasmine.createSpy('select');
+        fixture.componentInstance.selectedChange.subscribe(select);
+        fixture.componentRef.setInput('minDate', new Date(2024, JAN, 1));
+        fixture.componentRef.setInput('maxDate', new Date(2024, FEB, 2));
+        fixture.componentRef.setInput('dateFilter', (date: Date) => date.getDay() !== 5);
+        fixture.componentRef.setInput('dateClass', (date: Date) =>
+          date.getMonth() === FEB ? 'february' : '',
+        );
+        fixture.detectChanges();
+
+        const dates = getDates();
+        expect(dates[32].classList).toContain('february');
+        expect(dates[32].classList).toContain('mat-calendar-body-adjacent-month');
+        for (const date of [dates[0], dates[33], dates[34]]) {
+          expect(date.getAttribute('aria-disabled')).toBe('true');
+          date.click();
+          dispatchKeyboardEvent(date, 'keydown', ENTER);
+          dispatchKeyboardEvent(date, 'keyup', ENTER);
+        }
+        expect(select).not.toHaveBeenCalled();
+      });
+
+      it('should select a directly focused adjacent date instead of the active date', () => {
+        const select = jasmine.createSpy('select');
+        fixture.componentInstance.selectedChange.subscribe(select);
+        fixture.detectChanges();
+
+        const previous = getDates()[0];
+        previous.focus();
+        fixture.detectChanges();
+        dispatchKeyboardEvent(previous, 'keydown', SPACE);
+        dispatchKeyboardEvent(previous, 'keyup', SPACE);
+        expect(select).toHaveBeenCalledOnceWith(new Date(2023, DEC, 31));
+      });
+
+      it('should navigate and select across a year boundary with the keyboard', () => {
+        const select = jasmine.createSpy('select');
+        fixture.componentInstance.selectedChange.subscribe(select);
+        fixture.detectChanges();
+
+        dispatchKeyboardEvent(getDates()[1], 'keydown', LEFT_ARROW);
+        fixture.detectChanges();
+        const active = element.querySelector('.mat-calendar-body-active')!;
+        expect(active.getAttribute('aria-label')).toBe('December 31, 2023');
+        dispatchKeyboardEvent(active, 'keydown', ENTER);
+        dispatchKeyboardEvent(active, 'keyup', ENTER);
+        expect(select).toHaveBeenCalledOnceWith(new Date(2023, DEC, 31));
       });
     });
 

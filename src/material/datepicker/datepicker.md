@@ -108,6 +108,19 @@ this document to fully understand the example).
 
 <!-- example(datepicker-views-selection) -->
 
+### Showing dates from adjacent months
+
+By default, the month view leaves empty cells before the first day of the month and after the
+last day. Set `showAdjacentMonthDates` on `<mat-datepicker>`, `<mat-date-range-picker>`, or
+`<mat-calendar>` to fill those cells with dates from the previous and next months. Selecting one
+of these dates switches the calendar to its month. The same date limits and filters apply.
+
+```html
+<input [matDatepicker]="picker" aria-label="Choose a date">
+<mat-datepicker-toggle [for]="picker" />
+<mat-datepicker #picker showAdjacentMonthDates />
+```
+
 ### Setting the selected date
 
 The type of values that the datepicker expects depends on the type of `DateAdapter` provided in your

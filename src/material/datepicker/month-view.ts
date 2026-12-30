@@ -24,6 +24,7 @@ import {
   AfterContentInit,
   ChangeDetectorRef,
   Component,
+  ElementRef,
   EventEmitter,
   Input,
   Output,
@@ -32,11 +33,13 @@ import {
   OnDestroy,
   SimpleChanges,
   OnChanges,
+  booleanAttribute,
   inject,
   signal,
 } from '@angular/core';
 import {DateAdapter, MAT_DATE_FORMATS, MatDateFormats} from '../core';
 import {Directionality} from '@angular/cdk/bidi';
+import {_getFocusedElementPierceShadowDom} from '@angular/cdk/platform';
 import {
   MatCalendarBody,
   MatCalendarCell,
@@ -73,12 +76,14 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
   private _dateFormats = inject<MatDateFormats>(MAT_DATE_FORMATS, {optional: true})!;
   _dateAdapter = inject<DateAdapter<D>>(DateAdapter, {optional: true})!;
   private _dir = inject(Directionality, {optional: true});
+  private _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private _rangeStrategy = inject<MatDateRangeSelectionStrategy<D>>(
     MAT_DATE_RANGE_SELECTION_STRATEGY,
     {optional: true},
   );
 
   private _rerenderSubscription = Subscription.EMPTY;
+  private _firstOfMonth!: D;
 
   /** Flag used to filter out space/enter keyup events that originated outside of the view. */
   private _selectionKeyPressed: boolean = false;
@@ -101,6 +106,9 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
     }
   }
   private _activeDate!: D;
+
+  /** Whether to fill incomplete weeks with dates from the previous and next months. */
+  @Input({transform: booleanAttribute}) showAdjacentMonthDates: boolean = false;
 
   /** The currently selected date. */
   @Input()
@@ -187,7 +195,7 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
   /** Grid of calendar cells representing the dates of the month. */
   _weeks = signal<MatCalendarCell[][]>([]);
 
-  /** The number of blank cells in the first row before the 1st of the month. */
+  /** The number of days before the first of the month in the first week. */
   _firstWeekOffset = signal(0);
 
   /** Start value of the currently-shown date range. */
@@ -211,7 +219,7 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
   /** Whether the user is currently selecting a range of dates. */
   _isRange = signal(false);
 
-  /** The date of the month that today falls on. Null if today is in another month. */
+  /** The comparison value for today's date. */
   _todayDate = signal<number | null>(null);
 
   /** The names of the weekdays. */
@@ -239,6 +247,14 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
 
   ngOnChanges(changes: SimpleChanges<this>) {
     const comparisonChange = changes['comparisonStart'] || changes['comparisonEnd'];
+    const adjacentDatesChange = changes['showAdjacentMonthDates'];
+
+    if (adjacentDatesChange && !adjacentDatesChange.firstChange) {
+      if (this._elementRef.nativeElement.contains(_getFocusedElementPierceShadowDom())) {
+        this._focusActiveCellAfterViewChecked();
+      }
+      this._createWeekCells();
+    }
 
     if (comparisonChange && !comparisonChange.firstChange) {
       this._setRanges(this.selected);
@@ -255,19 +271,16 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
 
   /** Handles when a new date is selected. */
   _dateSelected(event: MatCalendarUserEvent<number>) {
-    const date = event.value;
-    const selectedDate = this._getDateFromDayOfMonth(date);
-    let rangeStartDate: number | null;
-    let rangeEndDate: number | null;
+    const selectedDate = this._getDateFromDayOfMonth(event.value);
+    const value = this._getCellCompareValue(selectedDate);
 
-    if (this._selected instanceof DateRange) {
-      rangeStartDate = this._getDateInCurrentMonth(this._selected.start);
-      rangeEndDate = this._getDateInCurrentMonth(this._selected.end);
-    } else {
-      rangeStartDate = rangeEndDate = this._getDateInCurrentMonth(this._selected);
+    if (!this._hasSameMonthAndYear(selectedDate, this.activeDate)) {
+      this.activeDate = selectedDate;
+      this.activeDateChange.emit(this.activeDate);
+      this._focusActiveCellAfterViewChecked();
     }
 
-    if (rangeStartDate !== date || rangeEndDate !== date) {
+    if (this._rangeStart() !== value || this._rangeEnd() !== value) {
       this.selectedChange.emit(selectedDate);
     }
 
@@ -287,10 +300,16 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
    * updated value asynchronously via the `activeCell` Input.
    */
   _updateActiveDate(event: MatCalendarUserEvent<number>) {
-    const month = event.value;
+    const date = this._getDateFromDayOfMonth(event.value);
     const oldActiveDate = this._activeDate;
-    this.activeDate = this._getDateFromDayOfMonth(month);
 
+    // A pointer press focuses the button before the click. Wait for selection to change
+    // months, otherwise the focused button would be removed before it can receive the click.
+    if (!this._hasSameMonthAndYear(date, oldActiveDate)) {
+      return;
+    }
+
+    this.activeDate = date;
     if (this._dateAdapter.compareDate(oldActiveDate, this.activeDate)) {
       this.activeDateChange.emit(this._activeDate);
     }
@@ -302,50 +321,51 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
     // disabled ones from being selected. This may not be ideal, we should look into whether
     // navigation should skip over disabled dates, and if so, how to implement that efficiently.
 
-    const oldActiveDate = this._activeDate;
+    const adjacentCell = this._getAdjacentCell(event);
+    const oldActiveDate = adjacentCell?.rawValue ?? this._activeDate;
     const isRtl = this._isRtl();
 
     switch (event.keyCode) {
       case LEFT_ARROW:
-        this.activeDate = this._dateAdapter.addCalendarDays(this._activeDate, isRtl ? 1 : -1);
+        this.activeDate = this._dateAdapter.addCalendarDays(oldActiveDate, isRtl ? 1 : -1);
         break;
       case RIGHT_ARROW:
-        this.activeDate = this._dateAdapter.addCalendarDays(this._activeDate, isRtl ? -1 : 1);
+        this.activeDate = this._dateAdapter.addCalendarDays(oldActiveDate, isRtl ? -1 : 1);
         break;
       case UP_ARROW:
-        this.activeDate = this._dateAdapter.addCalendarDays(this._activeDate, -7);
+        this.activeDate = this._dateAdapter.addCalendarDays(oldActiveDate, -7);
         break;
       case DOWN_ARROW:
-        this.activeDate = this._dateAdapter.addCalendarDays(this._activeDate, 7);
+        this.activeDate = this._dateAdapter.addCalendarDays(oldActiveDate, 7);
         break;
       case HOME:
         this.activeDate = this._dateAdapter.addCalendarDays(
-          this._activeDate,
-          1 - this._dateAdapter.getDate(this._activeDate),
+          oldActiveDate,
+          1 - this._dateAdapter.getDate(oldActiveDate),
         );
         break;
       case END:
         this.activeDate = this._dateAdapter.addCalendarDays(
-          this._activeDate,
-          this._dateAdapter.getNumDaysInMonth(this._activeDate) -
-            this._dateAdapter.getDate(this._activeDate),
+          oldActiveDate,
+          this._dateAdapter.getNumDaysInMonth(oldActiveDate) -
+            this._dateAdapter.getDate(oldActiveDate),
         );
         break;
       case PAGE_UP:
         this.activeDate = event.altKey
-          ? this._dateAdapter.addCalendarYears(this._activeDate, -1)
-          : this._dateAdapter.addCalendarMonths(this._activeDate, -1);
+          ? this._dateAdapter.addCalendarYears(oldActiveDate, -1)
+          : this._dateAdapter.addCalendarMonths(oldActiveDate, -1);
         break;
       case PAGE_DOWN:
         this.activeDate = event.altKey
-          ? this._dateAdapter.addCalendarYears(this._activeDate, 1)
-          : this._dateAdapter.addCalendarMonths(this._activeDate, 1);
+          ? this._dateAdapter.addCalendarYears(oldActiveDate, 1)
+          : this._dateAdapter.addCalendarMonths(oldActiveDate, 1);
         break;
       case ENTER:
       case SPACE:
         this._selectionKeyPressed = true;
 
-        if (this._canSelect(this._activeDate)) {
+        if (adjacentCell?.enabled ?? this._canSelect(oldActiveDate)) {
           // Prevent unexpected default actions such as form submission.
           // Note that we only prevent the default action here while the selection happens in
           // `keyup` below. We can't do the selection here, because it can cause the calendar to
@@ -375,9 +395,8 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
         return;
     }
 
-    if (this._dateAdapter.compareDate(oldActiveDate, this.activeDate)) {
+    if (adjacentCell || this._dateAdapter.compareDate(oldActiveDate, this.activeDate)) {
       this.activeDateChange.emit(this.activeDate);
-
       this._focusActiveCellAfterViewChecked();
     }
 
@@ -388,8 +407,13 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
   /** Handles keyup events on the calendar body when calendar is in month view. */
   _handleCalendarBodyKeyup(event: KeyboardEvent): void {
     if (event.keyCode === SPACE || event.keyCode === ENTER) {
-      if (this._selectionKeyPressed && this._canSelect(this._activeDate)) {
-        this._dateSelected({value: this._dateAdapter.getDate(this._activeDate), event});
+      const adjacentCell = this._getAdjacentCell(event);
+      if (
+        this._selectionKeyPressed &&
+        (adjacentCell?.enabled ?? this._canSelect(this._activeDate))
+      ) {
+        const value = adjacentCell?.value ?? this._dateAdapter.getDate(this._activeDate);
+        this._dateSelected({value, event});
       }
 
       this._selectionKeyPressed = false;
@@ -408,14 +432,14 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
             [this._dateAdapter.getMonth(this.activeDate)].toLocaleUpperCase(),
     );
 
-    let firstOfMonth = this._dateAdapter.createDate(
+    this._firstOfMonth = this._dateAdapter.createDate(
       this._dateAdapter.getYear(this.activeDate),
       this._dateAdapter.getMonth(this.activeDate),
       1,
     );
     this._firstWeekOffset.set(
       (DAYS_PER_WEEK +
-        this._dateAdapter.getDayOfWeek(firstOfMonth) -
+        this._dateAdapter.getDayOfWeek(this._firstOfMonth) -
         this._dateAdapter.getFirstDayOfWeek()) %
         DAYS_PER_WEEK,
     );
@@ -441,62 +465,68 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
       // We can assume that this will be a range, because preview
       // events aren't fired for single date selections.
       const value = cell ? cell.rawValue! : null;
-      const previewRange = this._rangeStrategy.createPreview(
+      let previewRange = this._rangeStrategy.createPreview(
         value,
         this.selected as DateRange<D>,
         event,
       );
-      this._previewStart.set(this._getCellCompareValue(previewRange.start));
-      this._previewEnd.set(this._getCellCompareValue(previewRange.end));
 
       if (this.activeDrag && value) {
-        const dragRange = this._rangeStrategy.createDrag?.(
-          this.activeDrag.value,
-          this.selected as DateRange<D>,
-          value,
-          event,
-        );
-
-        if (dragRange) {
-          this._previewStart.set(this._getCellCompareValue(dragRange.start));
-          this._previewEnd.set(this._getCellCompareValue(dragRange.end));
-        }
+        previewRange = this._getDragRange(this.activeDrag.value, value, event) ?? previewRange;
       }
+
+      this._previewStart.set(this._getCellCompareValue(previewRange.start));
+      this._previewEnd.set(this._getCellCompareValue(previewRange.end));
     }
   }
 
-  /**
-   * Called when the user has ended a drag. If the drag/drop was successful,
-   * computes and emits the new range selection.
-   */
+  /** Emits the new range, or null if the user canceled the drag. */
   protected _dragEnded(event: MatCalendarUserEvent<D | null>) {
-    if (!this.activeDrag) return;
-
-    if (event.value) {
-      // Propagate drag effect
-      const dragDropResult = this._rangeStrategy?.createDrag?.(
-        this.activeDrag.value,
-        this.selected as DateRange<D>,
-        event.value,
-        event.event,
-      );
-
-      this.dragEnded.emit({value: dragDropResult ?? null, event: event.event});
-    } else {
-      this.dragEnded.emit({value: null, event: event.event});
+    if (this.activeDrag) {
+      const range = event.value
+        ? this._getDragRange(this.activeDrag.value, event.value, event.event)
+        : null;
+      this.dragEnded.emit({value: range, event: event.event});
     }
   }
 
-  /**
-   * Takes a day of the month and returns a new date in the same month and year as the currently
-   *  active date. The returned date will have the same day of the month as the argument date.
-   */
-  private _getDateFromDayOfMonth(dayOfMonth: number): D {
-    return this._dateAdapter.createDate(
-      this._dateAdapter.getYear(this.activeDate),
-      this._dateAdapter.getMonth(this.activeDate),
-      dayOfMonth,
+  /** Applies the same restrictions to the drag preview and the committed range. */
+  private _getDragRange(origin: D, target: D, event: Event): DateRange<D> | null {
+    if (this.showAdjacentMonthDates && !this._shouldEnableDate(target)) {
+      return null;
+    }
+
+    const range = this._rangeStrategy?.createDrag?.(
+      origin,
+      this.selected as DateRange<D>,
+      target,
+      event,
     );
+
+    // Dragging the middle of a range can move an endpoint beyond the drop target.
+    if (
+      this.showAdjacentMonthDates &&
+      range &&
+      ((range.start && !this._shouldEnableDate(range.start)) ||
+        (range.end && !this._shouldEnableDate(range.end)))
+    ) {
+      return null;
+    }
+    return range ?? null;
+  }
+
+  /** Directly focusing an adjacent date doesn't change the displayed month. */
+  private _getAdjacentCell(event: KeyboardEvent): MatCalendarCell<D> | null {
+    if (this.showAdjacentMonthDates && event.target) {
+      const cell = this._matCalendarBody._getCellFromElement(event.target as HTMLElement);
+      return cell?.isAdjacentMonth ? cell : null;
+    }
+    return null;
+  }
+
+  /** Cell values count from the first of the month, including days outside it. */
+  private _getDateFromDayOfMonth(dayOfMonth: number): D {
+    return this._dateAdapter.addCalendarDays(this._firstOfMonth, dayOfMonth - 1);
   }
 
   /** Initializes the weekdays. */
@@ -516,30 +546,34 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
   private _createWeekCells() {
     const daysInMonth = this._dateAdapter.getNumDaysInMonth(this.activeDate);
     const dateNames = this._dateAdapter.getDateNames();
-    const weeks: MatCalendarCell[][] = [[]];
-    for (let i = 0, cell = this._firstWeekOffset(); i < daysInMonth; i++, cell++) {
-      if (cell == DAYS_PER_WEEK) {
+    const offset = this._firstWeekOffset();
+    const start = this.showAdjacentMonthDates ? 0 : offset;
+    const end = this.showAdjacentMonthDates
+      ? Math.ceil((offset + daysInMonth) / DAYS_PER_WEEK) * DAYS_PER_WEEK
+      : offset + daysInMonth;
+    const weeks: MatCalendarCell[][] = [];
+
+    for (let i = start; i < end; i++) {
+      if (i === start || i % DAYS_PER_WEEK === 0) {
         weeks.push([]);
-        cell = 0;
       }
-      const date = this._dateAdapter.createDate(
-        this._dateAdapter.getYear(this.activeDate),
-        this._dateAdapter.getMonth(this.activeDate),
-        i + 1,
-      );
+
+      const day = i - offset + 1;
+      const date = this._getDateFromDayOfMonth(day);
       const enabled = this._shouldEnableDate(date);
       const ariaLabel = this._dateAdapter.format(date, this._dateFormats.display.dateA11yLabel);
       const cellClasses = this.dateClass ? this.dateClass(date, 'month') : undefined;
 
       weeks[weeks.length - 1].push(
         new MatCalendarCell<D>(
-          i + 1,
-          dateNames[i],
+          day,
+          dateNames[this._dateAdapter.getDate(date) - 1],
           ariaLabel,
           enabled,
           cellClasses,
           this._getCellCompareValue(date)!,
           date,
+          day < 1 || day > daysInMonth,
         ),
       );
     }
@@ -554,16 +588,6 @@ export class MatMonthView<D> implements AfterContentInit, OnChanges, OnDestroy {
       (!this.maxDate || this._dateAdapter.compareDate(date, this.maxDate) <= 0) &&
       (!this.dateFilter || this.dateFilter(date))
     );
-  }
-
-  /**
-   * Gets the date in this month that the given Date falls on.
-   * Returns null if the given Date is in another month.
-   */
-  private _getDateInCurrentMonth(date: D | null): number | null {
-    return date && this._hasSameMonthAndYear(date, this.activeDate)
-      ? this._dateAdapter.getDate(date)
-      : null;
   }
 
   /** Checks whether the 2 dates are non-null and fall within the same month of the same year. */

@@ -4,6 +4,7 @@ import {OverlayContainer} from '@angular/cdk/overlay';
 import {
   dispatchFakeEvent,
   dispatchKeyboardEvent,
+  dispatchMouseEvent,
   provideFakeDirectionality,
 } from '@angular/cdk/testing/private';
 import {
@@ -528,6 +529,84 @@ describe('MatDateRangeInput', () => {
 
     expect(end.nativeElement.getAttribute('min')).toContain('2020');
     expect(end.nativeElement.getAttribute('max')).toContain('2020');
+  });
+
+  describe('dates from adjacent months', () => {
+    function openPicker(start: Date, end: Date | null = null, maxDate: Date | null = null) {
+      const fixture = createComponent(StandardRangePicker);
+      const {range} = fixture.componentInstance;
+      range.setValue({start, end});
+      fixture.componentInstance.maxDate = maxDate;
+      fixture.detectChanges();
+
+      const {rangePicker} = fixture.componentInstance;
+      rangePicker.showAdjacentMonthDates = true;
+      rangePicker.open();
+      fixture.detectChanges();
+
+      const overlay = TestBed.inject(OverlayContainer).getContainerElement();
+      const target = overlay.querySelector<HTMLButtonElement>('[aria-label="February 1, 2024"]')!;
+      return {fixture, range, rangePicker, overlay, target};
+    }
+
+    it('should preview and select a range ending in the next month', () => {
+      const start = new Date(2024, 0, 30);
+      const {fixture, range, rangePicker, overlay, target} = openPicker(start);
+      dispatchMouseEvent(target, 'mouseenter');
+      fixture.detectChanges();
+      expect(overlay.querySelectorAll('.mat-calendar-body-in-preview').length).toBe(3);
+      expect(target.classList).toContain('mat-calendar-body-preview-end');
+
+      target.click();
+      fixture.detectChanges();
+      expect(range.controls.start.value).toEqual(start);
+      expect(range.controls.end.value).toEqual(new Date(2024, 1, 1));
+      expect(rangePicker.opened).toBe(false);
+    });
+
+    it('should preserve the range length when dragging into a shorter adjacent month', () => {
+      const {fixture, range, overlay, target} = openPicker(
+        new Date(2024, 0, 29),
+        new Date(2024, 0, 31),
+      );
+      const origin = overlay.querySelector('[aria-label="January 30, 2024"]')!;
+      dispatchMouseEvent(origin, 'mousedown');
+      fixture.detectChanges();
+      dispatchMouseEvent(target, 'mouseenter');
+      fixture.detectChanges();
+      expect(overlay.querySelectorAll('.mat-calendar-body-in-preview').length).toBe(3);
+
+      dispatchMouseEvent(target, 'mouseup');
+      fixture.detectChanges();
+      expect(range.controls.start.value).toEqual(new Date(2024, 0, 31));
+      expect(range.controls.end.value).toEqual(new Date(2024, 1, 2));
+    });
+
+    it('should not allow a range to be dragged onto a disabled adjacent date', () => {
+      const lastDay = new Date(2024, 0, 31);
+      const {fixture, range, overlay, target} = openPicker(new Date(2024, 0, 30), lastDay, lastDay);
+      dispatchMouseEvent(overlay.querySelector('.mat-calendar-body-range-end')!, 'mousedown');
+      fixture.detectChanges();
+      dispatchMouseEvent(target, 'mouseup');
+      fixture.detectChanges();
+      expect(range.controls.end.value).toEqual(lastDay);
+    });
+
+    it('should reject a drag that moves an endpoint beyond the last enabled date', () => {
+      const start = new Date(2024, 0, 29);
+      const end = new Date(2024, 0, 31);
+      const {fixture, range, overlay, target} = openPicker(start, end, new Date(2024, 1, 1));
+      const origin = overlay.querySelector('[aria-label="January 30, 2024"]')!;
+      dispatchMouseEvent(origin, 'mousedown');
+      fixture.detectChanges();
+      dispatchMouseEvent(target, 'mouseenter');
+      fixture.detectChanges();
+      expect(overlay.querySelector('.mat-calendar-body-in-preview')).toBeNull();
+
+      dispatchMouseEvent(target, 'mouseup');
+      fixture.detectChanges();
+      expect(range.value).toEqual({start, end});
+    });
   });
 
   it('should pass the range input value through to the calendar', () => {

@@ -206,6 +206,17 @@ $fallbacks: m3-datepicker.get-tokens();
   }
 }
 
+.mat-calendar-body-adjacent-month > .mat-calendar-body-cell-content {
+  @include _unselected-cell {
+    $color: token-utils.slot(datepicker-calendar-date-text-color, $fallbacks);
+    color: color-mix(in srgb, #{$color} 70%, transparent);
+
+    @include cdk.high-contrast {
+      font-style: italic;
+    }
+  }
+}
+
 .mat-calendar-body-disabled {
   cursor: default;
 

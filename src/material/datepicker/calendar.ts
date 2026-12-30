@@ -22,6 +22,7 @@ import {
   SimpleChanges,
   ViewChild,
   ViewEncapsulation,
+  booleanAttribute,
   inject,
 } from '@angular/core';
 import {DateAdapter, MAT_DATE_FORMATS, MatDateFormats} from '../core';
@@ -286,6 +287,9 @@ export class MatCalendar<D> implements AfterContentInit, AfterViewChecked, OnDes
 
   /** Whether the calendar should be started in month or year view. */
   @Input() startView: MatCalendarView = 'month';
+
+  /** Whether to fill incomplete weeks with dates from the previous and next months. */
+  @Input({transform: booleanAttribute}) showAdjacentMonthDates: boolean = false;
 
   /** The currently selected date. */
   @Input()
@@ -557,10 +561,7 @@ export class MatCalendar<D> implements AfterContentInit, AfterViewChecked, OnDes
 
   /** Returns the component instance that corresponds to the current calendar view. */
   private _getCurrentViewComponent():
-    | MatMonthView<D>
-    | MatYearView<D>
-    | MatMultiYearView<D>
-    | undefined {
+    MatMonthView<D> | MatYearView<D> | MatMultiYearView<D> | undefined {
     // The return type is explicitly written as a union to ensure that the Closure compiler does
     // not optimize calls to _init(). Without the explicit return type, TypeScript narrows it to
     // only the first component type. See https://github.com/angular/components/issues/22996.

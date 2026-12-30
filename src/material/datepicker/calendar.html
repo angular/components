@@ -4,6 +4,7 @@
   @switch (currentView) {
     @case ('month') {
         <mat-month-view [(activeDate)]="activeDate"
+            [showAdjacentMonthDates]="showAdjacentMonthDates"
             [selected]="selected"
             [dateFilter]="dateFilter"
             [maxDate]="maxDate"

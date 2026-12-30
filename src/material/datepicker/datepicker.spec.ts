@@ -115,6 +115,24 @@ describe('MatDatepicker', () => {
         expect(document.querySelector('.cdk-overlay-pane.mat-datepicker-popup')).not.toBeNull();
       });
 
+      it('should select a date in the previous year when adjacent dates are shown', () => {
+        testComponent.showAdjacentMonthDates = true;
+        fixture.changeDetectorRef.markForCheck();
+        fixture.detectChanges();
+        testComponent.datepicker.open();
+        fixture.detectChanges();
+
+        const previous = document.querySelector<HTMLButtonElement>('.mat-calendar-body-cell')!;
+        previous.focus();
+        fixture.detectChanges();
+        expect(previous.isConnected).toBe(true);
+        previous.click();
+        fixture.detectChanges();
+
+        expect(model.selection).toEqual(new Date(2019, DEC, 29));
+        expect(testComponent.datepicker.opened).toBe(false);
+      });
+
       it('touch should open dialog', () => {
         testComponent.touch = true;
         fixture.changeDetectorRef.markForCheck();
@@ -2469,6 +2487,7 @@ const inputFixedWidthStyles = `
     <input [matDatepicker]="d" [value]="date" [min]="min" [max]="max">
     <mat-datepicker #d
       [touchUi]="touch"
+      [showAdjacentMonthDates]="showAdjacentMonthDates"
       [disabled]="disabled"
       [opened]="opened"
       [xPosition]="xPosition"
@@ -2479,6 +2498,7 @@ const inputFixedWidthStyles = `
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class StandardDatepicker {
+  showAdjacentMonthDates = false;
   opened = false;
   touch = false;
   disabled = false;
