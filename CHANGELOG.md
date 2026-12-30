@@ -1,3 +1,25 @@
+<a name="22.4.0-next.5"></a>
+# 22.4.0-next.5 "copernicium-caravan" (2026-12-30)
+### cdk
+| Commit | Type | Description |
+| -- | -- | -- |
+| [e949f2f24](https://github.com/angular/components/commit/e949f2f24338581de781e136c09d71852247e98f) | feat | **text-field:** emit when autosize height changes ([#34306](https://github.com/angular/components/pull/34306)) |
+| [506aa611f](https://github.com/angular/components/commit/506aa611f2b733d710038c5a91d78c1330a0e978) | fix | **clipboard:** let `Clipboard.copy` refocus prior focus without initiating scoll ([#33217](https://github.com/angular/components/pull/33217)) |
+| [666e40284](https://github.com/angular/components/commit/666e40284c5dd16e9ae0dea42ad44e5de3f008a6) | fix | **drag-drop:** error when scrolling while pressing an item during the drop animation ([#34319](https://github.com/angular/components/pull/34319)) |
+| [527993adb](https://github.com/angular/components/commit/527993adb37cc70dcb8d821c72f8096b0ff782d4) | fix | **drag-drop:** sort predicate not checked when entering a list from the edge ([#34340](https://github.com/angular/components/pull/34340)) |
+| [4e1dd5a2f](https://github.com/angular/components/commit/4e1dd5a2fdf4a7547b2ac3c85e840574ee48e69f) | fix | **listbox:** deselect all with ctrl + a when some options are disabled ([#34330](https://github.com/angular/components/pull/34330)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [090d5916f](https://github.com/angular/components/commit/090d5916ff8d7214882edc87046974def7714ce8) | feat | **paginator:** add ability to hide when empty ([#34329](https://github.com/angular/components/pull/34329)) |
+| [fd1fd3601](https://github.com/angular/components/commit/fd1fd3601f749fb95f773143af4451970dfcc6a9) | fix | **autocomplete:** deselect option when typing while the panel is closed ([#34339](https://github.com/angular/components/pull/34339)) |
+| [a7fc27c05](https://github.com/angular/components/commit/a7fc27c0572dc21fa197ce59616524a809a33fc2) | fix | **core:** deprecation warning with latest sass version ([#34327](https://github.com/angular/components/pull/34327)) |
+| [f672768b2](https://github.com/angular/components/commit/f672768b235fe024a7689974cafd95ae5477b8aa) | fix | **schematics:** resolve accessibility issues in generated tree ([#34317](https://github.com/angular/components/pull/34317)) |
+| [142972f35](https://github.com/angular/components/commit/142972f355c7f68dbd6daacf1ab4e82ae87e7e1e) | fix | **timepicker:** update the form control when escape clears the input ([#34324](https://github.com/angular/components/pull/34324)) |
+| [428345986](https://github.com/angular/components/commit/42834598615f01a653f03b823a03e713086e0715) | fix | **tooltip:** dispose overlay ref when replacing ([#34333](https://github.com/angular/components/pull/34333)) |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
 <a name="22.3.6"></a>
 # 22.3.6 "copernicium-candybar" (2026-12-30)
 ### cdk
