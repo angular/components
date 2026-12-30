@@ -296,6 +296,9 @@ export class DragRef<T = any> {
   /** Cached dimensions of the boundary element. */
   private _boundaryRect?: DOMRect;
 
+  /** Runs the DOM restoration of the last drop immediately, if it is still pending. */
+  private _pendingDomRestore: (() => void) | null = null;
+
   /** Element that will be used as a template to create the draggable item's preview. */
   private _previewTemplate?: DragPreviewTemplate | null;
 
@@ -536,6 +539,7 @@ export class DragRef<T = any> {
 
   /** Removes the dragging functionality from the DOM element. */
   dispose() {
+    this._pendingDomRestore?.();
     this._removeRootElementListeners();
 
     // Do this check before removing from the registry since it'll
@@ -859,8 +863,12 @@ export class DragRef<T = any> {
     if (this._dropContainer) {
       // Stop scrolling immediately, instead of waiting for the animation to finish.
       this._dropContainer._stopScrolling();
+
+      // The application shouldn't be considered stable until the drop animation has finished
+      // and the DOM has been restored in the change detection cycle that follows it.
+      const removePendingTask = this._dragDropRegistry._addPendingTask();
       this._animatePreviewToPlaceholder().then(() => {
-        this._cleanupDragArtifacts(event);
+        this._cleanupDragArtifacts(event, removePendingTask);
         this._cleanupCachedDimensions();
         this._dragDropRegistry.stopDragging(this);
       });
@@ -1046,17 +1054,12 @@ export class DragRef<T = any> {
     this._dragDropRegistry.startDragging(this, event);
   }
 
-  /** Cleans up the DOM artifacts that were added to facilitate the element being dragged. */
-  private _cleanupDragArtifacts(event: MouseEvent | TouchEvent) {
-    // Restore the element's visibility and insert it at its old position in the DOM.
-    // It's important that we maintain the position, because moving the element around in the DOM
-    // can throw off `NgFor` which does smart diffing and re-creates elements only when necessary,
-    // while moving the existing elements in all other cases.
-    toggleVisibility(this._rootElement, true, dragImportantProperties);
-    this._marker.parentNode!.replaceChild(this._rootElement, this._marker);
-
-    this._destroyPreview();
-    this._destroyPlaceholder();
+  /**
+   * Cleans up the DOM artifacts that were added to facilitate the element being dragged.
+   * @param event Event that ended the drag sequence.
+   * @param onDomRestored Callback to invoke once the DOM has been restored.
+   */
+  private _cleanupDragArtifacts(event: MouseEvent | TouchEvent, onDomRestored: () => void) {
     this._initialDomRect =
       this._boundaryRect =
       this._previewRect =
@@ -1065,6 +1068,23 @@ export class DragRef<T = any> {
 
     // Re-enter the NgZone since we bound `document` events on the outside.
     this._ngZone.run(() => {
+      // Restoring the DOM is deferred to the start of the next change detection cycle so that it
+      // happens in the same task as the re-render caused by the consumer's `dropped` handler.
+      // Otherwise, when change detection is scheduled asynchronously, the browser can paint the
+      // list in its pre-drop order before the consumer's changes have been rendered.
+      const rootElement = this._rootElement;
+      const marker = this._marker;
+      this._pendingDomRestore = this._dragDropRegistry._runBeforeNextRender(() => {
+        this._pendingDomRestore = null;
+
+        // The drag may have been disposed before the callback ran.
+        if (this._rootElement) {
+          this._restoreDomAfterDrop(rootElement, marker);
+        }
+
+        onDomRestored();
+      });
+
       const container = this._dropContainer!;
       const currentIndex = container.getItemIndex(this);
       const pointerPosition = this._getPointerPositionOnPage(event);
@@ -1098,6 +1118,22 @@ export class DragRef<T = any> {
       );
       this._dropContainer = this._initialContainer;
     });
+  }
+
+  /**
+   * Restores the root element to its original position and removes the drag artifacts.
+   * @param rootElement Element that was being dragged.
+   * @param marker Marker node that was inserted at the element's original position.
+   */
+  private _restoreDomAfterDrop(rootElement: HTMLElement, marker: Comment) {
+    // Restore the element's visibility and insert it at its old position in the DOM.
+    // It's important that we maintain the position, because moving the element around in the DOM
+    // can throw off `NgFor` which does smart diffing and re-creates elements only when necessary,
+    // while moving the existing elements in all other cases.
+    toggleVisibility(rootElement, true, dragImportantProperties);
+    marker.parentNode?.replaceChild(rootElement, marker);
+    this._destroyPreview();
+    this._destroyPlaceholder();
   }
 
   /**
