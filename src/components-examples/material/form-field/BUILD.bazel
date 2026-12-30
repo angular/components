@@ -23,6 +23,8 @@ ng_project(
         "//src/cdk/testing/testbed",
         "//src/material/button",
         "//src/material/checkbox",
+        "//src/material/core",
+        "//src/material/dialog",
         "//src/material/form-field",
         "//src/material/form-field/testing",
         "//src/material/icon",
@@ -53,10 +55,13 @@ ng_project(
         "//:node_modules/@angular/platform-browser",
         "//src/cdk/testing",
         "//src/cdk/testing/testbed",
+        "//src/material/button/testing",
+        "//src/material/dialog/testing",
         "//src/material/form-field",
         "//src/material/form-field/testing",
         "//src/material/input",
         "//src/material/input/testing",
+        "//src/material/select/testing",
     ],
 )
 
