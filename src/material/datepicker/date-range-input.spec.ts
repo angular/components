@@ -33,6 +33,7 @@ import {MatInputModule} from '../input';
 import {MatDateRangeInput} from './date-range-input';
 import {MatEndDate, MatStartDate} from './date-range-input-parts';
 import {MatDateRangePicker} from './date-range-picker';
+import {DateFilterFn} from './datepicker-input-base';
 import {MatDatepickerModule} from './datepicker-module';
 
 describe('MatDateRangeInput', () => {
@@ -379,6 +380,40 @@ describe('MatDateRangeInput', () => {
     expect(spy).toHaveBeenCalledTimes(4);
 
     subscription.unsubscribe();
+  });
+
+  it('should update both controls when the filter switches which date is disabled', () => {
+    const fixture = createComponent(StandardRangePicker);
+    const component = fixture.componentInstance;
+    component.dateFilter = date => date?.getDate() !== 1;
+    fixture.detectChanges();
+    component.range.setValue({start: new Date(2020, 0, 1), end: new Date(2020, 0, 2)});
+    const {start, end} = component.range.controls;
+    expect(start.hasError('matDatepickerFilter')).toBe(true);
+    expect(end.valid).toBe(true);
+
+    component.dateFilter = date => date?.getDate() !== 2;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+
+    expect(start.valid).toBe(true);
+    expect(end.hasError('matDatepickerFilter')).toBe(true);
+    expect(component.range.invalid).toBe(true);
+  });
+
+  it('should clear the end date error when a new filter allows both dates', () => {
+    const fixture = createComponent(StandardRangePicker);
+    const component = fixture.componentInstance;
+    component.dateFilter = date => date?.getDate() !== 2;
+    fixture.detectChanges();
+    component.range.setValue({start: new Date(2020, 0, 1), end: new Date(2020, 0, 2)});
+    expect(component.range.controls.end.hasError('matDatepickerFilter')).toBe(true);
+
+    component.dateFilter = () => true;
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+
+    expect(component.range.valid).toBe(true);
   });
 
   it(
@@ -1172,7 +1207,7 @@ class StandardRangePicker {
   comparisonStart: Date | null = null;
   comparisonEnd: Date | null = null;
   startAt: Date | null = null;
-  dateFilter = () => true;
+  dateFilter: DateFilterFn<Date> = () => true;
 
   range = new FormGroup({
     start: new FormControl<Date | null>(null),
