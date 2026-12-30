@@ -322,20 +322,20 @@ describe('MenuTrigger', () => {
     let fixture: ComponentFixture<MenuWithSiblingSubMenus>;
 
     function openWithMouseThenKey(key: number) {
-      const [root, first, second] = [0, 1, 2].map(
+      const [root, firstSub, secondSub] = [0, 1, 2].map(
         index => () => fixture.componentInstance.triggers.toArray()[index],
       );
       root().open();
       fixture.detectChanges();
-      first().open();
+      firstSub().open();
       fixture.detectChanges();
 
       const secondElement = fixture.componentInstance.nativeTriggers.toArray()[2].nativeElement;
       dispatchKeyboardEvent(secondElement, 'keydown', key);
       fixture.detectChanges();
 
-      expect(first().isOpen()).toBeFalse();
-      expect(second().isOpen()).toBeTrue();
+      expect(firstSub().isOpen()).toBeFalse();
+      expect(secondSub().isOpen()).toBeTrue();
       expect(fixture.componentInstance.menus.length).toBe(2);
     }
 
