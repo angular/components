@@ -1,3 +1,23 @@
+<a name="22.3.6"></a>
+# 22.3.6 "copernicium-candybar" (2026-12-30)
+### cdk
+| Commit | Type | Description |
+| -- | -- | -- |
+| [768c90ca5](https://github.com/angular/components/commit/768c90ca5c4003af9be86f90b5ab5910fac546ac) | fix | **clipboard:** let `Clipboard.copy` refocus prior focus without initiating scoll ([#33217](https://github.com/angular/components/pull/33217)) |
+| [63b0cf08f](https://github.com/angular/components/commit/63b0cf08fc7de43f80991a768c34aec38af53b05) | fix | **drag-drop:** error when scrolling while pressing an item during the drop animation ([#34319](https://github.com/angular/components/pull/34319)) |
+| [9b41d0a81](https://github.com/angular/components/commit/9b41d0a81abf3b898a49f71a2c7481aede699da2) | fix | **drag-drop:** sort predicate not checked when entering a list from the edge ([#34340](https://github.com/angular/components/pull/34340)) |
+| [997b050a1](https://github.com/angular/components/commit/997b050a1ccfa7e4662c49b7d89363ad2d9067cd) | fix | **listbox:** deselect all with ctrl + a when some options are disabled ([#34330](https://github.com/angular/components/pull/34330)) |
+### material
+| Commit | Type | Description |
+| -- | -- | -- |
+| [11de18d7b](https://github.com/angular/components/commit/11de18d7bf64162604bfa1a42ad8f0b8c4ce4a00) | fix | **autocomplete:** deselect option when typing while the panel is closed ([#34339](https://github.com/angular/components/pull/34339)) |
+| [aef8e79a3](https://github.com/angular/components/commit/aef8e79a31094cdc2382a42c520ee44a2c2bce62) | fix | **core:** deprecation warning with latest sass version ([#34327](https://github.com/angular/components/pull/34327)) |
+| [35352f2ef](https://github.com/angular/components/commit/35352f2efb659a05a4d328161b5322ed36362163) | fix | **schematics:** resolve accessibility issues in generated tree ([#34317](https://github.com/angular/components/pull/34317)) |
+| [04305d3b1](https://github.com/angular/components/commit/04305d3b186ae3a65f74adc64b0ef41b7ca26c90) | fix | **timepicker:** update the form control when escape clears the input ([#34324](https://github.com/angular/components/pull/34324)) |
+| [353ac986d](https://github.com/angular/components/commit/353ac986d7cb96b20c39399d257643c505fc9ce3) | fix | **tooltip:** dispose overlay ref when replacing ([#34333](https://github.com/angular/components/pull/34333)) |
+
+<!-- CHANGELOG SPLIT MARKER -->
+
 <a name="22.4.0-next.4"></a>
 # 22.4.0-next.4 "curium-corn" (2026-12-23)
 ### aria
