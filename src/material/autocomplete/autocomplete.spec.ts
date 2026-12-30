@@ -699,6 +699,31 @@ describe('MatAutocomplete', () => {
     expect(fixture.componentInstance.options.first.selected).toBe(false);
   });
 
+  it('should clear the selected option if the input text changes while the panel is closed', () => {
+    const fixture = createComponent(SimpleAutocomplete);
+    fixture.detectChanges();
+
+    fixture.componentInstance.trigger.openPanel();
+    fixture.detectChanges();
+
+    // Selecting an option closes the panel, but keeps focus on the input.
+    (getOverlayHost(fixture)!.querySelector('mat-option') as HTMLElement).click();
+    fixture.detectChanges();
+
+    const input = fixture.debugElement.query(By.css('input'))!.nativeElement;
+    expect(input.value).toBe('Alabama');
+    expect(fixture.componentInstance.trigger.panelOpen).toBe(false);
+    expect(fixture.componentInstance.options.first.selected).toBe(true);
+
+    // Simulate a single keystroke, because it reopens the panel
+    // and any subsequent ones would be handled while it's open.
+    input.value = 'Alabam';
+    dispatchFakeEvent(input, 'input');
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.options.first.selected).toBe(false);
+  });
+
   it('should not clear the selected option if it no longer matches the input text while typing with requireSelection', () => {
     const fixture = createComponent(SimpleAutocomplete);
     fixture.componentInstance.requireSelection = true;
