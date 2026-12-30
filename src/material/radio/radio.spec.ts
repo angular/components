@@ -490,6 +490,36 @@ describe('MatRadio', () => {
       ).toEqual(['-1', '-1', '0']);
     });
 
+    it('should keep the group reachable via tab if the selected radio button is disabled', () => {
+      const getTabIndexes = () => radioInputElements.map(input => input.getAttribute('tabindex'));
+
+      testComponent.groupValue = 'fire';
+      testComponent.isFirstDisabled = true;
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+
+      expect(groupInstance.selected).toBe(radioInstances[0]);
+      expect(getTabIndexes()).toEqual(['0', '0', '0']);
+
+      testComponent.isFirstDisabled = false;
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+
+      expect(getTabIndexes()).toEqual(['0', '-1', '-1']);
+    });
+
+    it('should keep the roving tabindex if the selected radio button is disabled but interactive', () => {
+      const getTabIndexes = () => radioInputElements.map(input => input.getAttribute('tabindex'));
+
+      testComponent.groupValue = 'fire';
+      testComponent.isFirstDisabled = true;
+      testComponent.isGroupDisabledInteractive = true;
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+
+      expect(getTabIndexes()).toEqual(['0', '-1', '-1']);
+    });
+
     it('should clear the selected radio button but preserve the value on destroy', () => {
       radioLabelElements[0].click();
       fixture.detectChanges();

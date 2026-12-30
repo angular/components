@@ -545,7 +545,10 @@ export class MatRadioButton implements OnInit, AfterViewInit, DoCheck, OnDestroy
     );
   }
   set disabledInteractive(value: boolean) {
-    this._disabledInteractive = value;
+    if (this._disabledInteractive !== value) {
+      this._disabledInteractive = value;
+      this._updateGroupTabIndexes();
+    }
   }
   private _disabledInteractive: boolean;
 
@@ -714,6 +717,18 @@ export class MatRadioButton implements OnInit, AfterViewInit, DoCheck, OnDestroy
     if (this._disabled !== value) {
       this._disabled = value;
       this._changeDetector.markForCheck();
+      this._updateGroupTabIndexes();
+    }
+  }
+
+  /**
+   * Updates the tabindex of all the buttons in the group if this button is selected, because
+   * whether it can receive focus affects the tabindex of the rest. This needs to happen eagerly,
+   * because the other buttons might've already been checked during the current change detection.
+   */
+  private _updateGroupTabIndexes() {
+    if (this.radioGroup?.selected === this) {
+      this.radioGroup._radios?.forEach(radio => radio._updateTabIndex());
     }
   }
 
@@ -739,11 +754,14 @@ export class MatRadioButton implements OnInit, AfterViewInit, DoCheck, OnDestroy
     // Implement a roving tabindex if the button is inside a group. For most cases this isn't
     // necessary, because the browser handles the tab order for inputs inside a group automatically,
     // but we need an explicitly higher tabindex for the selected button in order for things like
-    // the focus trap to pick it up correctly.
-    if (!group || !group.selected || this.disabled) {
+    // the focus trap to pick it up correctly. If the selected button is disabled, it can't receive
+    // focus so we leave the tabindex of the rest of the buttons alone to keep the group reachable.
+    const selected = group?.selected;
+
+    if (!selected || (selected.disabled && !selected.disabledInteractive) || this.disabled) {
       value = this.tabIndex;
     } else {
-      value = group.selected === this ? this.tabIndex : -1;
+      value = selected === this ? this.tabIndex : -1;
     }
 
     if (value !== this._previousTabIndex) {
