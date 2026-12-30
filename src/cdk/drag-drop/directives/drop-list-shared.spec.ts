@@ -4473,6 +4473,47 @@ export function defineCommonDropListTests(config: {
       cleanup();
     });
 
+    it('should be able to move an item between containers that are only connected to the initial one after scrolling', async () => {
+      const fixture = createComponent(ConnectedDropZones);
+      fixture.detectChanges();
+
+      const [todoDropInstance, doneDropInstance, extraDropInstance] =
+        fixture.componentInstance.dropInstances.toArray();
+      const doneZone = doneDropInstance.element.nativeElement;
+      const extraZone = extraDropInstance.element.nativeElement;
+      const item = fixture.componentInstance.groupedDragItems[0][1];
+
+      fixture.componentInstance.todoConnectedTo.set([doneDropInstance, extraDropInstance]);
+      fixture.componentInstance.doneConnectedTo.set([todoDropInstance]);
+      fixture.componentInstance.extraConnectedTo.set([todoDropInstance]);
+      fixture.detectChanges();
+
+      const cleanup = makeScrollable();
+      scrollTo(0, document.documentElement.scrollHeight - window.innerHeight - 50);
+      dispatchFakeEvent(document, 'scroll');
+
+      startDraggingViaMouse(fixture, item.element.nativeElement);
+      const placeholder = document.querySelector('.cdk-drag-placeholder')!;
+
+      const doneRect = doneZone.getBoundingClientRect();
+      dispatchMouseEvent(document, 'mousemove', doneRect.left + 1, doneRect.top + 1);
+      fixture.detectChanges();
+      expect(doneZone.contains(placeholder)).toBe(true);
+
+      const initialExtraTop = extraZone.getBoundingClientRect().top;
+      scrollBy(0, 50);
+      dispatchFakeEvent(document, 'scroll');
+
+      const extraRect = extraZone.getBoundingClientRect();
+      expect(extraRect.top).toBe(initialExtraTop - 50);
+      dispatchMouseEvent(document, 'mousemove', extraRect.left + 1, extraRect.top + 1);
+      fixture.detectChanges();
+      expect(extraZone.contains(placeholder)).toBe(true);
+
+      dispatchMouseEvent(document, 'mouseup');
+      cleanup();
+    });
+
     it('should be able to drop into a new container inside the Shadow DOM', async () => {
       // This test is only relevant for Shadow DOM-supporting browsers.
       if (!_supportsShadowDom()) {

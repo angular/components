@@ -15,7 +15,7 @@ import {Subject, Subscription, interval, animationFrameScheduler} from 'rxjs';
 import {takeUntil} from 'rxjs/operators';
 import {DragDropRegistry} from './drag-drop-registry';
 import type {DragRef, Point} from './drag-ref';
-import {isPointerNearDomRect, isInsideClientRect} from './dom/dom-rect';
+import {getMutableClientRect, isPointerNearDomRect, isInsideClientRect} from './dom/dom-rect';
 import {ParentPositionTracker} from './dom/parent-position-tracker';
 import {DragCSSStyleDeclaration} from './dom/styling';
 import {DropListSortStrategy} from './sorting/drop-list-sort-strategy';
@@ -695,6 +695,12 @@ export class DropListRef<T = any> {
    * @param y Position of the item along the Y axis.
    */
   _canReceive(item: DragRef, x: number, y: number): boolean {
+    // If the item was moved into a list that isn't connected to this one, this list has stopped
+    // tracking the scroll position so we have to measure it again.
+    if (this._domRect && !this.isDragging() && !this.isReceiving()) {
+      this._domRect = getMutableClientRect(this._container);
+    }
+
     if (
       !this._domRect ||
       !isInsideClientRect(this._domRect, x, y) ||
