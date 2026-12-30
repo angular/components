@@ -6,7 +6,7 @@
  * found in the LICENSE file at https://angular.dev/license
  */
 
-import {BACKSPACE, hasModifierKey, ModifierKey} from '@angular/cdk/keycodes';
+import {BACKSPACE, SPACE, hasModifierKey, ModifierKey} from '@angular/cdk/keycodes';
 import {
   Directive,
   ElementRef,
@@ -55,7 +55,8 @@ export interface MatChipInputEvent {
     '(keydown)': '_keydown($event)',
     '(blur)': '_blur()',
     '(focus)': '_focus()',
-    '(input)': '_onInput()',
+    '(beforeinput)': '_beforeInput($event)',
+    '(input)': '_onInput($event)',
     '[id]': 'id',
     '[attr.disabled]': 'disabled && !disabledInteractive ? "" : null',
     '[attr.placeholder]': 'placeholder || null',
@@ -201,7 +202,56 @@ export class MatChipInput implements MatChipTextControl, OnChanges, OnDestroy {
     }
   }
 
-  _onInput() {
+  private _pendingSpace: {value: string; start: number | null; end: number | null} | null = null;
+
+  /** Handle virtual keyboards that report a composition key code instead of Space. */
+  _beforeInput(event: InputEvent) {
+    this._pendingSpace = null;
+    if (
+      event.inputType !== 'insertText' ||
+      event.data !== ' ' ||
+      event.isComposing ||
+      !this._hasUnmodifiedSpaceSeparator()
+    ) {
+      return;
+    }
+
+    if (event.cancelable) {
+      event.preventDefault();
+      this._emitChipEnd();
+    } else {
+      this._pendingSpace = {
+        value: this.inputElement.value,
+        start: this.inputElement.selectionStart,
+        end: this.inputElement.selectionEnd,
+      };
+    }
+  }
+
+  private _hasUnmodifiedSpaceSeparator(): boolean {
+    if (!this.separatorKeyCodes) {
+      return false;
+    }
+    for (const key of this.separatorKeyCodes) {
+      if (
+        typeof key === 'number' ? key === SPACE : key.keyCode === SPACE && !key.modifiers?.length
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  _onInput(event?: InputEvent) {
+    const pending = this._pendingSpace;
+    this._pendingSpace = null;
+    if (pending && event?.inputType === 'insertText' && event.data === ' ' && !event.isComposing) {
+      this.inputElement.value = pending.value;
+      if (pending.start !== null && pending.end !== null) {
+        this.inputElement.setSelectionRange(pending.start, pending.end);
+      }
+      this._emitChipEnd();
+    }
     // Let chip list know whenever the value changes.
     this._chipGrid.stateChanges.next();
   }
