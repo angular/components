@@ -13,7 +13,7 @@ import {ChildNode, Element} from '../../utils';
  * Parses a HTML fragment and traverses all AST nodes in order find elements that
  * include the specified attribute.
  */
-export function findElementsWithAttribute(html: string, attributeName: string) {
+export function findElementsWithAttribute(html: string, attributeName: string): Element[] {
   const document = parseFragment(html, {sourceCodeLocationInfo: true});
   const elements: Element[] = [];
 

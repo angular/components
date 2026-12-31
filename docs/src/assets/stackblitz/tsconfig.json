@@ -3,6 +3,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "outDir": "./dist/out-tsc",
+    "rootDir": "./src",
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
@@ -24,8 +25,7 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "noImplicitThis": true,
-    "strictBindCallApply": true,
-    "esModuleInterop": true
+    "strictBindCallApply": true
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
