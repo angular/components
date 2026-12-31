@@ -1264,7 +1264,25 @@ describe('MatDatepicker', () => {
         expect(document.activeElement).toBe(toggle, 'Expected focus to be restored to the toggle.');
       });
 
-      it('should restore focus when placed inside a shadow root', () => {
+      it('should restore focus if it is on the body when the calendar is closed', async () => {
+        const fixture = createToggleComponent();
+        const toggle = fixture.debugElement.query(By.css('button'))!.nativeElement;
+
+        toggle.focus();
+        fixture.componentInstance.datepicker.open();
+        fixture.detectChanges();
+        await wait(50); // Wait for focus to move to calendar
+
+        // Clicking on the backdrop moves focus to the body.
+        (document.activeElement as HTMLElement).blur();
+        expect(document.activeElement).toBe(document.body);
+        document.querySelector<HTMLElement>('.cdk-overlay-backdrop')!.click();
+        fixture.detectChanges();
+
+        expect(document.activeElement).toBe(toggle, 'Expected focus to be restored to the toggle.');
+      });
+
+      it('should restore focus when placed inside a shadow root', async () => {
         if (!_supportsShadowDom()) {
           return;
         }
@@ -1280,6 +1298,7 @@ describe('MatDatepicker', () => {
         spyOn(toggle, 'focus').and.callThrough();
         fixture.componentInstance.datepicker.open();
         fixture.detectChanges();
+        await wait(50); // Wait for focus to move to calendar
         fixture.componentInstance.datepicker.close();
         fixture.detectChanges();
 
@@ -1357,6 +1376,34 @@ describe('MatDatepicker', () => {
         await wait(500);
         fixture.detectChanges();
 
+        expect(document.activeElement)
+          .withContext('Expected alternate focus target to be focused after closing.')
+          .toBe(focusTarget);
+
+        focusTarget.remove();
+        subscription.unsubscribe();
+      });
+
+      it('should not override focus moved inside the closed event while animating', async () => {
+        TestBed.overrideProvider(MATERIAL_ANIMATIONS, {useValue: {animationsDisabled: false}});
+
+        const fixture = createToggleComponent();
+        const focusTarget = document.createElement('button');
+        const datepicker = fixture.componentInstance.datepicker;
+        const subscription = datepicker.closedStream.subscribe(() => focusTarget.focus());
+
+        document.body.appendChild(focusTarget);
+        fixture.nativeElement.querySelector('input').focus();
+
+        datepicker.open();
+        fixture.detectChanges();
+        await wait(500); // Wait for the enter animation to finish.
+
+        datepicker.close();
+        fixture.detectChanges();
+        await wait(500); // Wait for the exit animation to finish.
+
+        expect(document.querySelector('mat-datepicker-content')).toBeNull();
         expect(document.activeElement)
           .withContext('Expected alternate focus target to be focused after closing.')
           .toBe(focusTarget);

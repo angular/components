@@ -683,14 +683,14 @@ export abstract class MatDatepickerBase<
     if (this._componentRef) {
       const {instance, location} = this._componentRef;
       instance._animationDone.pipe(take(1)).subscribe(() => {
-        const activeElement = this._document.activeElement;
+        const activeElement = _getFocusedElementPierceShadowDom();
 
         // Since we restore focus after the exit animation, we have to check that
         // the user didn't move focus themselves inside the `close` handler.
         if (
           canRestoreFocus &&
           (!activeElement ||
-            activeElement === this._document.activeElement ||
+            activeElement === this._document.body ||
             location.nativeElement.contains(activeElement))
         ) {
           this._focusedElementBeforeOpen!.focus();
