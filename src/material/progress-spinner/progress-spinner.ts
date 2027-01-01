@@ -47,18 +47,13 @@ export interface MatProgressSpinnerDefaultOptions {
 export const MAT_PROGRESS_SPINNER_DEFAULT_OPTIONS =
   new InjectionToken<MatProgressSpinnerDefaultOptions>('mat-progress-spinner-default-options', {
     providedIn: 'root',
-    factory: () => ({diameter: BASE_SIZE}),
+    factory: () => ({}),
   });
 
 /**
  * Base reference size of the spinner.
  */
 const BASE_SIZE = 100;
-
-/**
- * Base reference stroke width of the spinner.
- */
-const BASE_STROKE_WIDTH = 10;
 
 @Component({
   selector: 'mat-progress-spinner, mat-spinner',
@@ -72,10 +67,9 @@ const BASE_STROKE_WIDTH = 10;
     '[class]': '"mat-" + color',
     '[class._mat-animation-noopable]': `_noopAnimations`,
     '[class.mdc-circular-progress--indeterminate]': 'mode === "indeterminate"',
-    '[style.width.px]': 'diameter',
-    '[style.height.px]': 'diameter',
-    '[style.--mat-progress-spinner-size]': 'diameter + "px"',
-    '[style.--mat-progress-spinner-active-indicator-width]': 'diameter + "px"',
+    '[style.width]': '_hostSize()',
+    '[style.height]': '_hostSize()',
+    '[style.--mat-progress-spinner-active-indicator-width]': '_hostStrokeWidth()',
     '[attr.aria-valuemin]': '0',
     '[attr.aria-valuemax]': '100',
     '[attr.aria-valuenow]': 'mode === "determinate" ? value : null',
@@ -167,8 +161,11 @@ export class MatProgressSpinner {
   }
   set diameter(size: number) {
     this._diameter = size || 0;
+    this._hasCustomDiameter = true;
   }
   private _diameter = BASE_SIZE;
+
+  private _hasCustomDiameter = false;
 
   /** Stroke width of the progress spinner. */
   @Input({transform: numberAttribute})
@@ -178,35 +175,26 @@ export class MatProgressSpinner {
   set strokeWidth(value: number) {
     this._strokeWidth = value || 0;
   }
-  private _strokeWidth!: number;
+  private _strokeWidth: number | undefined;
 
-  /** The radius of the spinner, adjusted for stroke width. */
-  _circleRadius(): number {
-    return (this.diameter - BASE_STROKE_WIDTH) / 2;
+  /** Size of the host element. An explicit diameter takes precedence over the `size` token. */
+  _hostSize(): string {
+    return this._hasCustomDiameter
+      ? `${this.diameter}px`
+      : `var(--mat-progress-spinner-size, ${BASE_SIZE}px)`;
   }
 
-  /** The view box of the spinner's svg element. */
-  _viewBox() {
-    const viewBox = this._circleRadius() * 2 + this.strokeWidth;
-    return `0 0 ${viewBox} ${viewBox}`;
+  /**
+   * Stroke width set on the host. An explicit stroke width takes precedence over the
+   * `active-indicator-width` token.
+   */
+  _hostStrokeWidth(): string | null {
+    return this._strokeWidth === undefined ? null : `${this._strokeWidth}px`;
   }
 
-  /** The stroke circumference of the svg circle. */
-  _strokeCircumference(): number {
-    return 2 * Math.PI * this._circleRadius();
-  }
-
-  /** The dash offset of the svg circle. */
-  _strokeDashOffset() {
-    if (this.mode === 'determinate') {
-      return (this._strokeCircumference() * (100 - this._value)) / 100;
-    }
-    return null;
-  }
-
-  /** Stroke width of the circle in percent. */
-  _circleStrokeWidth() {
-    return (this.strokeWidth / this.diameter) * 100;
+  /** The dash offset of the svg circle, relative to its `pathLength` of 100. */
+  _strokeDashOffset(): number | null {
+    return this.mode === 'determinate' ? 100 - this._value : null;
   }
 }
 

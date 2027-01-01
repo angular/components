@@ -15,8 +15,6 @@ export const MAT_PROGRESS_SPINNER_DEFAULT_OPTIONS: InjectionToken<MatProgressSpi
 // @public (undocumented)
 export class MatProgressSpinner {
     constructor();
-    _circleRadius(): number;
-    _circleStrokeWidth(): number;
     get color(): string | null | undefined;
     set color(value: string | null | undefined);
     _determinateCircle: ElementRef<HTMLElement>;
@@ -24,6 +22,8 @@ export class MatProgressSpinner {
     set diameter(size: number);
     // (undocumented)
     readonly _elementRef: ElementRef<HTMLElement>;
+    _hostSize(): string;
+    _hostStrokeWidth(): string | null;
     mode: ProgressSpinnerMode;
     // (undocumented)
     static ngAcceptInputType_diameter: unknown;
@@ -32,13 +32,11 @@ export class MatProgressSpinner {
     // (undocumented)
     static ngAcceptInputType_value: unknown;
     _noopAnimations: boolean;
-    _strokeCircumference(): number;
     _strokeDashOffset(): number | null;
     get strokeWidth(): number;
     set strokeWidth(value: number);
     get value(): number;
     set value(v: number);
-    _viewBox(): string;
     // (undocumented)
     static ɵcmp: i0.ɵɵComponentDeclaration<MatProgressSpinner, "mat-progress-spinner, mat-spinner", ["matProgressSpinner"], { "color": { "alias": "color"; "required": false; }; "mode": { "alias": "mode"; "required": false; }; "value": { "alias": "value"; "required": false; }; "diameter": { "alias": "diameter"; "required": false; }; "strokeWidth": { "alias": "strokeWidth"; "required": false; }; }, {}, never, never, true, never>;
     // (undocumented)

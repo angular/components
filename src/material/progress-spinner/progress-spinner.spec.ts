@@ -119,9 +119,6 @@ describe('MatProgressSpinner', () => {
     expect(parseInt(svgElement.clientHeight))
       .withContext('Expected the custom diameter to be applied to the svg element height.')
       .toBe(32);
-    expect(svgElement.getAttribute('viewBox'))
-      .withContext('Expected the custom diameter to be applied to the svg viewBox.')
-      .toBe('0 0 25.2 25.2');
   });
 
   it('should allow a custom stroke width', () => {
@@ -131,17 +128,13 @@ describe('MatProgressSpinner', () => {
     fixture.detectChanges();
 
     const circleElement = fixture.nativeElement.querySelector('circle');
-    const svgElement = fixture.nativeElement.querySelector('svg');
 
-    expect(parseInt(circleElement.style.strokeWidth))
-      .withContext(
-        'Expected the custom stroke ' +
-          'width to be applied to the circle element as a percentage of the element size.',
-      )
-      .toBe(40);
-    expect(svgElement.getAttribute('viewBox'))
-      .withContext('Expected the viewBox to be adjusted based on the stroke width.')
-      .toBe('0 0 130 130');
+    expect(getComputedStyle(circleElement).strokeWidth)
+      .withContext('Expected the custom stroke width to be applied to the circle in pixels.')
+      .toBe('40px');
+    expect(circleElement.getBBox().width)
+      .withContext('Expected the circle to be inset by half of the stroke width on each side.')
+      .toBe(60);
   });
 
   it('should allow floating point values for custom diameter', () => {
@@ -165,9 +158,6 @@ describe('MatProgressSpinner', () => {
     expect(Math.ceil(svgElement.clientHeight))
       .withContext('Expected the custom diameter to be applied to the svg element height.')
       .toBe(33);
-    expect(svgElement.getAttribute('viewBox'))
-      .withContext('Expected the custom diameter to be applied to the svg viewBox.')
-      .toBe('0 0 25.75 25.75');
   });
 
   it('should allow floating point values for custom stroke width', () => {
@@ -177,17 +167,13 @@ describe('MatProgressSpinner', () => {
     fixture.detectChanges();
 
     const circleElement = fixture.nativeElement.querySelector('circle');
-    const svgElement = fixture.nativeElement.querySelector('svg');
 
-    expect(parseFloat(circleElement.style.strokeWidth))
-      .withContext(
-        'Expected the custom stroke ' +
-          'width to be applied to the circle element as a percentage of the element size.',
-      )
-      .toBe(40.5);
-    expect(svgElement.getAttribute('viewBox'))
-      .withContext('Expected the viewBox to be adjusted based on the stroke width.')
-      .toBe('0 0 130.5 130.5');
+    expect(getComputedStyle(circleElement).strokeWidth)
+      .withContext('Expected the custom stroke width to be applied to the circle in pixels.')
+      .toBe('40.5px');
+    expect(circleElement.getBBox().width)
+      .withContext('Expected the circle to be inset by half of the stroke width on each side.')
+      .toBe(59.5);
   });
 
   it('should expand the host element if the stroke width is greater than the default', () => {
@@ -197,8 +183,8 @@ describe('MatProgressSpinner', () => {
     fixture.componentInstance.strokeWidth = 40;
     fixture.detectChanges();
 
-    expect(element.style.width).toBe('100px');
-    expect(element.style.height).toBe('100px');
+    expect(getComputedStyle(element).width).toBe('100px');
+    expect(getComputedStyle(element).height).toBe('100px');
   });
 
   it('should not collapse the host element if the stroke width is less than the default', () => {
@@ -208,8 +194,8 @@ describe('MatProgressSpinner', () => {
     fixture.componentInstance.strokeWidth = 5;
     fixture.detectChanges();
 
-    expect(element.style.width).toBe('100px');
-    expect(element.style.height).toBe('100px');
+    expect(getComputedStyle(element).width).toBe('100px');
+    expect(getComputedStyle(element).height).toBe('100px');
   });
 
   it('should set the color class on the mat-spinner', () => {
@@ -266,7 +252,7 @@ describe('MatProgressSpinner', () => {
 
     expect(svgElement.clientWidth).toBe(37);
     expect(svgElement.clientHeight).toBe(37);
-    expect(svgElement.getAttribute('viewBox')).toBe('0 0 38 38');
+    expect(getComputedStyle(svgElement.querySelector('circle')).strokeWidth).toBe('11px');
   });
 
   it('should update the element size when changed dynamically', () => {
@@ -276,6 +262,78 @@ describe('MatProgressSpinner', () => {
     fixture.detectChanges();
     expect(spinner.nativeElement.style.width).toBe('32px');
     expect(spinner.nativeElement.style.height).toBe('32px');
+  });
+
+  it('should take its size from the size token if no diameter is set', () => {
+    const fixture = TestBed.createComponent(SpinnerWithSizeToken);
+    fixture.detectChanges();
+
+    const [spinner] = fixture.nativeElement.querySelectorAll('mat-progress-spinner');
+    expect(getComputedStyle(spinner).width).toBe('64px');
+    expect(getComputedStyle(spinner).height).toBe('64px');
+  });
+
+  it('should prefer an explicit diameter over the size token', () => {
+    const fixture = TestBed.createComponent(SpinnerWithSizeToken);
+    fixture.detectChanges();
+
+    const [, spinner] = fixture.nativeElement.querySelectorAll('mat-progress-spinner');
+    expect(getComputedStyle(spinner).width).toBe('40px');
+    expect(getComputedStyle(spinner).height).toBe('40px');
+  });
+
+  it('should set the dash offset relative to the path length based on the value', () => {
+    const fixture = TestBed.createComponent(ProgressSpinnerWithValueAndBoundMode);
+    fixture.componentInstance.mode.set('determinate');
+    fixture.componentInstance.value.set(60);
+    fixture.detectChanges();
+
+    const circle = fixture.nativeElement.querySelector(
+      '.mdc-circular-progress__determinate-circle',
+    );
+    expect(circle.getAttribute('pathLength')).toBe('100');
+    expect(parseFloat(circle.style.strokeDashoffset)).toBe(40);
+  });
+
+  it('should default the stroke width to 10% of the size', () => {
+    const fixture = TestBed.createComponent(BasicProgressSpinner);
+    fixture.detectChanges();
+
+    const circle = fixture.nativeElement.querySelector('circle');
+    expect(getComputedStyle(circle).strokeWidth).toBe('10%');
+    expect(circle.getBBox().width).toBe(90);
+  });
+
+  it('should take its stroke width from the active indicator width token', () => {
+    const fixture = TestBed.createComponent(SpinnerWithStrokeWidthToken);
+    fixture.detectChanges();
+
+    const [spinner] = fixture.nativeElement.querySelectorAll('mat-progress-spinner');
+    const circle = spinner.querySelector('circle');
+    expect(getComputedStyle(circle).strokeWidth).toBe('4px');
+    expect(circle.getBBox().width).toBe(44);
+  });
+
+  it('should prefer an explicit stroke width over the active indicator width token', () => {
+    const fixture = TestBed.createComponent(SpinnerWithStrokeWidthToken);
+    fixture.detectChanges();
+
+    const [, spinner] = fixture.nativeElement.querySelectorAll('mat-progress-spinner');
+    expect(getComputedStyle(spinner.querySelector('circle')).strokeWidth).toBe('8px');
+  });
+
+  it('should not let app styles override the size', () => {
+    const style = document.createElement('style');
+    style.textContent = '.app-styles mat-progress-spinner { width: 20px; height: 20px; }';
+    document.head.appendChild(style);
+    const fixture = TestBed.createComponent(BasicProgressSpinner);
+    fixture.nativeElement.classList.add('app-styles');
+    fixture.detectChanges();
+
+    const spinner = fixture.nativeElement.querySelector('mat-progress-spinner');
+    expect(getComputedStyle(spinner).width).toBe('100px');
+    expect(getComputedStyle(spinner).height).toBe('100px');
+    style.remove();
   });
 
   it('should be able to set a default diameter', () => {
@@ -455,3 +513,25 @@ class ProgressSpinnerWithStringValues {}
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class SpinnerWithMode {}
+
+@Component({
+  template: `
+    <div style="--mat-progress-spinner-size: 64px">
+      <mat-progress-spinner></mat-progress-spinner>
+      <mat-progress-spinner diameter="40"></mat-progress-spinner>
+    </div>
+  `,
+  imports: [MatProgressSpinnerModule],
+})
+class SpinnerWithSizeToken {}
+
+@Component({
+  template: `
+    <div style="--mat-progress-spinner-size: 48px; --mat-progress-spinner-active-indicator-width: 4px">
+      <mat-progress-spinner></mat-progress-spinner>
+      <mat-progress-spinner strokeWidth="8"></mat-progress-spinner>
+    </div>
+  `,
+  imports: [MatProgressSpinnerModule],
+})
+class SpinnerWithStrokeWidthToken {}

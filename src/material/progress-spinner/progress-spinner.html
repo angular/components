@@ -1,11 +1,7 @@
 <ng-template #circle>
-  <svg [attr.viewBox]="_viewBox()" class="mdc-circular-progress__indeterminate-circle-graphic"
+  <svg class="mdc-circular-progress__indeterminate-circle-graphic"
        xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <circle [attr.r]="_circleRadius()"
-            [style.stroke-dasharray.px]="_strokeCircumference()"
-            [style.stroke-dashoffset.px]="_strokeCircumference() / 2"
-            [style.stroke-width.%]="_circleStrokeWidth()"
-            cx="50%" cy="50%"/>
+    <circle pathLength="100" stroke-dashoffset="50" cx="50%" cy="50%"/>
   </svg>
 </ng-template>
 
@@ -14,12 +10,10 @@
   More context in the issue: https://github.com/angular/components/issues/22165.
 -->
 <div class="mdc-circular-progress__determinate-container" aria-hidden="true" #determinateSpinner>
-  <svg [attr.viewBox]="_viewBox()" class="mdc-circular-progress__determinate-circle-graphic"
+  <svg class="mdc-circular-progress__determinate-circle-graphic"
        xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <circle [attr.r]="_circleRadius()"
-            [style.stroke-dasharray.px]="_strokeCircumference()"
-            [style.stroke-dashoffset.px]="_strokeDashOffset()"
-            [style.stroke-width.%]="_circleStrokeWidth()"
+    <circle pathLength="100"
+            [style.stroke-dashoffset]="_strokeDashOffset()"
             class="mdc-circular-progress__determinate-circle"
             cx="50%" cy="50%"/>
   </svg>
