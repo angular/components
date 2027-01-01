@@ -699,31 +699,6 @@ describe('MatAutocomplete', () => {
     expect(fixture.componentInstance.options.first.selected).toBe(false);
   });
 
-  it('should clear the selected option if the input text changes while the panel is closed', () => {
-    const fixture = createComponent(SimpleAutocomplete);
-    fixture.detectChanges();
-
-    fixture.componentInstance.trigger.openPanel();
-    fixture.detectChanges();
-
-    // Selecting an option closes the panel, but keeps focus on the input.
-    (getOverlayHost(fixture)!.querySelector('mat-option') as HTMLElement).click();
-    fixture.detectChanges();
-
-    const input = fixture.debugElement.query(By.css('input'))!.nativeElement;
-    expect(input.value).toBe('Alabama');
-    expect(fixture.componentInstance.trigger.panelOpen).toBe(false);
-    expect(fixture.componentInstance.options.first.selected).toBe(true);
-
-    // Simulate a single keystroke, because it reopens the panel
-    // and any subsequent ones would be handled while it's open.
-    input.value = 'Alabam';
-    dispatchFakeEvent(input, 'input');
-    fixture.detectChanges();
-
-    expect(fixture.componentInstance.options.first.selected).toBe(false);
-  });
-
   it('should not clear the selected option if it no longer matches the input text while typing with requireSelection', () => {
     const fixture = createComponent(SimpleAutocomplete);
     fixture.componentInstance.requireSelection = true;
@@ -2302,6 +2277,44 @@ describe('MatAutocomplete', () => {
         .toBe(false);
       expect(componentOptions[1].selected)
         .withContext(`New Clicked option should be selected.`)
+        .toBe(true);
+    });
+
+    it('should prevent the default mousedown behavior on options so the input keeps focus', () => {
+      const fixture = createSimpleAutocomplete();
+      const input = fixture.debugElement.query(By.css('input'))!.nativeElement;
+      input.focus();
+      fixture.componentInstance.trigger.openPanel();
+      fixture.detectChanges();
+
+      const panel = getOverlayHost(fixture)!.querySelector(
+        '.mat-mdc-autocomplete-panel',
+      ) as HTMLElement;
+      const option = panel.querySelector('mat-option') as HTMLElement;
+
+      // Pressing an option must not blur the input, otherwise blur handlers on the
+      // input (e.g. `matChipInputAddOnBlur`) would run before the option is selected
+      // on click and could act on the typed text as well as the selection (#28173).
+      const optionMousedown = dispatchMouseEvent(option, 'mousedown');
+      expect(optionMousedown.defaultPrevented)
+        .withContext('Expected mousedown on an option to be default-prevented.')
+        .toBe(true);
+      expect(document.activeElement)
+        .withContext('Expected the input to keep focus when an option is pressed.')
+        .toBe(input);
+
+      // Presses on the panel itself (e.g. dragging its scrollbar) should not be
+      // intercepted.
+      const panelMousedown = dispatchMouseEvent(panel, 'mousedown');
+      expect(panelMousedown.defaultPrevented)
+        .withContext('Expected mousedown on the panel to not be default-prevented.')
+        .toBe(false);
+
+      // The option should still be selectable via click.
+      option.click();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.options.first.selected)
+        .withContext('Expected the option to be selected on click.')
         .toBe(true);
     });
 

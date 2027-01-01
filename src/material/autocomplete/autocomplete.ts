@@ -298,6 +298,22 @@ export class MatAutocomplete implements AfterContentInit, OnDestroy {
     this._changeDetectorRef.markForCheck();
   }
 
+  /**
+   * Prevents the trigger from losing focus when an option is pressed with the mouse.
+   * The default `mousedown` behavior would blur the input before the subsequent `click`
+   * selects the option, so blur handlers on the input (e.g. `matChipInputAddOnBlur`)
+   * would run against the typed text first and then the selection would be applied on
+   * top of it, producing a duplicate chip (see #28173). Selecting with the keyboard
+   * never blurs the input, so this also makes mouse selection consistent with it.
+   * Only presses on options are intercepted so that interactions with the panel itself
+   * (e.g. dragging its scrollbar) or with custom projected content keep working.
+   */
+  _handlePanelMousedown(event: MouseEvent): void {
+    if (event.button === 0 && (event.target as Element).closest('mat-option')) {
+      event.preventDefault();
+    }
+  }
+
   /** Emits the `select` event. */
   _emitSelectEvent(option: MatOption): void {
     const event = new MatAutocompleteSelectedEvent(this, option);

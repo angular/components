@@ -12,6 +12,7 @@
     [class.mat-warn]="_color === 'warn'"
     [attr.aria-label]="ariaLabel || null"
     [attr.aria-labelledby]="_getPanelAriaLabelledby(formFieldId)"
+    (mousedown)="_handlePanelMousedown($event)"
     #panel>
     <ng-content />
   </div>
