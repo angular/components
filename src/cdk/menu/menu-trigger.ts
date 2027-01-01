@@ -117,6 +117,9 @@ export class CdkMenuTrigger extends CdkMenuTriggerBase implements OnChanges, OnD
       this._menuTracker.update(this);
     }
     if (!this.isOpen() && this.menuTemplateRef != null) {
+      if (this._parentMenu) {
+        this._closeSiblingTriggers();
+      }
       this.opened.next();
 
       this.overlayRef =

@@ -1,4 +1,4 @@
-import {ENTER, SPACE, TAB} from '../keycodes';
+import {ENTER, LEFT_ARROW, RIGHT_ARROW, SPACE, TAB} from '../keycodes';
 import {
   Component,
   ElementRef,
@@ -315,6 +315,47 @@ describe('MenuTrigger', () => {
       expect(Math.floor(nativeTriggers[1].getBoundingClientRect().top))
         .withContext('submenu should be at height of its trigger by default')
         .toEqual(Math.floor(nativeMenus[1].getBoundingClientRect().top));
+    });
+  });
+
+  describe('with sibling sub-menus', () => {
+    let fixture: ComponentFixture<MenuWithSiblingSubMenus>;
+
+    function openWithMouseThenKey(key: number) {
+      const [root, firstSub, secondSub] = [0, 1, 2].map(
+        index => () => fixture.componentInstance.triggers.toArray()[index],
+      );
+      root().open();
+      fixture.detectChanges();
+      firstSub().open();
+      fixture.detectChanges();
+
+      const secondElement = fixture.componentInstance.nativeTriggers.toArray()[2].nativeElement;
+      dispatchKeyboardEvent(secondElement, 'keydown', key);
+      fixture.detectChanges();
+
+      expect(firstSub().isOpen()).toBeFalse();
+      expect(secondSub().isOpen()).toBeTrue();
+      expect(fixture.componentInstance.menus.length).toBe(2);
+    }
+
+    beforeEach(() => {
+      fixture = TestBed.createComponent(MenuWithSiblingSubMenus);
+      fixture.detectChanges();
+    });
+
+    afterEach(() => (document.dir = 'ltr'));
+
+    it('should close an open sibling sub-menu when opening one with the right arrow', () => {
+      openWithMouseThenKey(RIGHT_ARROW);
+    });
+
+    it('should close an open sibling sub-menu when opening one with the left arrow in rtl', () => {
+      document.dir = 'rtl';
+      TestBed.resetTestingModule();
+      fixture = TestBed.createComponent(MenuWithSiblingSubMenus);
+      fixture.detectChanges();
+      openWithMouseThenKey(LEFT_ARROW);
     });
   });
 
@@ -728,4 +769,32 @@ class TriggerWithNullValue {
 
   @ViewChild(CdkMenuTrigger, {static: true, read: ElementRef})
   nativeTrigger!: ElementRef<HTMLElement>;
+}
+
+@Component({
+  template: `
+    <button [cdkMenuTriggerFor]="root">Open</button>
+
+    <ng-template #root>
+      <div cdkMenu>
+        <button cdkMenuItem [cdkMenuTriggerFor]="first">First</button>
+        <button cdkMenuItem [cdkMenuTriggerFor]="second">Second</button>
+      </div>
+    </ng-template>
+
+    <ng-template #first>
+      <div cdkMenu><button cdkMenuItem>A</button></div>
+    </ng-template>
+
+    <ng-template #second>
+      <div cdkMenu><button cdkMenuItem>B</button></div>
+    </ng-template>
+  `,
+  imports: [CdkMenu, CdkMenuItem, CdkMenuTrigger],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class MenuWithSiblingSubMenus {
+  @ViewChildren(CdkMenu) menus!: QueryList<CdkMenu>;
+  @ViewChildren(CdkMenuTrigger) triggers!: QueryList<CdkMenuTrigger>;
+  @ViewChildren(CdkMenuTrigger, {read: ElementRef}) nativeTriggers!: QueryList<ElementRef>;
 }
