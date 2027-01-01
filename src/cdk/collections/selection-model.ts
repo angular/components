@@ -116,6 +116,9 @@ export class SelectionModel<T> {
     const changed = this._hasQueuedChanges();
     if (flushEvent) {
       this._emitChangeEvent();
+    } else {
+      // Invalidate the cached selection even when the change event is deferred.
+      this._selected = null;
     }
     return changed;
   }

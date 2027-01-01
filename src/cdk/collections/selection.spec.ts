@@ -205,6 +205,19 @@ describe('SelectionModel', () => {
         expect(spy).toHaveBeenCalledTimes(1);
         expect(event.removed).toEqual([1, 2, 3]);
       });
+
+      it('should clear the selected values immediately when deferring the change event', () => {
+        expect(model.selected).toEqual([1, 2, 3]);
+
+        model.clear(false);
+
+        expect(model.selected).toEqual([]);
+        expect(spy).not.toHaveBeenCalled();
+
+        model.select(4);
+
+        expect(spy).toHaveBeenCalledOnceWith({source: model, added: [4], removed: [1, 2, 3]});
+      });
     });
   });
 
