@@ -39,7 +39,7 @@ import {_IdGenerator, FocusableOption, FocusMonitor} from '@angular/cdk/a11y';
 import {MatInkBar, InkBarItem} from '../ink-bar';
 import {BehaviorSubject, Subject} from 'rxjs';
 import {startWith, takeUntil} from 'rxjs/operators';
-import {ENTER, SPACE} from '@angular/cdk/keycodes';
+import {ENTER, hasModifierKey, SPACE} from '@angular/cdk/keycodes';
 import {MAT_TABS_CONFIG, MatTabsConfig} from '../tab-config';
 import {
   MatPaginatedTabHeader,
@@ -378,18 +378,33 @@ export class MatTabLink
   }
 
   _handleKeydown(event: KeyboardEvent) {
-    if (event.keyCode === SPACE || event.keyCode === ENTER) {
-      if (this.disabled) {
-        event.preventDefault();
-      } else if (this._tabNavBar.tabPanel) {
-        // Only prevent the default action on space since it can scroll the page.
-        // Don't prevent enter since it can break link navigation.
-        if (event.keyCode === SPACE) {
-          event.preventDefault();
-        }
+    if (
+      (event.keyCode !== SPACE && event.keyCode !== ENTER) ||
+      !this._tabNavBar.tabPanel ||
+      hasModifierKey(event)
+    ) {
+      return;
+    }
 
-        this.elementRef.nativeElement.click();
-      }
+    if (this.disabled) {
+      event.preventDefault();
+      return;
+    }
+
+    const element = this.elementRef.nativeElement as HTMLElement;
+
+    // Only prevent the default action on space since it can scroll the page.
+    // Don't prevent enter since it can break link navigation.
+    if (event.keyCode === SPACE) {
+      event.preventDefault();
+      element.click();
+    } else if (
+      // Browsers fire a click event when pressing enter on a button or an anchor
+      // with an `href`, so only trigger a programmatic click for other elements.
+      element.nodeName !== 'BUTTON' &&
+      (element.nodeName !== 'A' || !element.hasAttribute('href'))
+    ) {
+      element.click();
     }
   }
 

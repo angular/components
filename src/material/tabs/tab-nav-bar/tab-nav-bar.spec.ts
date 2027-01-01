@@ -354,6 +354,71 @@ describe('MatTabNavBar', () => {
     expect(tabLinks[1].classList.contains('mdc-tab--active')).toBe(true);
   });
 
+  it('should not programmatically click an anchor with an href when enter is pressed', () => {
+    const fixture = TestBed.createComponent(TabNavBarWithNativeElements);
+    fixture.detectChanges();
+
+    const links = fixture.nativeElement.querySelectorAll('a.mat-mdc-tab-link');
+    const [hrefLink, emptyHrefLink] = links;
+
+    const hrefClickSpy = spyOn(hrefLink, 'click');
+    const enterEvent = dispatchKeyboardEvent(hrefLink, 'keydown', ENTER);
+    fixture.detectChanges();
+    expect(hrefClickSpy).not.toHaveBeenCalled();
+    expect(enterEvent.defaultPrevented).toBe(false);
+
+    const spaceEvent = dispatchKeyboardEvent(hrefLink, 'keydown', SPACE);
+    fixture.detectChanges();
+    expect(hrefClickSpy).toHaveBeenCalledTimes(1);
+    expect(spaceEvent.defaultPrevented).toBe(true);
+
+    const emptyHrefClickSpy = spyOn(emptyHrefLink, 'click');
+    const emptyHrefEnterEvent = dispatchKeyboardEvent(emptyHrefLink, 'keydown', ENTER);
+    fixture.detectChanges();
+    expect(emptyHrefClickSpy).not.toHaveBeenCalled();
+    expect(emptyHrefEnterEvent.defaultPrevented).toBe(false);
+  });
+
+  it('should not programmatically click a button tab link when enter is pressed', () => {
+    const fixture = TestBed.createComponent(TabNavBarWithNativeElements);
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector('button.mat-mdc-tab-link');
+    const clickSpy = spyOn(button, 'click');
+
+    const enterEvent = dispatchKeyboardEvent(button, 'keydown', ENTER);
+    fixture.detectChanges();
+    expect(clickSpy).not.toHaveBeenCalled();
+    expect(enterEvent.defaultPrevented).toBe(false);
+
+    const spaceEvent = dispatchKeyboardEvent(button, 'keydown', SPACE);
+    fixture.detectChanges();
+    expect(clickSpy).toHaveBeenCalledTimes(1);
+    expect(spaceEvent.defaultPrevented).toBe(true);
+  });
+
+  it('should not activate a link when space or enter is pressed with a modifier key', () => {
+    const fixture = TestBed.createComponent(SimpleTabNavBarTestApp);
+    fixture.detectChanges();
+
+    const tabLinks = fixture.nativeElement.querySelectorAll('.mat-mdc-tab-link');
+    expect(tabLinks[1].classList.contains('mdc-tab--active')).toBe(false);
+
+    const spaceEvent = dispatchKeyboardEvent(tabLinks[1], 'keydown', SPACE, undefined, {
+      shift: true,
+    });
+    fixture.detectChanges();
+    expect(tabLinks[1].classList.contains('mdc-tab--active')).toBe(false);
+    expect(spaceEvent.defaultPrevented).toBe(false);
+
+    const enterEvent = dispatchKeyboardEvent(tabLinks[1], 'keydown', ENTER, undefined, {
+      control: true,
+    });
+    fixture.detectChanges();
+    expect(tabLinks[1].classList.contains('mdc-tab--active')).toBe(false);
+    expect(enterEvent.defaultPrevented).toBe(false);
+  });
+
   it('should re-show the ink bar if the same tab is cleared and re-activated', async () => {
     const getInkBars = () =>
       fixture.nativeElement.querySelectorAll('.mdc-tab-indicator--active').length;
@@ -641,3 +706,17 @@ class TabsWithCustomAnimationDuration {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class TabBarWithDisabledTabOnInit {}
+
+@Component({
+  template: `
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel">
+      <a mat-tab-link href="#first">First</a>
+      <a mat-tab-link href="">Empty</a>
+      <button mat-tab-link type="button">Button</button>
+    </nav>
+    <mat-tab-nav-panel #tabPanel>Tab panel</mat-tab-nav-panel>
+  `,
+  imports: [MatTabsModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class TabNavBarWithNativeElements {}
