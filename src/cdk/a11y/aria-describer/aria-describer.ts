@@ -78,7 +78,10 @@ export class AriaDescriber implements OnDestroy {
     if (typeof message !== 'string') {
       // We need to ensure that the element has an ID.
       setMessageId(message, this._id);
-      this._messageRegistry.set(key, {messageElement: message, referenceCount: 0});
+
+      if (!this._messageRegistry.has(key)) {
+        this._messageRegistry.set(key, {messageElement: message, referenceCount: 0});
+      }
     } else if (!this._messageRegistry.has(key)) {
       this._createMessageElement(message, role);
     }
@@ -105,12 +108,15 @@ export class AriaDescriber implements OnDestroy {
       this._removeMessageReference(hostElement, key);
     }
 
-    // If the message is a string, it means that it's one that we created for the
-    // consumer so we can remove it safely, otherwise we should leave it in place.
-    if (typeof message === 'string') {
-      const registeredMessage = this._messageRegistry.get(key);
-      if (registeredMessage && registeredMessage.referenceCount === 0) {
+    const registeredMessage = this._messageRegistry.get(key);
+
+    if (registeredMessage && registeredMessage.referenceCount === 0) {
+      // If the message is a string, it means that it's one that we created for the
+      // consumer so we can remove it safely, otherwise we should leave it in place.
+      if (typeof message === 'string') {
         this._deleteMessageElement(key);
+      } else {
+        this._messageRegistry.delete(key);
       }
     }
 
