@@ -7,7 +7,15 @@
  */
 
 import {Directionality} from '../bidi';
-import {Directive, ElementRef, Input, numberAttribute, OnDestroy, inject} from '@angular/core';
+import {
+  Directive,
+  DoCheck,
+  ElementRef,
+  Input,
+  numberAttribute,
+  OnDestroy,
+  inject,
+} from '@angular/core';
 import {takeUntil} from 'rxjs/operators';
 import {Subject} from 'rxjs';
 import {CdkTree, CdkTreeNode} from './tree';
@@ -22,7 +30,7 @@ const cssUnitPattern = /([A-Za-z%]+)$/;
 @Directive({
   selector: '[cdkTreeNodePadding]',
 })
-export class CdkTreeNodePadding<T, K = T> implements OnDestroy {
+export class CdkTreeNodePadding<T, K = T> implements DoCheck, OnDestroy {
   private _treeNode = inject<CdkTreeNode<T, K>>(CdkTreeNode);
   private _tree = inject<CdkTree<T, K>>(CdkTree);
   private _element = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -63,11 +71,13 @@ export class CdkTreeNodePadding<T, K = T> implements OnDestroy {
   constructor() {
     this._setPadding();
     this._dir?.change.pipe(takeUntil(this._destroyed)).subscribe(() => this._setPadding(true));
+  }
 
-    // In Ivy the indentation binding might be set before the tree node's data has been added,
-    // which means that we'll miss the first render. We have to subscribe to changes in the
-    // data to ensure that everything is up to date.
-    this._treeNode._dataChanges.subscribe(() => this._setPadding());
+  /** Updates automatic padding when a node changes level without a change to its data. */
+  ngDoCheck(): void {
+    if (this._level == null) {
+      this._setPadding();
+    }
   }
 
   ngOnDestroy() {

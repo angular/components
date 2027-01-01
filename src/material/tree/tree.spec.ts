@@ -60,6 +60,24 @@ describe('MatTree', () => {
         expect(ariaLevels).toEqual(['1', '1', '1', '2']);
       });
 
+      it('should update the padding when moving a child to the root', () => {
+        const child = underlyingDataSource.addChild(underlyingDataSource.data[0]);
+        const [parent, ...siblings] = underlyingDataSource.data;
+        component.tree.expand(parent);
+        fixture.detectChanges();
+
+        const node = getNodes(treeElement)[1];
+        expect(node.style.paddingLeft).toBe('28px');
+
+        parent.children.pop();
+        underlyingDataSource.data = [parent, child, ...siblings];
+        fixture.detectChanges();
+
+        expect(getNodes(treeElement)[1]).toBe(node);
+        expect(node.getAttribute('aria-level')).toBe('1');
+        expect(node.style.paddingLeft).toBe('0px');
+      });
+
       it('should initialize flat tree with the right aria-expanded attrs', () => {
         // add a child to the first node
         const data = underlyingDataSource.data;

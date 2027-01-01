@@ -8,6 +8,7 @@ import { AfterContentChecked } from '@angular/core';
 import { AfterContentInit } from '@angular/core';
 import { AfterViewInit } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { DoCheck } from '@angular/core';
 import { ElementRef } from '@angular/core';
 import { EventEmitter } from '@angular/core';
 import * as i0 from '@angular/core';
@@ -240,7 +241,7 @@ export class CdkTreeNodeOutletContext<T> {
 }
 
 // @public
-export class CdkTreeNodePadding<T, K = T> implements OnDestroy {
+export class CdkTreeNodePadding<T, K = T> implements DoCheck, OnDestroy {
     constructor();
     get indent(): number | string;
     set indent(indent: number | string);
@@ -253,6 +254,7 @@ export class CdkTreeNodePadding<T, K = T> implements OnDestroy {
     _level: number;
     // (undocumented)
     static ngAcceptInputType_level: unknown;
+    ngDoCheck(): void;
     // (undocumented)
     ngOnDestroy(): void;
     _paddingIndent(): string | null;

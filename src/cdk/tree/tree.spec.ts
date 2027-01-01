@@ -218,11 +218,26 @@ describe('CdkTree', () => {
         );
       });
 
-      it('should be able to set zero as the indent level', () => {
-        component.paddingNodes.forEach(node => (node.level = 0));
+      it('should update the padding when a reused node changes level', () => {
+        const node = getNodes(treeElement)[1];
+        const data = dataSource.data;
+        expect(node.style.paddingLeft).toBe('28px');
+
+        data[1].level = 2;
+        dataSource.data = data.slice();
         fixture.detectChanges();
 
+        expect(getNodes(treeElement)[1]).toBe(node);
+        expect(node.getAttribute('aria-level')).toBe('3');
+        expect(node.style.paddingLeft).toBe('56px');
+      });
+
+      it('should be able to set zero as the indent level', () => {
+        component.paddingNodes.forEach(node => (node.level = 0));
         const data = dataSource.data;
+        data[1].level = 2;
+        dataSource.data = data.slice();
+        fixture.detectChanges();
 
         expectFlatTreeToMatch(
           treeElement,
