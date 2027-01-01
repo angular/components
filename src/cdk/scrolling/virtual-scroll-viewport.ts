@@ -57,6 +57,10 @@ function rangesEqual(r1: ListRange, r2: ListRange): boolean {
 const SCROLL_SCHEDULER =
   typeof requestAnimationFrame !== 'undefined' ? animationFrameScheduler : asapScheduler;
 
+// Browsers clamp both element dimensions and scroll offsets. Stay below the layout limits of
+// supported browsers and within the range where a single CSS pixel can still be represented.
+const MAX_SPACER_SIZE = 8_000_000;
+
 /**
  * Lightweight token that can be used to inject the `CdkVirtualScrollViewport`
  * without introducing a hard dependency on it.
@@ -152,6 +156,12 @@ export class CdkVirtualScrollViewport extends CdkVirtualScrollable implements On
    * The total size of all content (in pixels), including content that is not currently rendered.
    */
   private _totalContentSize = 0;
+
+  /** Size of the spacer in the DOM, which can be smaller than the full list. */
+  private _spacerSize = 0;
+
+  /** Preserve the exact requested offset when multiple list positions map to one CSS pixel. */
+  private _scrollTarget: {physical: number; logical: number} | null = null;
 
   /** A string representing the `style.width` property value to be used for the spacer element. */
   _totalContentWidth = signal('');
@@ -340,8 +350,7 @@ export class CdkVirtualScrollViewport extends CdkVirtualScrollable implements On
    */
   setTotalContentSize(size: number) {
     if (this._totalContentSize !== size) {
-      this._totalContentSize = size;
-      this._calculateSpacerSize();
+      this._updateScrollSize(size, this._viewportSize);
       this._markChangeDetectionNeeded();
     }
   }
@@ -378,7 +387,13 @@ export class CdkVirtualScrollViewport extends CdkVirtualScrollable implements On
     const isHorizontal = this.orientation == 'horizontal';
     const axis = isHorizontal ? 'X' : 'Y';
     const axisDirection = isHorizontal && isRtl ? -1 : 1;
-    let transform = `translate${axis}(${Number(axisDirection * offset)}px)`;
+    let translation = offset;
+    if (this._spacerSize < this._totalContentSize) {
+      // Only compress the unrendered space. Items in the viewport retain their natural size.
+      const physical = this._getPhysicalStart();
+      translation -= this._getLogicalOffset(physical) - physical;
+    }
+    let transform = `translate${axis}(${Number(axisDirection * translation)}px)`;
     this._renderedContentOffset = offset;
     if (to === 'to-end') {
       transform += ` translate${axis}(-100%)`;
@@ -412,12 +427,40 @@ export class CdkVirtualScrollViewport extends CdkVirtualScrollable implements On
    */
   scrollToOffset(offset: number, behavior: ScrollBehavior = 'auto') {
     const options: ExtendedScrollToOptions = {behavior};
+    let previous: number | undefined;
+    if (this._spacerSize < this._totalContentSize) {
+      const maxOffset = this._totalContentSize - this._viewportSize;
+      const maxScroll = this._spacerSize - this._viewportSize;
+      const logical = Math.min(maxOffset, Math.max(0, offset));
+      let physical = Math.round((logical / maxOffset) * maxScroll);
+      // Reserve the first and last scrollbar positions for the actual ends of the list.
+      if (logical > 0 && logical < maxOffset) {
+        physical = Math.max(1, Math.min(maxScroll - 1, physical));
+      }
+      const current = this._getPhysicalStart();
+      if (logical !== this._getLogicalOffset(current)) {
+        previous = current;
+      }
+      this._scrollTarget = {physical, logical};
+      offset = physical + this.measureViewportOffset();
+    }
     if (this.orientation === 'horizontal') {
       options.start = offset;
     } else {
       options.top = offset;
     }
     this.scrollable.scrollTo(options);
+    if (this._scrollTarget && (behavior !== 'smooth' || this._scrollTarget.physical === previous)) {
+      // Zoom and device pixel rounding can change the actual position. Two requests may even
+      // land on the same pixel, in which case the browser won't emit a scroll event.
+      const current = this._getPhysicalStart();
+      if (Math.abs(current - this._scrollTarget.physical) <= 1) {
+        this._scrollTarget.physical = current;
+        if (current === previous) {
+          this._scrollStrategy.onContentScrolled();
+        }
+      }
+    }
   }
 
   /**
@@ -437,20 +480,46 @@ export class CdkVirtualScrollViewport extends CdkVirtualScrollable implements On
   override measureScrollOffset(
     from?: 'top' | 'left' | 'right' | 'bottom' | 'start' | 'end',
   ): number {
-    // This is to break the call cycle
-    let measureScrollOffset: InstanceType<typeof CdkVirtualScrollable>['measureScrollOffset'];
-    if (this.scrollable == this) {
-      measureScrollOffset = (_from: NonNullable<typeof from>) => super.measureScrollOffset(_from);
-    } else {
-      measureScrollOffset = (_from: NonNullable<typeof from>) =>
-        this.scrollable.measureScrollOffset(_from);
+    const vertical = this.orientation === 'vertical';
+    const start = vertical ? 'top' : 'start';
+    const edge = from ?? start;
+    if (
+      this._spacerSize < this._totalContentSize &&
+      vertical === (edge === 'top' || edge === 'bottom')
+    ) {
+      const offset = this._getLogicalOffset(this._getPhysicalStart());
+      const end =
+        edge === 'bottom' ||
+        edge === 'end' ||
+        edge === (this.dir?.value === 'rtl' ? 'left' : 'right');
+      return end ? this._totalContentSize - this._viewportSize - offset : offset;
     }
 
-    return Math.max(
-      0,
-      measureScrollOffset(from ?? (this.orientation === 'horizontal' ? 'start' : 'top')) -
-        this.measureViewportOffset(),
+    return this._measurePhysicalOffset(edge);
+  }
+
+  private _measurePhysicalOffset(from: 'top' | 'left' | 'right' | 'bottom' | 'start' | 'end') {
+    if (this.scrollable === this) {
+      return Math.max(0, super.measureScrollOffset(from));
+    }
+    return Math.max(0, this.scrollable.measureScrollOffset(from) - this.measureViewportOffset());
+  }
+
+  private _getPhysicalStart(): number {
+    // A rendered buffer can temporarily extend beyond the spacer near the end of the list.
+    return Math.min(
+      this._spacerSize - this._viewportSize,
+      this._measurePhysicalOffset(this.orientation === 'horizontal' ? 'start' : 'top'),
     );
+  }
+
+  /** Scale the scrollable distance, excluding the visible portion at both sizes. */
+  private _getLogicalOffset(physical: number): number {
+    if (this._scrollTarget?.physical === physical) {
+      return this._scrollTarget.logical;
+    }
+    const fraction = physical / (this._spacerSize - this._viewportSize);
+    return Math.round(fraction * (this._totalContentSize - this._viewportSize));
   }
 
   /**
@@ -504,7 +573,23 @@ export class CdkVirtualScrollViewport extends CdkVirtualScrollable implements On
 
   /** Measure the viewport size. */
   private _measureViewportSize() {
-    this._viewportSize = this.scrollable.measureViewportSize(this.orientation);
+    const size = this.scrollable.measureViewportSize(this.orientation);
+    if (this._viewportSize !== size) {
+      this._updateScrollSize(this._totalContentSize, size);
+    }
+  }
+
+  /** Keep the same content in view when the ratio between scroll and content sizes changes. */
+  private _updateScrollSize(contentSize: number, viewportSize: number) {
+    const scaled =
+      !this.appendOnly && Math.max(this._totalContentSize, contentSize) > MAX_SPACER_SIZE;
+    const offset = scaled && this._totalContentSize ? this.measureScrollOffset() : 0;
+    this._totalContentSize = contentSize;
+    this._viewportSize = viewportSize;
+    this._calculateSpacerSize();
+    if (offset) {
+      this.scrollToOffset(Math.min(offset, Math.max(0, contentSize - viewportSize)));
+    }
   }
 
   /** Queue up change detection to run. */
@@ -560,11 +645,13 @@ export class CdkVirtualScrollViewport extends CdkVirtualScrollable implements On
 
   /** Calculates the `style.width` and `style.height` for the spacer element. */
   private _calculateSpacerSize() {
-    this._totalContentHeight.set(
-      this.orientation === 'horizontal' ? '' : `${this._totalContentSize}px`,
-    );
-    this._totalContentWidth.set(
-      this.orientation === 'horizontal' ? `${this._totalContentSize}px` : '',
-    );
+    this._scrollTarget = null;
+    this._spacerSize =
+      this.appendOnly || this._viewportSize >= MAX_SPACER_SIZE
+        ? this._totalContentSize
+        : Math.min(this._totalContentSize, MAX_SPACER_SIZE);
+    const size = `${this._spacerSize}px`;
+    this._totalContentHeight.set(this.orientation === 'horizontal' ? '' : size);
+    this._totalContentWidth.set(this.orientation === 'horizontal' ? size : '');
   }
 }

@@ -268,6 +268,105 @@ describe('CdkVirtualScrollViewport', () => {
       expect(viewport.getRenderedRange()).toEqual({start: 2, end: 6});
     });
 
+    it('should reach the last items when the list exceeds the browser height limit', async () => {
+      testComponent.items = new Array(1_000_000);
+      testComponent.minBufferPx = 100;
+      testComponent.maxBufferPx = 200;
+      await finishInit(fixture);
+
+      // Approach the end with some items still buffered below the viewport.
+      viewport.scrollToIndex(999_992);
+      await triggerScroll(viewport);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const el = viewport.elementRef.nativeElement;
+      el.scrollTop = el.scrollHeight;
+      await triggerScroll(viewport);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(viewport.getRenderedRange().end).toBe(1_000_000);
+      expect(viewport.measureScrollOffset()).toBe(49_999_800);
+      expect(viewport.measureScrollOffset('bottom')).toBe(0);
+      expect(testComponent.scrolledToIndex).toBe(999_996);
+      expect(el.scrollTop).toBe(el.scrollHeight - el.clientHeight);
+      const lastItem = el.querySelector('.item:last-child')!;
+      expect(lastItem.getBoundingClientRect().bottom).toBeCloseTo(
+        el.getBoundingClientRect().bottom,
+      );
+    });
+
+    it('should position items at a logical offset and return to normal scrolling after shrinking', async () => {
+      testComponent.items = new Array(1_000_000);
+      await finishInit(fixture);
+      viewport.scrollToIndex(800_001);
+      await triggerScroll(viewport);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(viewport.measureScrollOffset()).toBe(40_000_050);
+      expect(viewport.getOffsetToRenderedContentStart()).toBe(40_000_050);
+      expect(viewport.getRenderedRange()).toEqual({start: 800_001, end: 800_005});
+      const el = viewport.elementRef.nativeElement;
+      expect(el.querySelector('.item')!.getBoundingClientRect().top).toBeCloseTo(
+        el.getBoundingClientRect().top,
+      );
+
+      testComponent.items = new Array(20);
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      await triggerScroll(viewport, 150);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(viewport.getRenderedRange()).toEqual({start: 3, end: 7});
+      expect(el.scrollTop).toBe(150);
+    });
+
+    it('should keep the same item in view when a large list grows or the viewport resizes', async () => {
+      testComponent.items = new Array(100_000);
+      await finishInit(fixture);
+      await triggerScroll(viewport, 1_000_000);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      testComponent.items = new Array(1_000_000);
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(viewport.measureScrollOffset()).toBe(1_000_000);
+      expect(viewport.getRenderedRange()).toEqual({start: 20_000, end: 20_004});
+
+      testComponent.viewportSize = 400;
+      fixture.changeDetectorRef.markForCheck();
+      fixture.detectChanges();
+      await fixture.whenStable();
+      viewport.checkViewportSize();
+      await fixture.whenStable();
+      expect(viewport.measureScrollOffset()).toBe(1_000_000);
+      expect(viewport.getRenderedRange()).toEqual({start: 20_000, end: 20_008});
+    });
+
+    it('should update adjacent offsets that map to the same scrollbar position', async () => {
+      testComponent.items = new Array(1_000_000);
+      await finishInit(fixture);
+      await triggerScroll(viewport, 49);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(testComponent.scrolledToIndex).toBe(0);
+
+      // No native scroll event fires between these two positions.
+      viewport.scrollToIndex(1);
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      fixture.detectChanges();
+      await fixture.whenStable();
+      expect(viewport.measureScrollOffset()).toBe(50);
+      expect(testComponent.scrolledToIndex).toBe(1);
+      const el = viewport.elementRef.nativeElement;
+      const secondItem = el.querySelectorAll('.item')[1 - viewport.getRenderedRange().start];
+      expect(secondItem.getBoundingClientRect().top).toBeCloseTo(el.getBoundingClientRect().top);
+    });
+
     it('should scroll to offset in horizontal mode', async () => {
       testComponent.orientation = 'horizontal';
       await finishInit(fixture);
@@ -882,6 +981,24 @@ describe('CdkVirtualScrollViewport', () => {
       await fixture.whenStable();
 
       expect((contentWrapperEl.children[0] as HTMLElement).innerText.trim()).toBe('2 - 2');
+    });
+
+    it('should reach the end of a very wide horizontal list in RTL', async () => {
+      testComponent.orientation = 'horizontal';
+      testComponent.items = new Array(1_000_000);
+      await finishInit(fixture);
+      viewport.scrollToIndex(999_999);
+      await triggerScroll(viewport);
+      fixture.detectChanges();
+      await fixture.whenStable();
+
+      expect(viewport.getRenderedRange()).toEqual({start: 999_996, end: 1_000_000});
+      expect(viewport.measureScrollOffset('start')).toBe(49_999_800);
+      expect(viewport.measureScrollOffset('end')).toBe(0);
+      expect(viewport.measureScrollOffset('top')).toBe(0);
+      expect(contentWrapperEl.getBoundingClientRect().left).toBeCloseTo(
+        viewportEl.getBoundingClientRect().left,
+      );
     });
 
     it('should emit the scrolled to index in horizontal mode', async () => {
