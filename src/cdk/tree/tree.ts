@@ -158,6 +158,9 @@ export class CdkTree<T, K = T>
    */
   private _ariaSets: Map<K | null, T[]> = new Map<K | null, T[]>();
 
+  /** Children that were resolved by the nested nodes that are currently rendered. */
+  private _resolvedChildren = new Map<K, {parent: T; children: readonly T[]}>();
+
   /**
    * Provides a stream containing the latest data array to render. Influenced by the tree's
    * stream of view window (what dataNodes are currently on screen).
@@ -827,7 +830,9 @@ export class CdkTree<T, K = T>
 
   /** Removes the specified node component from the tree's internal registry. */
   _unregisterNode(node: CdkTreeNode<T, K>) {
-    this._nodes.value.delete(this._getExpansionKey(node.data));
+    const key = this._getExpansionKey(node.data);
+    this._resolvedChildren.delete(key);
+    this._nodes.value.delete(key);
     this._nodes.next(this._nodes.value);
   }
 
@@ -1016,19 +1021,20 @@ export class CdkTree<T, K = T>
         }
         this._levels.set(parentKey, level);
 
+        // The children of collapsed nodes aren't part of the flattened result so there's no need
+        // to resolve them yet. They'll be resolved when the node is expanded which triggers a
+        // new pass. Nested nodes that render their children while collapsed register them
+        // through `_cacheChildren` when they resolve them.
+        if (!this.isExpanded(node)) {
+          return observableOf([node]);
+        }
+
         const children = coerceObservable(childrenAccessor(node));
         return concat(
           observableOf([node]),
           children.pipe(
             take(1),
-            tap(childNodes => {
-              this._ariaSets.set(parentKey, [...(childNodes ?? [])]);
-              for (const child of childNodes ?? []) {
-                const childKey = this._getExpansionKey(child);
-                this._parents.set(childKey, node);
-                this._levels.set(childKey, level + 1);
-              }
-            }),
+            tap(childNodes => this._storeChildrenData(node, childNodes ?? [])),
             switchMap(childNodes => {
               if (!childNodes) {
                 return observableOf([]);
@@ -1106,6 +1112,9 @@ export class CdkTree<T, K = T>
       // to maintain our caches for various tree operations.
       this._ariaSets.set(null, [...nodes]);
       return this._flattenNestedNodesWithExpansion(nodes).pipe(
+        // The pass above only resolves the children of expanded nodes, but nested nodes can render
+        // their children while collapsed so we need to restore the data for the ones that did.
+        tap(() => this._restoreCachedChildren()),
         map(flattenedNodes => ({
           renderNodes: nodes,
           flattenedNodes,
@@ -1166,6 +1175,36 @@ export class CdkTree<T, K = T>
         });
     } else {
       callback(toToggle);
+    }
+  }
+
+  /**
+   * Caches the parent, level and aria-set information for the children of a node and remembers
+   * them until the node is destroyed. Used by nested nodes that resolve their own children.
+   * @param parent Data of the parent node.
+   * @param children Children of the parent node.
+   */
+  _cacheChildren(parent: T, children: readonly T[]) {
+    this._resolvedChildren.set(this._getExpansionKey(parent), {parent, children});
+    this._storeChildrenData(parent, children);
+  }
+
+  private _storeChildrenData(parent: T, children: readonly T[]) {
+    const parentKey = this._getExpansionKey(parent);
+    const level = (this._levels.get(parentKey) ?? 0) + 1;
+    this._ariaSets.set(parentKey, [...children]);
+
+    for (const child of children) {
+      const childKey = this._getExpansionKey(child);
+      this._parents.set(childKey, parent);
+      this._levels.set(childKey, level);
+    }
+  }
+
+  /** Re-populates the caches with the children that were resolved by the rendered nested nodes. */
+  private _restoreCachedChildren() {
+    for (const {parent, children} of this._resolvedChildren.values()) {
+      this._storeChildrenData(parent, children);
     }
   }
 

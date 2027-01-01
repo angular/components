@@ -15,6 +15,7 @@ import {
   QueryList,
   inject,
 } from '@angular/core';
+import {Subscription} from 'rxjs';
 import {takeUntil} from 'rxjs/operators';
 
 import {CDK_TREE_NODE_OUTLET_NODE, CdkTreeNodeOutlet} from './outlet';
@@ -50,6 +51,9 @@ export class CdkNestedTreeNode<T, K = T>
   /** The children data dataNodes of current node. They will be placed in `CdkTreeNodeOutlet`. */
   protected _children!: T[];
 
+  /** Subscription to the children of the node. */
+  private _childrenSubscription: Subscription | undefined;
+
   /** The children node placeholder. */
   @ContentChildren(CdkTreeNodeOutlet, {
     // We need to use `descendants: true`, because Ivy will no longer match
@@ -60,13 +64,25 @@ export class CdkNestedTreeNode<T, K = T>
 
   ngAfterContentInit() {
     this._dataDiffer = this._differs.find([]).create(this._tree.trackBy);
-    this._tree
-      ._getDirectChildren(this.data)
-      .pipe(takeUntil(this._destroyed))
-      .subscribe(result => this.updateChildrenNodes(result));
-    this.nodeOutlet.changes
-      .pipe(takeUntil(this._destroyed))
-      .subscribe(() => this.updateChildrenNodes());
+    this._resolveChildren();
+    this.nodeOutlet.changes.pipe(takeUntil(this._destroyed)).subscribe(() => {
+      this._resolveChildren();
+      this.updateChildrenNodes();
+    });
+  }
+
+  /**
+   * Starts resolving the children of the node, if there's somewhere to render them. Nodes that
+   * render their outlet conditionally (e.g. only when expanded) don't resolve their children
+   * until the outlet is available.
+   */
+  private _resolveChildren() {
+    if (!this._childrenSubscription && this._getNodeOutlet()) {
+      this._childrenSubscription = this._tree
+        ._getDirectChildren(this.data)
+        .pipe(takeUntil(this._destroyed))
+        .subscribe(result => this.updateChildrenNodes(result));
+    }
   }
 
   override ngOnDestroy() {
@@ -79,6 +95,7 @@ export class CdkNestedTreeNode<T, K = T>
     const outlet = this._getNodeOutlet();
     if (children) {
       this._children = children;
+      this._tree._cacheChildren(this._data, children);
     }
     if (outlet && this._children) {
       const viewContainer = outlet.viewContainer;
