@@ -6,6 +6,7 @@
  * found in the LICENSE file at https://angular.dev/license
  */
 
+import {_IdGenerator} from '@angular/cdk/a11y';
 import {
   AfterViewChecked,
   booleanAttribute,
@@ -73,6 +74,8 @@ export interface MatIconLocation {
   getPathname: () => string;
 }
 
+type SvgReference = {name: string; value: string; isStyle?: boolean};
+
 /** SVG attributes that accept a FuncIRI (e.g. `url(<something>)`). */
 const funcIriAttributes = [
   'clip-path',
@@ -92,8 +95,8 @@ const funcIriAttributes = [
 /** Selector that can be used to find all elements that are using a `FuncIRI`. */
 const funcIriAttributeSelector = funcIriAttributes.map(attr => `[${attr}]`).join(', ');
 
-/** Regex that can be used to extract the id out of a FuncIRI. */
-const funcIriPattern = /^url\(['"]?#(.*?)['"]?\)$/;
+/** Matches a leading FuncIRI so we can distinguish single references from paint fallbacks. */
+const funcIriPattern = /^url\(\s*(['"]?)#(.*?)\1\s*\)/;
 
 /**
  * Escapes a value so that it can be interpolated into a single-quoted CSS string without being
@@ -159,6 +162,7 @@ function escapeCssStringValue(value: string): string {
 export class MatIcon implements OnInit, AfterViewChecked, OnDestroy {
   readonly _elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private _iconRegistry = inject(MatIconRegistry);
+  private _idGenerator = inject(_IdGenerator);
   private _location = inject<MatIconLocation>(MAT_ICON_LOCATION);
   private readonly _errorHandler = inject(ErrorHandler);
   private _defaultColor!: ThemePalette;
@@ -243,7 +247,7 @@ export class MatIcon implements OnInit, AfterViewChecked, OnDestroy {
   private _previousPath?: string;
 
   /** Keeps track of the elements and attributes that we've prefixed with the current path. */
-  private _elementsWithExternalReferences?: Map<Element, {name: string; value: string}[]>;
+  private _elementsWithExternalReferences?: Map<SVGElement, SvgReference[]>;
 
   /** Subscription to the current in-progress SVG icon request. */
   private _currentIconFetch = Subscription.EMPTY;
@@ -426,7 +430,13 @@ export class MatIcon implements OnInit, AfterViewChecked, OnDestroy {
       elements.forEach((attrs, element) => {
         attrs.forEach(attr => {
           const escapedId = escapeCssStringValue(attr.value);
-          element.setAttribute(attr.name, `url('${escapedPath}#${escapedId}')`);
+          const value = `url('${escapedPath}#${escapedId}')`;
+          if (attr.isStyle) {
+            const style = element.style;
+            style.setProperty(attr.name, value, style.getPropertyPriority(attr.name));
+          } else {
+            element.setAttribute(attr.name, value);
+          }
         });
       });
     }
@@ -436,26 +446,85 @@ export class MatIcon implements OnInit, AfterViewChecked, OnDestroy {
    * Caches the children of an SVG element that have `url()`
    * references that we need to prefix with the current path.
    */
-  private _cacheChildrenWithExternalReferences(element: SVGElement) {
-    const elementsWithFuncIri = element.querySelectorAll(funcIriAttributeSelector);
+  private _cacheChildrenWithExternalReferences(svg: SVGElement) {
+    const definitions = svg.querySelectorAll('defs [id]');
+    const byId = definitions.length
+      ? new Map(Array.from(definitions, definition => [definition.id, definition] as const))
+      : null;
+
+    // Icons with definitions can also reference them through inline styles or namespaced
+    // href attributes. The [*|href] selector isn't supported by the server-side DOM.
+    const children = byId
+      ? [svg, ...Array.from(svg.querySelectorAll<SVGElement>('*'))]
+      : svg.querySelectorAll<SVGElement>(funcIriAttributeSelector);
     const elements = (this._elementsWithExternalReferences =
       this._elementsWithExternalReferences || new Map());
+    const links: Attr[] = [];
+    const unhandled: string[] = [];
 
-    for (let i = 0; i < elementsWithFuncIri.length; i++) {
-      funcIriAttributes.forEach(attr => {
-        const elementWithReference = elementsWithFuncIri[i];
-        const value = elementWithReference.getAttribute(attr);
-        const match = value ? value.match(funcIriPattern) : null;
+    for (let i = 0; i < children.length; i++) {
+      const element = children[i];
+      const references: SvgReference[] = [];
+      const style = byId && element.hasAttribute('style') ? element.style : null;
 
-        if (match) {
-          let attributes = elements.get(elementWithReference);
-
-          if (!attributes) {
-            attributes = [];
-            elements.set(elementWithReference, attributes);
+      if (byId) {
+        if (element.localName === 'style') {
+          unhandled.push(element.textContent || '');
+        }
+        // A gradient can inherit another gradient's stops via href or xlink:href.
+        for (const name of ['href', 'xlink:href']) {
+          const attr = element.getAttributeNode(name);
+          if (attr?.value.startsWith('#')) {
+            links.push(attr);
           }
+        }
+      }
 
-          attributes!.push({name: attr, value: match[1]});
+      for (const name of funcIriAttributes) {
+        cacheReference(name, element.getAttribute(name));
+        if (style) {
+          cacheReference(name, style.getPropertyValue(name), true);
+        }
+      }
+
+      if (references.length) {
+        elements.set(element, references);
+      }
+
+      function cacheReference(name: string, value: string | null, isStyle = false) {
+        const match = value?.match(funcIriPattern);
+        if (match && match[0] === value && (!isStyle || byId?.has(match[2]))) {
+          references.push({name, value: match[2], isStyle});
+        } else if (byId && value && /url\(\s*['"]?#/i.test(value)) {
+          // Keep IDs referenced by more complex values, e.g. a paint with a fallback color.
+          unhandled.push(value);
+        }
+      }
+    }
+
+    if (byId) {
+      // Only rename definitions we can update everywhere on this rendered copy. Leave
+      // embedded stylesheets, unrelated document fragments and the registry's cache intact.
+      const reserved = unhandled.join('\n');
+      const prefix = this._idGenerator.getId('mat-icon-');
+      const resolveId = (id: string) => {
+        const definition = byId.get(id);
+        if (definition && definition.id === id && !reserved.includes('#' + id)) {
+          definition.id = `${prefix}-${id}`;
+        }
+        return definition?.id;
+      };
+
+      for (const link of links) {
+        const id = resolveId(link.value.slice(1));
+        if (id) {
+          link.value = `#${id}`;
+        }
+      }
+
+      elements.forEach(attrs => {
+        for (const attr of attrs) {
+          attr.value = resolveId(attr.value) ?? attr.value;
         }
       });
     }

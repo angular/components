@@ -78,6 +78,7 @@ ng_project(
         "//:node_modules/@angular/platform-browser",
         "//:node_modules/rxjs",
         "//src:dev_mode_types",
+        "//src/cdk/a11y",
         "//src/cdk/private",
         "//src/material/core",
     ],

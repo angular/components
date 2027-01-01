@@ -987,6 +987,117 @@ describe('MatIcon', () => {
       expect(svgElement.getAttribute('viewBox')).toBe('0 0 43 43');
     });
 
+    it('should keep references to SVG definitions local to each copy of an icon', () => {
+      iconRegistry.addSvgIconLiteral(
+        'gradient',
+        trustHtml(`
+          <svg xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <linearGradient id="base"><stop stop-color="red" /></linearGradient>
+              <linearGradient id="paint" href="#base" />
+              <linearGradient id="outline" xlink:href="#base" />
+            </defs>
+            <rect fill="url(#paint)" stroke="url( '#outline' )" />
+            <path style="fill: url(#paint) !important" />
+          </svg>
+        `),
+      );
+
+      function renderIcon() {
+        const fixture = TestBed.createComponent(IconFromSvgName);
+        fixture.componentInstance.iconName = 'gradient';
+        fixture.detectChanges();
+        const svg: SVGElement = fixture.nativeElement.querySelector('svg');
+        const [base, paint, outline] = Array.from(svg.querySelectorAll('linearGradient'));
+        const rect = svg.querySelector('rect')!;
+        const path = svg.querySelector('path')!;
+        return {fixture, base, paint, outline, rect, path};
+      }
+
+      const first = renderIcon();
+      const second = renderIcon();
+      expect(first.base.id).not.toBe(second.base.id);
+      expect(first.paint.id).not.toBe(second.paint.id);
+      expect(first.outline.id).not.toBe(second.outline.id);
+
+      for (const {base, paint, outline, rect, path} of [first, second]) {
+        expect(paint.getAttribute('href')).toBe(`#${base.id}`);
+        expect(outline.getAttribute('xlink:href')).toBe(`#${base.id}`);
+        expect(rect.getAttribute('fill')).toContain(`${fakePath}#${paint.id}`);
+        expect(rect.getAttribute('stroke')).toContain(`${fakePath}#${outline.id}`);
+        expect(path.style.fill).toContain(`${fakePath}#${paint.id}`);
+        expect(path.style.getPropertyPriority('fill')).toBe('important');
+      }
+
+      const paintId = second.paint.id;
+      fakePath = '/$different-path';
+      second.fixture.changeDetectorRef.markForCheck();
+      second.fixture.detectChanges();
+      expect(second.rect.getAttribute('fill')).toContain(`${fakePath}#${paintId}`);
+      expect(second.path.style.fill).toContain(`${fakePath}#${paintId}`);
+
+      iconRegistry.getNamedSvgIcon('gradient').subscribe(svg => {
+        expect(svg.querySelector('rect')!.getAttribute('fill')).toContain('#paint');
+        expect(svg.querySelector('linearGradient')!.id).toBe('base');
+      });
+    });
+
+    it('should preserve external links and definitions shared with an embedded stylesheet', () => {
+      iconRegistry.addSvgIconLiteral(
+        'gradient',
+        trustHtml(`
+          <svg xmlns:xlink="http://www.w3.org/1999/xlink">
+            <style>path { fill: url(#paint); }</style>
+            <defs>
+              <linearGradient id="paint" href="#shared" />
+              <linearGradient id="outline" xlink:href="/$other.svg#paint" />
+            </defs>
+            <rect fill="url(#paint)" stroke="url(#outline)" />
+            <path />
+          </svg>
+        `),
+      );
+
+      const fixture = TestBed.createComponent(IconFromSvgName);
+      fixture.componentInstance.iconName = 'gradient';
+      fixture.detectChanges();
+      const svg: SVGElement = fixture.nativeElement.querySelector('svg');
+      const gradients = svg.querySelectorAll('linearGradient');
+      expect(gradients[0].id).toBe('paint');
+      expect(gradients[0].getAttribute('href')).toBe('#shared');
+      expect(svg.querySelector('style')!.textContent).toContain('url(#paint)');
+      expect(svg.querySelector('rect')!.getAttribute('fill')).toContain(`${fakePath}#paint`);
+      expect(gradients[1].id).not.toBe('outline');
+      expect(gradients[1].getAttribute('xlink:href')).toBe('/$other.svg#paint');
+    });
+
+    it('should keep a definition used by both a simple reference and a paint fallback', () => {
+      iconRegistry.addSvgIconLiteral(
+        'gradient',
+        trustHtml(`
+          <svg>
+            <defs>
+              <linearGradient id="paint" />
+              <linearGradient id="outline" />
+            </defs>
+            <rect fill="url(#paint) blue" stroke="url(#paint)" />
+            <path style="fill: url(#outline) red" stroke="url(#outline)" />
+          </svg>
+        `),
+      );
+
+      const fixture = TestBed.createComponent(IconFromSvgName);
+      fixture.componentInstance.iconName = 'gradient';
+      fixture.detectChanges();
+      const svg: SVGElement = fixture.nativeElement.querySelector('svg');
+      expect(svg.querySelector('rect')!.getAttribute('fill')).toBe('url(#paint) blue');
+      expect(svg.querySelector('path')!.style.fill).toContain('#outline');
+      expect(Array.from(svg.querySelectorAll('linearGradient'), gradient => gradient.id)).toEqual([
+        'paint',
+        'outline',
+      ]);
+    });
+
     it('should prepend the current path to attributes with `url()` references', () => {
       iconRegistry.addSvgIconLiteral(
         'fido',
