@@ -133,6 +133,7 @@ export class MatDatepickerContent<S, D = ExtractDateTypeFromSelection<S>>
   );
 
   private _stateChanges: Subscription | undefined;
+  private _globalModelChanges: Subscription | undefined;
   private _model!: MatDateSelectionModel<S, D>;
   private _eventCleanups: (() => void)[] | undefined;
   private _animationFallback: ReturnType<typeof setTimeout> | undefined;
@@ -189,6 +190,16 @@ export class MatDatepickerContent<S, D = ExtractDateTypeFromSelection<S>>
     inject(_CdkPrivateStyleLoader).load(_VisuallyHiddenLoader);
     this._closeButtonText = inject(MatDatepickerIntl).closeCalendarLabel;
 
+    // If we're working with a clone of the global model (e.g. when there are actions), it won't
+    // pick up any changes made from the outside while the calendar is open (e.g. when the form
+    // control is reset). Keep it in sync, ignoring the changes that we've made ourselves.
+    this._globalModelChanges = this._globalModel.selectionChanged.subscribe(event => {
+      if (this._model && this._model !== this._globalModel && event.source !== this) {
+        this._model.updateSelection(event.selection, this);
+        this._changeDetectorRef.markForCheck();
+      }
+    });
+
     if (!this._animationsDisabled) {
       const element = this._elementRef.nativeElement;
       const renderer = inject(Renderer2);
@@ -212,6 +223,7 @@ export class MatDatepickerContent<S, D = ExtractDateTypeFromSelection<S>>
     clearTimeout(this._animationFallback);
     this._eventCleanups?.forEach(cleanup => cleanup());
     this._stateChanges?.unsubscribe();
+    this._globalModelChanges?.unsubscribe();
     this._animationDone.complete();
   }
 
