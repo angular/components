@@ -433,6 +433,11 @@ describe('NativeDateAdapter', () => {
     expect(adapter.getValidDateOrNull('1595204418000')).toBeNull();
   });
 
+  it('should get the ISO 8601 string using the date in the local time zone', () => {
+    expect(adapter.toIso8601(new Date(2017, JAN, 1))).toBe('2017-01-01');
+    expect(adapter.toIso8601(new Date(2017, DEC, 31, 23, 59))).toBe('2017-12-31');
+  });
+
   it('should create dates from valid ISO strings', () => {
     assertValidDate(adapter.deserialize('1985-04-12T23:20:50.52Z'), true);
     assertValidDate(adapter.deserialize('1996-12-19T16:39:57-08:00'), true);

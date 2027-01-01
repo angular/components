@@ -201,9 +201,9 @@ export class NativeDateAdapter extends DateAdapter<Date> {
 
   toIso8601(date: Date): string {
     return [
-      date.getUTCFullYear(),
-      this._2digit(date.getUTCMonth() + 1),
-      this._2digit(date.getUTCDate()),
+      date.getFullYear(),
+      this._2digit(date.getMonth() + 1),
+      this._2digit(date.getDate()),
     ].join('-');
   }
 
