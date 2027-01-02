@@ -9,7 +9,6 @@
     "strict": true,
     "noEmit": true,
     "noPropertyAccessFromIndexSignature": true,
-    "skipLibCheck": true,
-    "esModuleInterop": true
+    "skipLibCheck": true
   }
 }

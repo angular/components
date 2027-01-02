@@ -2,8 +2,7 @@
   "compilerOptions": {
     "declaration": true,
     "lib": ["es2017"],
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "module": "nodenext",
     "strictNullChecks": true,
     "strictPropertyInitialization": true,
     "noPropertyAccessFromIndexSignature": true,
