@@ -847,6 +847,15 @@ describe('CdkVirtualScrollViewport', () => {
       expect((contentWrapperEl.children[0] as HTMLElement).innerText.trim()).toBe('0 - 0');
     });
 
+    it('should measure range size in horizontal mode', async () => {
+      testComponent.orientation = 'horizontal';
+      await finishInit(fixture);
+
+      expect(viewport.measureRangeSize({start: 1, end: 3}))
+        .withContext('combined size of 2 50px items should be 100px')
+        .toBe(testComponent.itemSize * 2);
+    });
+
     it('should scroll through items as user scrolls to the left in horizontal mode', async () => {
       testComponent.orientation = 'horizontal';
       await finishInit(fixture);
