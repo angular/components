@@ -19,7 +19,6 @@ import {
   Injector,
   OnDestroy,
   TemplateRef,
-  Type,
   inject,
 } from '@angular/core';
 import {MatDialogConfig} from './dialog-config';
@@ -69,10 +68,6 @@ export class MatDialog implements OnDestroy {
   private readonly _afterOpenedAtThisLevel = new Subject<MatDialogRef<any>>();
   protected dialogConfigClass = MatDialogConfig;
 
-  private readonly _dialogRefConstructor: Type<MatDialogRef<any>>;
-  private readonly _dialogContainerType: Type<MatDialogContainer>;
-  private readonly _dialogDataToken: InjectionToken<any>;
-
   /** Keeps track of the currently-open dialogs. */
   get openDialogs(): MatDialogRef<any>[] {
     return this._parentDialog ? this._parentDialog.openDialogs : this._openDialogsAtThisLevel;
@@ -97,12 +92,6 @@ export class MatDialog implements OnDestroy {
       ? this._getAfterAllClosed()
       : this._getAfterAllClosed().pipe(startWith(undefined)),
   ) as Observable<any>;
-
-  constructor() {
-    this._dialogRefConstructor = MatDialogRef;
-    this._dialogContainerType = MatDialogContainer;
-    this._dialogDataToken = MAT_DIALOG_DATA;
-  }
 
   /**
    * Opens a modal dialog containing the given component.
@@ -161,7 +150,7 @@ export class MatDialog implements OnDestroy {
         config.enterAnimationDuration?.toLocaleString() === '0' ||
         config.exitAnimationDuration?.toString() === '0',
       container: {
-        type: this._dialogContainerType,
+        type: MatDialogContainer,
         providers: () => [
           // Provide our config as the CDK config as well since it has the same interface as the
           // CDK one, but it contains the actual values passed in by the user for things like
@@ -172,12 +161,12 @@ export class MatDialog implements OnDestroy {
       },
       templateContext: () => ({dialogRef}),
       providers: (ref, cdkConfig, dialogContainer) => {
-        dialogRef = new this._dialogRefConstructor(ref, config, dialogContainer);
+        dialogRef = new MatDialogRef(ref, config, dialogContainer as MatDialogContainer);
         dialogRef.updatePosition(config?.position);
         return [
-          {provide: this._dialogContainerType, useValue: dialogContainer},
-          {provide: this._dialogDataToken, useValue: cdkConfig.data},
-          {provide: this._dialogRefConstructor, useValue: dialogRef},
+          {provide: MatDialogContainer, useValue: dialogContainer},
+          {provide: MAT_DIALOG_DATA, useValue: cdkConfig.data},
+          {provide: MatDialogRef, useValue: dialogRef},
           {provide: DialogRef, useValue: null},
         ];
       },
