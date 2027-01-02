@@ -7,6 +7,7 @@ import {
   ViewChild,
   ViewChildren,
   ChangeDetectionStrategy,
+  signal,
 } from '@angular/core';
 import {By} from '@angular/platform-browser';
 import {
@@ -29,6 +30,7 @@ import {
   dispatchEvent,
   dispatchKeyboardEvent,
   dispatchMouseEvent,
+  provideFakeDirectionality,
   triggerFocus,
 } from '../../cdk/testing/private';
 import {CdkMenuBar} from './menu-bar';
@@ -601,6 +603,35 @@ describe('MenuBar', () => {
       });
     });
 
+    describe('(with layout direction that changes at runtime)', () => {
+      it('should update the horizontal arrow keys of the menu bar', () => {
+        const direction = signal<'ltr' | 'rtl'>('ltr');
+        TestBed.configureTestingModule({providers: [provideFakeDirectionality(direction)]});
+        const fixture = TestBed.createComponent(MenuBarWithThreeItems);
+        fixture.detectChanges();
+
+        const menuBar = fixture.componentInstance.nativeMenuBar.nativeElement;
+        const items = fixture.componentInstance.nativeItems.map(item => item.nativeElement);
+
+        dispatchKeyboardEvent(document, 'keydown', TAB);
+        menuBar.focus();
+        fixture.detectChanges();
+        expect(document.activeElement).toBe(items[0]);
+
+        dispatchKeyboardEvent(menuBar, 'keydown', RIGHT_ARROW);
+        expect(document.activeElement).withContext('next item in ltr').toBe(items[1]);
+
+        direction.set('rtl');
+        fixture.detectChanges();
+
+        dispatchKeyboardEvent(menuBar, 'keydown', LEFT_ARROW);
+        expect(document.activeElement).withContext('next item in rtl').toBe(items[2]);
+
+        dispatchKeyboardEvent(menuBar, 'keydown', RIGHT_ARROW);
+        expect(document.activeElement).withContext('previous item in rtl').toBe(items[1]);
+      });
+    });
+
     describe('with menuitemcheckbox components', () => {
       let fixture: ComponentFixture<MenuWithCheckboxes>;
       let nativeMenuBar: HTMLElement;
@@ -1085,6 +1116,23 @@ function wait(milliseconds: number) {
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 class MenuBarRadioGroup {}
+
+@Component({
+  template: `
+    <div cdkMenuBar>
+      <button cdkMenuItem>File</button>
+      <button cdkMenuItem>Edit</button>
+      <button cdkMenuItem>View</button>
+    </div>
+  `,
+  imports: [CdkMenuModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
+})
+class MenuBarWithThreeItems {
+  @ViewChild(CdkMenuBar, {read: ElementRef}) nativeMenuBar!: ElementRef<HTMLElement>;
+
+  @ViewChildren(CdkMenuItem, {read: ElementRef}) nativeItems!: QueryList<ElementRef<HTMLElement>>;
+}
 
 @Component({
   template: `
