@@ -339,6 +339,29 @@ describe('AriaDescriber', () => {
     ariaDescriber.removeDescription(component.element1, 'My Message', 'tooltip');
     expect(getMessageElements()).toBeNull();
   });
+
+  it('should clean up element entries from the registry without removing them from the DOM', () => {
+    createFixture();
+    const descriptionNode: HTMLElement = fixture.nativeElement.querySelector(
+      '#description-with-existing-id',
+    );
+    const registry = (ariaDescriber as unknown as {_messageRegistry: Map<string | Element, any>})
+      ._messageRegistry;
+
+    ariaDescriber.describe(component.element1, descriptionNode);
+    ariaDescriber.describe(component.element1, descriptionNode);
+    ariaDescriber.describe(component.element2, descriptionNode);
+
+    expect(registry.get(descriptionNode)?.referenceCount).toBe(2);
+
+    ariaDescriber.removeDescription(component.element1, descriptionNode);
+    expect(registry.get(descriptionNode)?.referenceCount).toBe(1);
+    expect(registry.has(descriptionNode)).toBe(true);
+
+    ariaDescriber.removeDescription(component.element2, descriptionNode);
+    expect(registry.has(descriptionNode)).toBe(false);
+    expect(document.body.contains(descriptionNode)).toBe(true);
+  });
 });
 
 function getMessagesContainer() {
