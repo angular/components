@@ -189,7 +189,9 @@ export class ListboxPattern<V> {
     if (this.multi() && this.followFocus()) {
       return manager
         .on(e => this.listBehavior.goto(this._getItem(e)!, {selectOne: true}))
-        .on(Modifier.Ctrl, e => this.listBehavior.goto(this._getItem(e)!, {toggle: true}));
+        .on([Modifier.Ctrl, Modifier.Meta], e =>
+          this.listBehavior.goto(this._getItem(e)!, {toggle: true}),
+        );
     }
 
     if (this.multi() && !this.followFocus()) {
