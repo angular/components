@@ -8,7 +8,6 @@
     "experimentalDecorators": true,
     "module": "esnext",
     "moduleResolution": "bundler",
-    "esModuleInterop": true,
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true,
     "noUnusedLocals": false,

@@ -2,7 +2,6 @@
   "compilerOptions": {
     "lib": ["es2020"],
     "module": "commonjs",
-    "esModuleInterop": true,
     "target": "es2020",
     "sourceMap": true,
     "types": ["node"]

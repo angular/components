@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
-    "module": "CommonJS",
-    "moduleResolution": "node10",
+    "module": "nodenext",
     "strict": true,
     "sourceMap": true,
     "declaration": true

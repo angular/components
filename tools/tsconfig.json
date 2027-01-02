@@ -6,7 +6,6 @@
     "strict": true,
     "sourceMap": true,
     "declaration": true,
-    "esModuleInterop": true,
     "lib": ["es2022"],
     "skipLibCheck": true,
     "types": ["node"]
