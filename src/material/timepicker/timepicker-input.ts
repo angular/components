@@ -201,7 +201,15 @@ export class MatTimepickerInput<D>
     // because `getValidDateOrNull` will clobber the value if it's parseable, but not created by
     // the current adapter (see #30140).
     const deserialized = this._dateAdapter.deserialize(value);
-    this.value.set(this._dateAdapter.getValidDateOrNull(deserialized));
+    const date = this._dateAdapter.getValidDateOrNull(deserialized);
+
+    // If the control was cleared from the outside (e.g. the form was reset), the next
+    // selection shouldn't be based on the date that was in there before.
+    if (date === null) {
+      this._lastValidDate = null;
+    }
+
+    this.value.set(date);
   }
 
   /**

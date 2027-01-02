@@ -1036,6 +1036,40 @@ describe('MatTimepicker', () => {
       expect(control.dirty).toBe(false);
     });
 
+    it('should not carry over the previous date after the control is reset', () => {
+      const fixture = TestBed.createComponent(TimepickerWithForms);
+      const control = fixture.componentInstance.control;
+      const input = getInput(fixture);
+      control.setValue(new Date(2024, 0, 15, 8, 15, 0));
+      fixture.detectChanges();
+      expect(input.value).toBe('8:15 AM');
+
+      control.reset();
+      fixture.detectChanges();
+      expect(input.value).toBe('');
+
+      typeInElement(input, '2:10 PM');
+      fixture.detectChanges();
+      expect(adapter.sameDate(control.value, adapter.today())).toBe(true);
+      expectSameTime(control.value, createTime(14, 10));
+    });
+
+    it('should keep the date if the user clears the time and re-enters it', () => {
+      const fixture = TestBed.createComponent(TimepickerWithForms);
+      const control = fixture.componentInstance.control;
+      const input = getInput(fixture);
+      control.setValue(new Date(2024, 0, 15, 8, 15, 0));
+      fixture.detectChanges();
+
+      clearElement(input);
+      fixture.detectChanges();
+      expect(control.value).toBe(null);
+
+      typeInElement(input, '2:10 PM');
+      fixture.detectChanges();
+      expect(control.value).toEqual(new Date(2024, 0, 15, 14, 10, 0));
+    });
+
     it('should mark the control as touched on blur', () => {
       const fixture = TestBed.createComponent(TimepickerWithForms);
       fixture.detectChanges();
